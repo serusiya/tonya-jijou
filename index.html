@@ -946,7 +946,8 @@ const ODDS={
   crewRisk:{name:'船長／飛腳能力換算遇險倍率',base:1.3,perCourage:0.006,commerceDiv:500,min:0.7,max:1.3},
   voyageRisk:{name:'委託採買每旬遇險率',sea:0.03,land:0.022,guardLand:0.004,min:0.03,max:0.35,escortMul:0.5},
   voyageKind:{name:'委託採買：夾帶他行貨的機率（第三百五十三節；有沒有本業貨都一樣，不再整船改買他行貨）、夾帶最多用掉委託金與單趟運量的比例；唐物藥種夾帶違禁品的機率、數量、只夾帶哪幾樣（珍陀酒、珈琲豆、黑糖）',cross:0.2,xShare:0.2,xLoad:0.2,carry:0.2,carryMin:3,carryMax:5,carryItems:['wine','glass','cloth']},
-  originSupply:{name:'每城、每項貨、每月固定的產地供貨指數；分類產量與同月同城後續商隊會折減可供量',min:0.60,max:1.40,priceSlope:0.30,priceMin:0.85,priceMax:1.15,priceJitter:0.06,production:{staple:1.15,normal:0.85,luxury:0.35},repeat:{staple:0.8,normal:0.6,luxury:0.4}},
+  originSupply:{name:'每城、每項貨、每月固定的產地供貨指數；豐歉影響產地價與每旬產量',min:0.60,max:1.40,priceSlope:0.30,priceMin:0.85,priceMax:1.15,priceJitter:0.06,production:{staple:1.15,normal:0.85,luxury:0.35},repeat:{staple:0.8,normal:0.6,luxury:0.4}},
+  originStock:{name:'產地存貨（第三百八十三節）：最多保留旬數、豐歉門檻（約兩成歉收／六成普通／兩成豐收）、對應每旬船數、分類產量倍率、低於總量幾成顯示「當地貨源已被買走大半」',keepTurns:3,lowIdx:0.85,highIdx:1.15,tier:[1/3,2/3,1],kindMul:{staple:1,normal:0.75,luxury:0.3},depletedRatio:0.5},
   voyageMix:{name:'多項本業貨的委託採買分配：少數均衡，多數偏重或集中於一項',balanced:0.10,biased:0.60,biasedMin:0.60,biasedMax:0.75,focusMin:0.75,focusMax:0.90,supplyPow:1.5,pricePow:2},
   smugRisk:{name:'走私船每旬遇險率',p:0.04,min:0.03,max:0.45},
   /* —— 跨行貨物 —— */
@@ -958,7 +959,7 @@ const ODDS={
   gossipMet:{name:'聊天：偏向說已認識者的流言',p:0.6},
   /* —— 醜聞扣知名度（直接扣，不打折）—— */
   fame:{name:'知名度：上限、階級門檻；私房錢滿 goldTier 兩再加一階（只加一階）；gate 以上小事件不加、中事件三分之一、大事件一律照原值',gate:125,midCut:1/3,cap:200,tiers:[30,80,150],goldTier:2000},
-  fameLoss:{name:'醜聞扣知名度',kakeFail:1,patronFail:2,govFail:2,govWarFail:5,staffEv:1,inspect:6,scapegoat:3,cartelPledged:4,cartelSecret:5,yamiCaught:5,urgeRefuse:3,kyusaiFail:2,riot:8,raid1:2,raid2:6,raid3:12,region:3,arrest:6,flowerPer200:0.5,raidRival:2,disown:2,tributeFail:1,gmFall:10,gmLevy:5},
+  fameLoss:{name:'醜聞扣知名度',kakeFail:1,patronFail:2,govFail:2,govWarFail:5,kuraFail:2,staffEv:1,inspect:6,scapegoat:3,cartelPledged:4,cartelSecret:5,yamiCaught:5,urgeRefuse:3,kyusaiFail:2,riot:8,raid1:2,raid2:6,raid3:12,region:3,arrest:6,flowerPer200:0.5,raidRival:2,disown:2,tributeFail:1,gmFall:10,gmLevy:5},
   /* —— 暗殺 —— */
   assassin:{name:'暗殺成功率',base:0.45,courageDiv:250,commerceDiv:400,perRank:0.06,min:0.12,max:0.85},
   assInvestigate:{name:'命案後官府追查',base:0.12,perHeat:0.03,perRank:0.04,min:0.15,max:0.6},
@@ -986,7 +987,7 @@ const ODDS={
   ,ronin:{name:'浪人頭（07zw_ronin.js）：最多結識人數、結識機率（指名、夜宴、遇襲）、結識好感、要錢次數門檻、各階金額（浪人、一～三階）、每升一階機率倍率',maxKnown:3,nominate:0.1,feast:0.15,ambush:0.3,aff:10,times:10,amt:[50,100,200,400],decay:0.75}
   ,smugMeet:{name:'結識闇商人（07g_smuggle.js）：指名花魁偶遇、包場夜宴混入的機率，結識時的好感',nominate:0.1,feast:0.15,aff:10}
   ,bandit:{name:'海賊山賊猖獗（07zv_bandit.js）',turns:3,quellFame:3}
-  ,urge:{name:'官府督促與打毀協商（07zzq_urge.js）：連續幾季人口減少；御救販售的份量倍數（缺口 × 市佔 × 倍數，各商號分攤）、旬數、失約與交滿的好感、交滿的知名度；推給同業的好感、推託的官員好感；闇商代出的成數、被看穿機率（基本、每超出配額一倍、上限）、罰現款比例、看穿與交不足時闇商人好感、不肯再接的旬數；打毀協商：幾旬內第幾次打毀就傳喚、交滿後的打毀冷卻、米問屋、魚屋只有打毀督促；收購價依好感三檔；不理傳喚或失約的罰款（現款比例、最低）',streak:3,mult:1,riotWin:36,riotN:2,riotCool:12,riotSys:['grain','marine','pickle'],affHi:60,affMid:30,price:{hi:1.2,mid:1,lo:0.8},fineRate:0.25,fineMin:2000,turns:9,failAff:20,doneAff:10,fame:[3,5],pushAff:40,refuseAff:30,yamiCut:0.9,detect:{base:0.06,slope:0.09,max:0.4},fine:0.06,yamiAff:30,yamiShortAff:10,ban:36}
+  ,urge:{name:'官府督促與打毀協商（07zzq_urge.js）：連續幾季人口減少；御救販售的份量倍數（缺口 × 市佔 × 倍數，各商號分攤）、旬數、失約與交滿的好感、交滿的知名度；推給同業的好感、推託的官員好感；闇商代出的成數、被看穿機率（基本、每超出配額一倍、上限）、罰現款比例、看穿與交不足時闇商人好感、不肯再接的旬數；打毀協商：幾旬內第幾次打毀就傳喚、交滿後的打毀冷卻、米問屋、魚屋只有打毀督促；收購價依好感三檔；不理傳喚或失約的罰款（現款比例、最低）',streak:3,mult:1,riotWin:36,riotN:2,riotCool:12,riotSys:['grain','marine','pickle'],affHi:60,affMid:30,price:{hi:1.2,mid:1,lo:0.8},fineRate:0.25,fineMin:2000,turns:9,failAff:20,doneAff:10,fame:[3,5],pushAff:40,refuseAff:30,yamiCut:0.9,detect:{base:0.008,slope:0.012,max:0.08},fine:0.06,yamiAff:30,yamiShortAff:10,ban:36}
   ,works:{name:'大工程（07zzp_works.js）：外港開闢（船奉行五階）、開闢道路（道中奉行五階，陸運運量倍數）與國產取立（遠國奉行六階）的公款、成功率依次數、失敗冷卻旬數、外港的知名度、國產取立的知名度（大事件；第三百七十八節起不再鎖定下限）',port:{cost:15000,fame:10},road:{cost:15000,fame:10,mult:2},kokusan:{cost:30000,fame:20},p:[0.4,0.7,1],cd:12}
   ,extortReport:{name:'告發索賄的官員（04_people.js 的 reportExtort）：風聲減幾點；撤職下獄的機率（一到四階、五六階）',heat:2,fall:0.2,fallHi:0.1}
   ,startEven:{name:'隨機開局時先平均抽地區、再抽城的行業（其餘行業照城數抽；第二百八十一節）',sys:['marine','pickle']}
@@ -1020,6 +1021,8 @@ const ODDS={
   ,buyRelief:{name:'買付苦情（巡見使六階，第三百七十二節）：作用旬數、大口買付月份還能買到的份量（平常的幾成）、同一位巡見使的冷卻旬數',turns:18,share:1/3,cd:18}
   ,dline:{name:'產地直達線（07zzzzzzzzzzzzz_dline，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、大口買付月份與凶作的份量倍數、連幾旬付不出就斷線',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,buyout:0.5,famine:0.5,failMax:2}
   ,mty:{name:'年行司寄合（07zzzzzzzzzzzzzz_mty，第三百六十八節）：任命的名望階與淨資產、寄合月份（上旬）、決議作用旬數、運量倍數、遇險倍數、旅商人改投你那一邊的好感門檻與機率、連續缺席幾次卸任與扣的知名度、卸任後幾旬不再任命、引見時好感至少',tier:4,worth:100000,months:[2,5,8,11],turns:9,cap:1.2,riskCut:0.5,swayAff:60,sway:0.5,miss:3,missFame:3,cool:36,introAff:30}
+  ,kura:{name:'御藏納（07zzx2_kura，第四百節）：協議成員專屬官方物資採買；連交旬數、例會後隨機發布窗口（第幾旬到第幾旬）、每旬件數佔穩定供貨線比例、單價（當旬牌價倍數）、整張合約總價上限',turns:3,winLo:1,winHi:5,mulLo:0.5,mulHi:0.8,priceLo:1.30,priceHi:1.35,maxVal:5000}
+  ,kanbune:{name:'御船年寄借（07zzzzzzzzzzzzzzzz_kanbune，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位船奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官船固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
   ,hanabi:{name:'川開大花火（07zzzzzzzzzzzz_hanabi，第三百六十四節）：大番頭提議的現款門檻、三檔出資、知名度（大事件）、七月中旬全城買氣加成',need:50000,cost:[1000,3000,5000],fame:[1,2,3],demand:[0.1,0.2,0.3]}
   ,villa:{name:'別邸（07zzzzzzzzzzz_villa，第三百六十節）：興建與三次改建的現款門檻、每次費用、別邸設宴費用與好感倍數（依階段）、客人最低官階、外地遠國奉行所官員來的機率、整場風聲',need:[100000,150000,200000,250000],cost:8000,feast:[500,750,1000,1250],mult:[1,1.3,1.6,1.9],rank:4,far:0.1,heat:0.1}
   ,kenjo:{name:'帝都獻上（07zzzzzzz_kenjo，第三百一十九、三百三十三節）：觸發的知名度、交滿幾組起每年正月新增珍品產地、交滿幾組可以遷居京畿',fame:150,newOrigin:4,kinki:5}
@@ -1687,6 +1690,12 @@ LINES.help={
   guest:['貨都對過了，帳也記清了，省了我大半天。這點謝禮你收下。','有你幫忙整貨，這趟出門安心多了。拿去喝杯茶。','你算盤打得比我的伙計還快！下回再來搭把手。'],
   rival:['同行肯來幫忙看店，難得難得。這點心意，別嫌少。','今天客人多，多虧你在。不過我店裡的門道，你可別學了去。','倉裡的進貨單你也看見了，嘴巴緊些。謝禮在這。']
 };
+/** 御藏納（07zzx2_kura）：協議成員專屬官方物資採買；{g}＝貨名清單。 */
+LINES.kura=[
+  '貴號在公會裡一向守約，官府看在眼裡。這回官倉要備一批{g}，專程撥給守約的商號承辦，現銀結清，不知貴號願不願接？',
+  '行會守規矩，市面才安穩。官府這季的御藏納要收{g}，只派給協議裡的殷實商號，價錢照公庫優厚算，交給你來辦如何？',
+  '本官查過名冊，貴號這一季守約無虧。官倉正要採買{g}，不佔市面配額、現款立付，這份差事專留給協議成員。'
+];
 
 /* =====================================================================
  * 01e_ui_text.js — 指令·按鈕·選項文字總表
@@ -4196,6 +4205,15 @@ const UI_TXT={
   'deal2.patron':'貴人訂貨：替「{n}」備 {g} × {q}',
   'deal2.govS':'官府注文：替「{n}」每旬交 {g} × {q}',
   'deal2.govW':'軍需注文：替「{n}」備 {g} × {q}',
+  'kura.t':'🏛️ 官府御藏納（協議專屬）',
+  'kura.eff':'【協議成員專屬】官倉採買：{items}，連 {l} 旬交貨（合計約 {a} 兩），下一旬起每旬現銀入帳。不算本城出貨，不佔配額、不壓行情；中途退出協議或交不齊視同違約（知名度 −2）。',
+  'kura.item':'{g} × {q}（每件 {u} 兩）',
+  'btn.kuraTake':'接下御藏納',
+  'kura.taken':'接下御藏納（協議專屬）：每旬交 {items}，連 {l} 旬，下一旬起現銀入帳。',
+  'kura.full':'手上已經有一張御藏納了。',
+  'kura.noMember':'你目前不在協議裡，不能承接御藏納。',
+  'pact.kura.sub':'御藏納（協議專屬）·還剩 {l} 旬',
+  'deal2.kura':'御藏納：每旬交 {g} × {q}',
   'cm.t':'📜 注文狀',
   'cm.eff':'【{c}】來信：{g} × {q}，每單位 {u} 兩（共約 {a} 兩）。接下後 {t} 旬內派{m}整批送去，貨款由他帶回。',
   'btn.cmTake':'接下',
@@ -4381,6 +4399,26 @@ const UI_TXT={
   /* 產地直達線（第三百六十八節） */
   'spend.dline':'直達線打點',
   'spend.dlineGoods':'直達線貨款',
+  'spend.kanbune':'御船年寄借',
+  'fav.rkanbune':'御船年寄借',
+  'fav.rkanbune.d':'向本地船奉行租借一艘官船跑固定航線，為期一年（{n} 旬），須先付 {a} 兩，最多同時三艘。不佔船長名額、不必海運番頭，運量約一般船七成、只買本業貨，遇險減半且船不會沉，賊亂時照常航行；仍受大口買付與大盤停貨二封鎖影響。只能當面請託。',
+  'kb.title':'⛵ 官船（御船年寄借）',
+  'kb.lead':'由本地船奉行租借的官船，每旬自動出海採買本業貨，賊亂不停船。',
+  'kb.shipName':'官船第 {n} 號',
+  'kb.row':'⛵ <b>{n}</b> → 【{c}】（{d} 旬）',
+  'kb.rowSub':'合約還剩 {l} 旬 · {s}',
+  'kb.st.out':'在途（剩 {n} 旬回港）',
+  'kb.st.home':'在港待命',
+  'kb.st.pause':'已暫停',
+  'kb.budget':'每趟委託金：<b>{a}</b> 兩',
+  'kb.pickLead':'挑選有海運許可的港口城（只買本業貨與御用品）：',
+  'kb.noCand':'眼下沒有已取得海運許可的港口城。',
+  'kb.noOwn':'無本業貨',
+  'kb.turns':'{d} 旬',
+  'btn.kbDest':'改目的地',
+  'btn.kbHide':'收起',
+  'btn.kbPause':'暫停',
+  'btn.kbResume':'恢復',
   'fav.rbuyRelief':'買付苦情',
   'fav.rbuyRelief.d':'向巡見使哭訴大盤霸道、把產地買斷。他下令此地區 {n} 旬內大盤收購不得買斷：這段期間出發的採買，逢大口買付照樣派得出人，本業貨還能買到平常的三分之一。只能當面請託。',
   'br.card.t':'⚖️ 買付苦情',
@@ -5083,6 +5121,12 @@ const MSG_TXT={
   'avAdd.ok':'{crew}「{n}」排進自動排程：每旬往【{c}】，委託金 {b} 兩。',
   'avDel.ok':'{n}的排程取消了，回來後聽你吩咐。',
   'br.grant':'巡見使下令：【{r}】{n} 旬內大盤收購不得買斷，要留三分之一給其他商人；這段期間出發的採買都算。',
+  'kb.grant':'向船奉行借得「{s}」，為期一年（{n} 旬），已付 {a} 兩，暫定航向【{c}】。可至商路頁調整目的地與每趟委託金。',
+  'kb.max':'手上已經借滿三艘官船了。',
+  'kb.noPort':'還沒有已取得海運許可的港口城，官船無處可去。',
+  'kb.destOk':'{s} 的目的地改為【{c}】。',
+  'kb.pauseOk':'{s} 已暫停出海（在途中的會照常回港）。',
+  'kb.resumeOk':'{s} 已恢復自動航行。',
   'dl.built':'直達線打點好了，往【{c}】的人已經出發，{n} 旬後開始送貨。',
   'dl.same':'這一條就是現在跑的線。',
   'dl.renewed':'【{c}】的直達線續了一年。',
@@ -5222,6 +5266,10 @@ const NEWS_TXT={
   "gov.w.done":"⚔️【軍需】{g} × {q} 如期交到「{n}」手上，收 {a} 兩，知名度 +{f}。",
   "gov.w.fail":"⚔️【軍需】答應「{n}」的 {g} × {q} 沒備齊（只有 {h}），誤了軍需，失約，好感 -{a}。",
   "gov.void":"🏯【官府注文】「{n}」不再經手這件事，{g} 的注文作廢；已交的貨照算。",
+  "kura.give":"🏛️【御藏納】依約送入官倉：{items}，現銀入帳 {a} 兩，還剩 {l} 旬。",
+  "kura.done":"🏛️【御藏納】三旬御藏納全數交齊：{items}，現銀入帳 {a} 兩。",
+  "kura.fail":"🏛️【御藏納】這旬該交官倉的貨沒備齊（只交出 {items}，收 {a} 兩），御藏納失約終止，知名度 -2。",
+  "kura.leave":"🏛️【御藏納】你已離開協議或違約，進行中的御藏納當即撤銷並以違約論處，知名度 -2。",
   "gm.join":"依例加入協議，付訂約金 {a} 兩。",
   "gm.fall":"⚖️【公會】你違約被查獲，失信於同業，公會長一職當即解除。",
   "gm.fine":"⚖️【罰款】菓子折得標金還有 {n} 份沒報告，以傷害百姓利益論處，罰 {a} 兩。",
@@ -5293,6 +5341,8 @@ const NEWS_TXT={
   "kind.5m":"看中便宜的「{short}」，但順手夾帶的那點委託金連一件都買不起，沒有帶回。",
   "kind.5s":"看中便宜的「{short}」，但當地已經沒貨，沒有帶回。",
   "kind.5l":"看中便宜的「{short}」，但運量騰不出來，沒有帶回。",
+  "voy.stockDepleted":"當地貨源已被買走大半，只收到剩餘的份量。",
+  "voy.stockEmpty":"當地貨源已被買光，這回沒能買到貨。",
   "kind.6":"🏴‍☠️ {mode}順手夾帶唐船私貨「{name}」{q} 單位（共 {cost} 兩）{got}，已偷偷存入密庫。要脫手請找闇商人，也要小心搜查。",
   "kind.7":"雜費與打點 {fee} 兩；委託金餘額退回 {refund} 兩。",
   "kind.8":"🚢【歸來】{mode}「{captName}」自【{dest}】{cross}{sea}。詳情見旬報。",
@@ -5586,6 +5636,13 @@ const NEWS_TXT={
   "av.pause":"{i}【自動排程】{r}不在，這一路的排程暫停。",
   "av.resume":"{i}【自動排程】{r}又在店裡了，這一路的排程照常。",
   "br.grantN":"⚖️【巡見使】巡見使下令【{r}】{n} 旬內大盤收購不得買斷，須留三分之一給其他商人；這段期間出發的採買都算。",
+  "kb.grantN":"⛵【官船】向船奉行借得「{s}」（御船年寄借，為期 {n} 旬），暫定往【{c}】跑航線。",
+  "kb.go":"⛵【官船】{s} 領 {b} 兩自動出海往【{c}】採買。",
+  "kb.wait":"⛵【官船】{s}：已知【{c}】正逢大口買付，暫留在港等候。",
+  "kb.skip":"⛵【官船】{s} 這旬未出海往【{c}】（{w}）。",
+  "kb.broke":"⛵【官船】{s} 這旬未出海往【{c}】（現款不足 {b} 兩）。",
+  "kb.warn":"⛵【官船】{s} 的年寄借租期還剩 {n} 旬。",
+  "kb.expire":"⛵【官船】{s} 年寄期滿，交還船奉行。",
   "kind.relief":"出發時【{region}】{month}正逢大口買付，但巡見使有令不得買斷，還留了三分之一給其他商人。",
   "dl.buildN":"🚚【直達線】{f}打通沿路關係，拉了一條從【{c}】來的產地直達線。",
   "dl.arrive":"🚚【直達線】從【{c}】送到 {w}，付 {a} 兩。",
@@ -5649,6 +5706,14 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年11月30日',items:[
+    '產地供貨改版（產地存貨）：每座城每項物產每旬依豐歉產出一批、最多放三旬；委託採買、自動排程、官船、直達線與回程採買皆從同一份存貨預扣並於歸來退回未買餘量，取消同月商隊順位折減。',
+    '新增「御船年寄借」：向本地五階船奉行當面請託，可用 4,000 兩租借一年官船（最多三艘）自動跑固定海運航線，不佔船長名額、不必海運番頭、運量七成、只買本業貨、遇險減半且賊亂不停船，於商路頁設定目的地與每趟委託金。',
+    '闇商代出調整：人口督促期間請闇商人協助出貨時，被看穿的機率大幅調降。',
+    '修正：未登場的互斥行業貨品（醬漬問屋或魚屋）不再透過抵押借錢、官吏硬塞、旅商換貨、朋友寄倉或逛祭典／初詣取得。',
+    '協議新增「御藏納」：遵守協議的成員每季會間必會收到官府六階長官發布的專屬物資採買，連交三旬現銀結清、不算本城出貨與配額；中途退出協議或違約則即刻撤銷並以違約論處。',
+    '產地直達線介面調整：選城清單不再只列每座城的前三項本業貨，改為完整列出所有可直送的本業日常貨。',
+  ]},
   {date:'2026年11月26日',items:[
     '外城友人設定更新：約好去作客之後，動身前可以在友人卡上取消，路費全數退回。',
   ]},
@@ -9464,6 +9529,7 @@ function renderRoutes(){
   h+=voyagePanel();
   h+=voyQueueCard();
   h+=avCard();                                     // 陸路、海路自動排程（07b_trade.js〔07ic_autovoy〕）
+  if(typeof kbCard==='function')h+=kbCard();       // 官船：御船年寄借（07o_industry.js〔07zzzzzzzzzzzzzzzz_kanbune〕）
   h+=VOY_NOTE;VOY_NOTE='';                         // 順序：加入出運清單 → 一起出發 → 長說明
   h+=voyLogCard();
   h+='<hr class="sep"><div class="tiny muted">'+UT('rt.foot')+'</div></div>';
@@ -11130,22 +11196,23 @@ function sendVoyage(captId,budget,destId,mode,free,batch,auto){
   if(mode==='land'){if(G.flags.horse>0)d--;if(G.flags.road)d--;d=Math.max(1,d)}
   if(!free)payPublic('spend.voyage|'+dest.id,budget);
   const bo=buyoutSnapshot(dest);
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:destId,mode,eta:d,eta0:d,risk:voyRisk(cap,d,mode)*(mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1),feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:budget,budget,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:true,unl:unloadProds(destId)});
+  const unl=unloadProds(destId);
+  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:destId,mode,eta:d,eta0:d,risk:voyRisk(cap,d,mode)*(mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1),feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:budget,budget,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,stockRes:originReserveShip(dest,mode,1,false,unl)});
   return {ok:true,msg:MSG('sendVoyage.ok',{crew:NM('crew',mode),name:cap.name,budget:fmt(budget),dest:dest.name,d})};
 }
 /** 歸來結算。 */
 function resolveVoyage(s,log){
-  const mode=s.mode,cs=s.cs||50,budget=s.budget||0,back=!(s.out&&!budget),robbed=back&&banditRobs(mode),wreck=back&&(robbed||chance(s.risk*mtyRiskMul())),keep=wreck?0.3:1;   // 卸留請負空手回來（委託金 0）時回程不擲   // 本地區賊亂期間回程一律被劫（07zv_bandit.js）
+  const mode=s.mode,cs=s.cs||50,budget=s.budget||0,back=!(s.out&&!budget),robbed=back&&!s.kanbune&&banditRobs(mode),wreck=back&&(robbed||chance(s.risk*mtyRiskMul())),keep=wreck?(s.kanbune?0:0.3):1;   // 卸留請負空手回來（委託金 0）時回程不擲；官船賊亂不劫、遇險損該趟貨與委託金但船還在
   const dest=CITY(s.origId),own=voyNameSet(),all=voyNameSet(),buyout=!!s.buyout;   // 御用品算本業貨（第三百七十七節）
-  if(s.rankLate&&!(s.supplyRank>0))s.supplyRank=originTripRank(s.origId,s.supplyY,s.supplyM);   // 順位在歸來時才定（第三百七十節）
-  let took=false;                                       // 這一趟在當地買到貨（本業或夾帶的他行貨）
+  if(!s.stockRes&&s.rankLate&&!(s.supplyRank>0))s.supplyRank=originTripRank(s.origId,s.supplyY,s.supplyM);   // 舊版本已在途船隊照舊算法
+  let took=false;const boughtMap={};                    // 這一趟在當地買到貨（本業或夾帶的他行貨）與各貨實買件數（退回未用預留用）
   const prod=(dest?[...new Set(cityProdsBase(dest).concat(s.unl||[]))]:[]).filter(n=>COMM_MAP[n]);   // 國中物卸留以出發旬判定（s.unl）
   const relief=buyout&&!!s.buyRelief;                    // 買付苦情：大盤不能買斷，本業貨還有平常的三分之一（第三百七十二節）
   const ownP=buyout&&!relief?[]:prod.filter(n=>own.has(n)),othP=prod.filter(n=>!all.has(n));
   const fee=Math.round(budget*voyFee(Math.max(1,s.eta0||4))*(s.feeMul||1));
   let spend=Math.floor((budget-fee)*clamp(0.78+0.18*cs/100+(rnd()-0.5)*0.06,0.7,0.98));
   let carry=null;                                       // 唐物藥種夾帶：先從委託金留出這筆錢，再做主要採買
-  if(G.sysKey==='medicine'&&chance(ODDS.voyageKind.carry)){
+  if(!s.kanbune&&G.sysKey==='medicine'&&chance(ODDS.voyageKind.carry)){
     const K=ODDS.voyageKind,it=pick(SMUG_ITEMS.filter(i=>K.carryItems.includes(i.k))),unit=it.cost*(1-0.2*cs/100);
     const q=Math.max(0,Math.min(rint(K.carryMin,K.carryMax),CONTRA_CAP-contraQty(),Math.floor(spend/unit)));
     if(q>0){carry={it,q,cost:Math.round(unit*q)};spend-=carry.cost}
@@ -11153,7 +11220,7 @@ function resolveVoyage(s,log){
   let kind,note='';const VK=ODDS.voyageKind;let xc=false,xMoney=0;
   if(s.out&&!budget)kind='outOnly';                      // 卸留請負：只交貨、不採買
   else{
-    xc=othP.length>0&&rnd()<VK.cross;                   // 夾帶他行貨（第三百五十三節）：兩成機率，最多用委託金與運量各兩成；不再整船改買他行貨
+    xc=!s.noCross&&othP.length>0&&rnd()<VK.cross;                   // 夾帶他行貨（第三百五十三節）：兩成機率，最多用委託金與運量各兩成；官船不帶他行貨
     if(xc)xMoney=Math.floor(spend*VK.xShare);
     if(ownP.length)kind='own';
   }
@@ -11174,7 +11241,8 @@ function resolveVoyage(s,log){
        剩下的錢與運量再依權重分給其他還能買的貨（直到錢、運量或倉位用完）。
        單趟運量以「裝載比例」計：每樣貨用掉 數量÷該貨單趟上限 的船艙（或馬背）。 */
     const its=shuffle(ownP).map(n=>{const c=COMM_MAP[n],si=originSupplyForShip(s,dest,n),pf=clamp(0.80-0.30*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.5,0.95)*(s.cheap?0.9:1)*originSupplyPrice(si);
-      return {n,c,si,pf,unit:c.base*pf,cp:capOf(n,mode),src:Math.floor(originSupplyCap(n,mode,si,s.supplyRank||1)*(relief?ODDS.buyRelief.share:1)),room:Infinity,q:0}});   // 不設單項上限，只受倉位 wh 限制（第三百五十一節）
+      const src=s.stockRes?(s.stockRes[n]?s.stockRes[n].qty:0):Math.floor(originSupplyCap(n,mode,si,s.supplyRank||1)*(relief?ODDS.buyRelief.share:1));
+      return {n,c,si,pf,unit:c.base*pf,cp:Math.max(1,Math.floor(capOf(n,mode)*(s.capMul||1))),src,room:Infinity,q:0}});   // 不設單項上限，只受倉位 wh 與產地存貨限制（第三百八十三節）
     let money=spend-xMoney,load=xc?1-VK.xLoad:1,wh=Math.max(0,invCap()-invUsed()),act=its.filter(x=>x.room>0&&x.src>0);   // 夾帶他行貨時，先留出那份委託金與艙位
     const mix=makeVoyageMix(act);
     if(mix.kind!=='single')L.push(UT('voy.mix.'+mix.kind,{name:mix.main?mix.main.c.short:''}));
@@ -11189,19 +11257,21 @@ function resolveVoyage(s,log){
     }
     let bought=0,lost=0;const first=its[0].c;if(its.some(x=>x.q>0))took=true;
     its.filter(x=>x.q>0).forEach(x=>{
-      const q=x.q,got=Math.round(q*keep),cost=Math.round(x.unit*q);refund-=cost;bought+=got;lost+=q-got;E.lossVal=(E.lossVal||0)+(q-got)*marketQuote(x.n);
+      const q=x.q,got=Math.round(q*keep),cost=Math.round(x.unit*q);refund-=cost;bought+=got;lost+=q-got;boughtMap[x.n]=(boughtMap[x.n]||0)+q;E.lossVal=(E.lossVal||0)+(q-got)*marketQuote(x.n);
       if(got>0){addStock(x.n,got,cost/got);stockAdd(x.n,got,false)}
       const supply=originSupplyBand(x.si);L.push(NEWS('kind.2',{short:x.c.short,q,unit:fmt1(x.unit),pf:pc(x.pf),cost:fmt(cost),supply}));E.items.push({n:x.c.short,q,unit:x.unit,cost,lost:q-got,supply});
     });
-    if(bought+lost>0)L.push(wreck?NEWS('voy.resolveVoyage.5',{i:voyIcon(mode,robbed),a:wn,b:lost,c:bought}):NEWS('voy.resolveVoyage.6',{a:bought}));
-    else L.push(NEWS('kind.3',{short:first.short}));
+    if(bought+lost>0){
+      if(s.stockRes&&ownP.some(n=>s.stockRes[n]&&s.stockRes[n].depleted))L.push(NEWS('voy.stockDepleted'));
+      L.push(wreck?NEWS('voy.resolveVoyage.5',{i:voyIcon(mode,robbed),a:wn,b:lost,c:bought}):NEWS('voy.resolveVoyage.6',{a:bought}));
+    }else L.push(s.stockRes&&ownP.every(n=>!(s.stockRes[n]&&s.stockRes[n].qty>0))?NEWS('voy.stockEmpty'):NEWS('kind.3',{short:first.short}));
   }
   if(xc&&(kind==='own'||kind==='cross')){              // 夾帶他行貨：委託金與運量各最多兩成
     const c=COMM_MAP[pick(othP)],si=originSupplyForShip(s,dest,c.name),pf=clamp(0.40-0.15*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.18,0.5)*(s.cheap?0.9:1)*originSupplyPrice(si),unit=c.base*pf;
     const room=Math.max(0,invCap()-invUsed());
-    const qM=Math.floor(xMoney/unit),qL=Math.floor(capOf(c.name,mode)*VK.xLoad),qS=originSupplyCap(c.name,mode,si,s.supplyRank||1);
+    const qM=Math.floor(xMoney/unit),qL=Math.floor(capOf(c.name,mode)*VK.xLoad),qS=s.stockRes?(s.stockRes[c.name]?s.stockRes[c.name].qty:0):originSupplyCap(c.name,mode,si,s.supplyRank||1);
     const q=Math.max(0,Math.min(qM,qL,qS,room)),got=Math.round(q*keep),cost=Math.round(unit*q);refund-=cost;E.lossVal=(E.lossVal||0)+(q-got)*c.base;
-    if(q>0){took=true;G.xinv=G.xinv||{};G.xinv[c.name]=(G.xinv[c.name]||0)+got;
+    if(q>0){took=true;boughtMap[c.name]=(boughtMap[c.name]||0)+q;G.xinv=G.xinv||{};G.xinv[c.name]=(G.xinv[c.name]||0)+got;
       const supply=originSupplyBand(si);L.push(NEWS('kind.4',{short:c.short,q,unit:fmt1(unit),pf:pc(pf),cost:fmt(cost),supply}));E.items.push({n:c.short,q,unit,cost,lost:q-got,supply});
       L.push(NEWS('voy.resolveVoyage.8',{a:((wreck?NEWS('voy.resolveVoyage.7',{i:voyIcon(mode,robbed),a:wn,b:q-got}):'')+got)}))}
     else{                                               // 一件都沒買：照卡住的原因寫（第三百六十九節）
@@ -11215,8 +11285,9 @@ function resolveVoyage(s,log){
     contra()[it.k]=(contra()[it.k]||0)+got;E.items.push({n:it.name,q,unit:q?cost/q:0,cost,lost:q-got});
     L.push(NEWS('kind.6',{mode:NM('crew',mode),name:it.name,q,cost:fmt(cost),got:(wreck?UT('voy.resolveVoyage.9',{a:wn,b:got}):'')}));
   }
-  if(s.rankLate&&took)originTripTake(s.origId,s.supplyY,s.supplyM);   // 買到貨才佔這個月的順位
-  refund=Math.max(0,refund);G.silver+=refund+income;
+  if(s.stockRes){Object.entries(s.stockRes).forEach(([n,rv])=>{const un=(rv.qty||0)-(boughtMap[n]||0);if(un>0)originStockReturn(s.origId,n,rv.picks,un)})}
+  else if(s.rankLate&&took)originTripTake(s.origId,s.supplyY,s.supplyM);   // 預留卻沒買到的退回未過期存貨；舊船隊照舊佔順位
+  refund=wreck&&s.kanbune?0:Math.max(0,refund);G.silver+=refund+income;
   if(kind!=='outOnly')L.push(NEWS('kind.7',{fee:fmt(fee),refund:fmt(refund)}));
   E.back=refund+income;
   G.voyLog=G.voyLog||[];G.voyLog.unshift(E);if(G.voyLog.length>15)G.voyLog.pop();
@@ -11261,7 +11332,7 @@ function voyagePanel(){
    h+=UT('voy.voyagePanel.14',{a})}
   h+=UT('voy.voyagePanel.15',{a:fmt(R_.budget)});
   h+=UT('voy.voyagePanel.16',{a:stepRow('<input id="slider-voy" type="range" min="100" max="'+maxB+'" step="50" value="'+R_.budget+'">','slider-voy',R_.budget<=100,R_.budget>=maxB),b:Math.round(voyFee((dl.find(x=>x.ct.id===R_.dest)||dl[0]).d)*100)})+'%</span><span>'+fmt(maxB)+'</span></div></div>';
-  {const n=originTripUsed(R_.dest);if(n)h+='<div class="notice tiny">'+UT('voy.repeatWarn',{n})+'</div>'}
+  // 同月商隊順位折減已由產地存貨取代（第三百八十三節），不顯示件數與重複警告
   VOY_NOTE='<div class="notice tiny">'+UT('voy.voyagePanel.18',{a:NM('crew',mode),b:G.sysKey==='medicine'?UT('voy.voyagePanel.17'):''});   // 長說明放到出運清單之後（renderRoutes）
   h+=UT('voy.voyagePanel.19',{a:UT('btn.vAdd')})+'</button></div>';
   if(tbOn(mode))h+='<div style="text-align:right;margin-top:4px"><button class="pixel-btn" data-act="avAdd">'+UT('btn.avAdd',{i:MODE_ICON[mode]})+'</button></div>';   // 有運輸番頭時多一顆「加入自動排程」（第三百六十七節）
@@ -11430,6 +11501,96 @@ function originSupplyBand(i){
 /** 舊船隊沒有出發月快照，維持舊版採買結果（指數 1）。 */
 const originSupplyForShip=(s,dest,name)=>s.supplyY===undefined?1:originSupplyIndex(dest.id,name,s.supplyY,s.supplyM);
 
+/* ======================= 產地存貨（第三百八十三節） =======================
+ * - 每座城的每項物產每旬產出一批，最多放三旬（dt = 2, 1, 0）；到第四旬清掉最舊的一批。
+ * - 豐歉沿用每月供貨指數：歉收（約兩成）1/3 船、普通（約六成）2/3 船、豐收（約兩成）1 船；
+ *   一船＝CAP_SEA[weightClass(name)]，再乘分類倍率（必需 1／一般 0.75／奢侈 0.3）。
+ * - 存檔只記 G.originUsed['cityId|name'][batchTurn] = 已扣量；過期自動清除。舊存檔視為滿三旬未動。
+ * - 大口買付月份：存貨清空、產量 0；買付苦情期間保留三分之一存貨與產量。 */
+const originUsedMap=()=>G.originUsed||(G.originUsed={});
+const osKey=(cityId,name)=>cityId+'|'+name;
+function turnDateBack(dt){
+  let y=G.year,m=G.month,c=G.cycle;
+  for(let i=0;i<dt;i++){c--;if(c<0){c=2;m--;if(m<1){m=12;y--}}}
+  return {y,m,c,t:G.turn-dt};
+}
+function originBatchProd(ct,name,y,m,c){
+  const S=ODDS.originStock,i=originSupplyIndex(ct.id,name,y,m);
+  const tier=i<S.lowIdx?S.tier[0]:i>S.highIdx?S.tier[2]:S.tier[1];
+  const km=S.kindMul[originSupplyKind(name)]||0.75;
+  const bo=buyoutActive(ct.region_id,y,m,c);
+  const boMul=bo?(buyReliefOn(ct.region_id)?ODDS.buyRelief.share:0):1;
+  if(boMul<=0)return 0;
+  return Math.max(1,Math.round(CAP_SEA[weightClass(name)]*tier*km*boMul));
+}
+function originStockPrune(){
+  const M=G&&G.originUsed;if(!M)return;
+  const minT=G.turn-(ODDS.originStock.keepTurns-1);
+  Object.keys(M).forEach(k=>{
+    const o=M[k];if(!o){delete M[k];return}
+    Object.keys(o).forEach(t=>{if(Number(t)<minT||!(o[t]>0))delete o[t]});
+    if(!Object.keys(o).length)delete M[k];
+  });
+}
+/** 取得某城某貨目前三旬各批次的產量與可用存貨（最舊在前）。 */
+function originStockBatches(ct,name){
+  const S=ODDS.originStock,nowBo=buyoutActive(ct.region_id,G.year,G.month,G.cycle),rel=buyReliefOn(ct.region_id);
+  const used=originUsedMap()[osKey(ct.id,name)]||{};
+  const out=[];
+  for(let dt=S.keepTurns-1;dt>=0;dt--){
+    const d=turnDateBack(dt);if(d.t<0)continue;
+    let prod=originBatchProd(ct,name,d.y,d.m,d.c);
+    if(nowBo&&!buyoutActive(ct.region_id,d.y,d.m,d.c))prod=rel?Math.floor(prod*ODDS.buyRelief.share):0;   // 大口買付月開始時，前月餘貨清空（買付苦情留三分之一）
+    const u=used[d.t]||0;
+    out.push({t:d.t,prod,avail:Math.max(0,prod-u)});
+  }
+  return out;
+}
+function originStockAvail(ct,name){return originStockBatches(ct,name).reduce((a,b)=>a+b.avail,0)}
+/** 從某城某貨的存貨預扣 want 件（先扣最舊的批次）。 */
+function originStockTake(ct,name,want){
+  originStockPrune();
+  const bs=originStockBatches(ct,name);
+  const full=bs.reduce((a,b)=>a+b.prod,0),leftBefore=bs.reduce((a,b)=>a+b.avail,0);
+  let need=Math.max(0,Math.floor(want)),qty=0;const picks=[];
+  if(need>0&&leftBefore>0){
+    const M=originUsedMap(),k=osKey(ct.id,name),o=M[k]||(M[k]={});
+    bs.forEach(b=>{
+      if(need<=0||b.avail<=0)return;
+      const take=Math.min(need,b.avail);
+      o[b.t]=(o[b.t]||0)+take;
+      picks.push([b.t,take]);qty+=take;need-=take;
+    });
+  }
+  const depleted=full>0&&leftBefore<full*ODDS.originStock.depletedRatio;
+  return {qty,picks,depleted,full,leftBefore};
+}
+/** 歸來結算時，預留卻沒買到的量退回存貨（該批次還沒過期才退，從最新批次退起）。 */
+function originStockReturn(cityId,name,picks,unused){
+  let ret=Math.max(0,Math.floor(unused));if(ret<=0||!picks||!picks.length)return;
+  const minT=G.turn-(ODDS.originStock.keepTurns-1),M=originUsedMap(),k=osKey(cityId,name),o=M[k];
+  if(!o)return;
+  for(let i=picks.length-1;i>=0&&ret>0;i--){
+    const bt=picks[i][0],tk=picks[i][1];
+    if(bt<minT)continue;
+    const give=Math.min(ret,tk,o[bt]||0);
+    if(give>0){o[bt]-=give;if(o[bt]<=0)delete o[bt];ret-=give}
+  }
+  if(!Object.keys(o).length)delete M[k];
+}
+/** 出發時為這趟採買預留當地存貨（本業貨與可夾帶的他行貨）。 */
+function originReserveShip(ct,mode,capMul,noCross,unl){
+  const res={},own=voyNameSet(),prods=[...new Set(cityProdsBase(ct).concat(unl||[]))].filter(n=>COMM_MAP[n]);
+  prods.forEach(n=>{
+    const isOwn=own.has(n);
+    if(!isOwn&&noCross)return;
+    const want=isOwn?Math.max(1,Math.floor(capOf(n,mode)*(capMul||1))):Math.max(1,Math.floor(capOf(n,mode)*ODDS.voyageKind.xLoad));
+    const tk=originStockTake(ct,n,want);
+    res[n]={qty:tk.qty,picks:tk.picks,depleted:tk.depleted};
+  });
+  return res;
+}
+
 /* ═════ [07j_xgoods] ═════ */
 'use strict';
 /* ★檔案總覽：跨行貨物（趣味玩法，不是正式的賺錢途徑）
@@ -11438,7 +11599,7 @@ const originSupplyForShip=(s,dest,name)=>s.supplyY===undefined?1:originSupplyInd
  * - 賣出只能拜訪座客商人請託代售（07x_dealers.js）：收入現款、該商人好感 −10；價格約為基準價的 54%～87%（交情越深越高）。
  * - 這不是後期才開放的跨行批發功能。 */
 const xName=n=>COMM_MAP[n]?COMM_MAP[n].short:n;
-function otherComms(){const own=ownNameSet();return COMM.filter(c=>!own.has(c.name))}
+function otherComms(){const own=ownNameSet(),ab=absentSys();return COMM.filter(c=>!own.has(c.name)&&c.sys!==ab)}
 /** 一批沒收貨（協助銷貨與官吏硬塞共用）：非本業、非奢侈品，總值約 300～600 兩（以基準價計），5～50 單位，受倉位限制；放不下 5 單位回傳 null。 */
 function xLot(){
   const room=Math.max(0,invCap()-invUsed()-pendingQty());if(room<5)return null;
@@ -14713,7 +14874,7 @@ function festWalkHtml(){
 function festCands(){
   const C={};
   const room=invCap()-invUsed()-pendingQty();
-  const lux=COMM.filter(c=>c.luxury&&c.sys!==G.sysKey);
+  const lux=COMM.filter(c=>c.luxury&&c.sys!==G.sysKey&&c.sys!==absentSys());
   if(room>=1&&lux.length)C.item={c:pick(lux)};
   const oi=oiranAll().filter(n=>alive(n.cid));if(oi.length)C.oiran={n:pick(oi)};
   const of=officialsOf(G.cityId).filter(n=>n.pos.rank<=4&&!awayNow(n)&&!isEnemy(n.cid));if(of.length)C.official={n:pick(of)};
@@ -14884,6 +15045,9 @@ function migrateSave(){
   if(G.originTrips&&G.originTrips.byCity&&G.originTrips.y===G.year&&G.originTrips.m===G.month){const M=originMon(),k=omKey(G.year,G.month);M[k]=Object.assign({},G.originTrips.byCity,M[k]||{})}
   delete G.originTrips;
   (G.ships||[]).forEach(s=>{if(s.entrust&&!(s.supplyRank>0)&&!s.rankLate&&s.supplyY!==undefined)s.rankLate=true});
+  if(!G.kura)G.kura={mt:null,dueT:null,offered:false,active:null};
+  if(!Array.isArray(G.kanbune))G.kanbune=[];
+  G.originUsed=G.originUsed||{};
   G.ver=GAME_VER;
 }
 
@@ -16255,9 +16419,9 @@ ACT.ujGo=()=>{
   const unit=avgCostOf(J.name);stockTake(J.name,q,false);
   if(b>0)payPublic('spend.voyage|'+ct.id,b);
   const st=statsOfEmp(cap),risk=voyRisk(cap,d,J.mode)*(J.mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1);
-  const bo=buyoutSnapshot(ct);
+  const bo=buyoutSnapshot(ct),unl=unloadProds(ct.id);
   G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:J.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,
-    buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(J.mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:b>0,unl:unloadProds(ct.id),out:{name:J.name,q,unit,job:J.id}});
+    buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(J.mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,stockRes:b>0?originReserveShip(ct,J.mode,1,false,unl):null,out:{name:J.name,q,unit,job:J.id}});
   UI.s.uj={};save();
   playFx(J.mode==='sea'?'boat':'cart',MSG('voyage.depart'),ct.name,()=>{toast(MSG('r4.ujGo',{n:cap.name,g:COMM_MAP[J.name].short,q,c:ct.name,d}),4200);UI.render()},1000);
 };
@@ -18529,9 +18693,9 @@ ACT.cmGo=el=>{
   const unit=avgCostOf(o.name);stockTake(o.name,o.qty,false);
   if(b>0)payPublic('spend.voyage|'+ct.id,b);
   const st=statsOfEmp(cap),risk=voyRisk(cap,d,o.mode)*(o.mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1);
-  const bo=buyoutSnapshot(ct);
+  const bo=buyoutSnapshot(ct),unl=unloadProds(ct.id);
   G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:o.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,
-    buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(o.mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:b>0,unl:unloadProds(ct.id),out:{name:o.name,q:o.qty,unit,chumon:o.id}});
+    buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul(o.mode),mtyRisk:mtyRiskMul(),buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,stockRes:b>0?originReserveShip(ct,o.mode,1,false,unl):null,out:{name:o.name,q:o.qty,unit,chumon:o.id}});
   o.sent=true;delete (UI.s.cm||{})[o.id];save();
   playFx(o.mode==='sea'?'boat':'cart',MSG('voyage.depart'),ct.name,()=>{toast(UT('cm.go',{n:cap.name,g:COMM_MAP[o.name].short,q:o.qty,c:ct.name,d}),4200);UI.render()},1000);
 };
@@ -19792,6 +19956,137 @@ ACT.help=el=>{
 /** 每旬：檢查名望（advanceTurn 結尾前）。 */
 {const _a=advanceTurn;advanceTurn=function(){const log=_a.apply(this,arguments);try{helpCheck(log)}catch(e){}return log}}
 
+/* ═════ [07zzx2_kura] ═════ */
+'use strict';
+/* ★檔案總覽：御藏納（協議成員專屬官方物資採買；DESIGN_NOTES 第四百節）
+ * - 只給參加並遵守協議的成員（本季未違約、非大盤停貨、非遷居籌備、非遠島）。
+ * - 例會後第 2～6 旬（winLo～winHi）之間隨機抽一旬必定由在城町奉行所六階長官以「旬報後來訪」發布（確保連交 3 旬不跨下次例會）。
+ * - 隨機挑 1～2 項本業已取得交易許可的必需品或一般品（不含奢侈品、排除禁酒令中的清酒）；
+ *   每旬約本城穩定供貨線 0.5～0.8 倍（2 項分攤），並受整張 3 旬合計總價上限 5,000 兩鉗制。
+ * - 單價鎖定接單當旬牌價的 1.3～1.35 倍；連續 3 旬於 autoShip 之前交貨並現銀入帳，不算本城出貨、不壓行情、不計協議配額。
+ * - 可免費婉拒；交齊不另加官員好感；失約或中途離開協議／違約被查獲則立刻終止並以違約論處（知名度 −2）。
+ * - 狀態 G.kura={mt,dueT,offered,active:{cid,items:[{name,qty,unit,filled}],left,start}|null}；數值 ODDS.kura。 */
+const KU=()=>ODDS.kura;
+const kuraState=()=>G.kura||(G.kura={mt:null,dueT:null,offered:false,active:null});
+const kuraEligible=()=>!!(G&&!G.ended&&guildMember()&&!G.cartel.cheated&&!(G.exile>0)&&!(typeof dpStop==='function'&&dpStop())&&!(typeof moving==='function'&&moving()));
+/** 發布御藏納的町奉行所長官：優先在城六階官員，極端空缺時退回在城最高階官員。 */
+function kuraOfficial(){
+  const L=officialsOf(G.cityId).filter(n=>n.pos&&alive(n.cid)&&!jailed(n)&&!awayNow(n));
+  const top=L.filter(n=>n.pos.rank===6);
+  if(top.length)return pick(top);
+  return L.slice().sort((a,b)=>b.pos.rank-a.pos.rank)[0]||null;
+}
+const kuraItemsTxt=(L,withPrice)=>L.map(x=>withPrice?UT('kura.item',{g:COMM_MAP[x.name].short,q:x.qty,u:fmt1(x.unit)}):(COMM_MAP[x.name].short+' × '+x.qty)).join(UT('ppl.pt.2'));
+/** 產生本期御藏納開價（1～2 項本業日常貨，整張 3 旬總價上限 5,000 兩）。 */
+function kuraOffer(){
+  const K=KU(),off=kuraOfficial();if(!off)return null;
+  const pool=tradeComms().filter(c=>!c.luxury&&!(typeof sakeBanned==='function'&&sakeBanned(c.name)));
+  if(!pool.length)return null;
+  const cnt=pool.length>=2&&rnd()<0.5?2:1;
+  const picked=shuffle(pool).slice(0,cnt);
+  const items=picked.map(c=>{
+    const mul=K.mulLo+rnd()*(K.mulHi-K.mulLo);
+    const pr=K.priceLo+rnd()*(K.priceHi-K.priceLo);
+    const unit=Math.round(marketQuote(c.name)*pr*10)/10;
+    const qty=Math.max(1,Math.round(supplyLine(c.name)*mul/cnt));
+    return {name:c.name,qty,unit,filled:0};
+  });
+  const tot=items.reduce((a,x)=>a+x.qty*x.unit*K.turns,0);
+  if(tot>K.maxVal){
+    const sc=K.maxVal/tot;
+    items.forEach(x=>{x.qty=Math.max(1,Math.floor(x.qty*sc))});
+  }
+  return {cid:off.cid,items,turns:K.turns};
+}
+/** 離開協議或違約被查獲：立即終止進行中的御藏納並以違約論處（知名度 −2）。 */
+function kuraAbort(log){
+  const S=G&&G.kura;if(!S||!S.active)return;
+  S.active=null;loseFame('kuraFail');sfx.bad();
+  const t=NEWS('kura.leave');pushNews(t);if(log)log.push(t);
+}
+/** 每旬（自動出貨之前）：交出這一旬的御藏納；不算本城出貨、不壓行情、不計配額。 */
+function kuraDeliver(log){
+  const S=G&&G.kura,A=S&&S.active;if(!A||G.turn<A.start)return;
+  if(!guildMember()||G.cartel.cheated){kuraAbort(log);return}
+  let amt=0,short=false;const parts=[];
+  A.items.forEach(it=>{
+    const c=COMM_MAP[it.name];if(!c)return;
+    const otherHeld=Math.max(0,kakeHeld(it.name)-(it.filled||0));
+    const avail=Math.max(0,(G.inv[it.name]||0)-otherHeld);
+    const q=Math.min(it.qty,avail);
+    if(q>0)stockTake(it.name,q,false);
+    amt+=Math.round(q*it.unit);
+    it.filled=0;
+    parts.push(c.short+' × '+q);
+    if(q<it.qty)short=true;
+  });
+  G.silver+=amt;G.lastRev+=amt;G.life.peak=Math.max(G.life.peak,G.silver);
+  const put=t=>{pushNews(t);if(log)log.push(t)};
+  if(short){
+    S.active=null;loseFame('kuraFail');sfx.bad();
+    put(NEWS('kura.fail',{items:parts.join(UT('ppl.pt.2')),a:fmt(amt)}));return;
+  }
+  A.left--;
+  if(A.left>0){put(NEWS('kura.give',{items:parts.join(UT('ppl.pt.2')),a:fmt(amt),l:A.left}));return}
+  S.active=null;sfx.coin();
+  put(NEWS('kura.done',{items:parts.join(UT('ppl.pt.2')),a:fmt(amt)}));
+}
+/** 每旬（日期前進與例會更新之後）：安排本季御藏納並於窗口內發布來訪事件。 */
+function kuraTick(log){
+  if(!G||G.ended)return;
+  const S=kuraState(),K=KU();
+  if(S.active&&(!guildMember()||G.cartel.cheated))kuraAbort(log);
+  const mt=G.guild?G.guild.mt:null;
+  if(mt!=null&&S.mt!==mt){S.mt=mt;S.offered=false;S.dueT=mt+rint(K.winLo,K.winHi)}
+  if(!S.offered&&!S.active&&S.dueT!=null&&G.turn>=S.dueT&&G.turn<=S.mt+K.winHi&&kuraEligible()){
+    const o=kuraOffer();
+    if(o){S.offered=true;queueFaceEvent({type:'kura',cid:o.cid,o})}
+  }
+}
+/* 掛進推進流程與退出協議 */
+{const _y=yamiDeliver;yamiDeliver=function(log){const r=_y.apply(this,arguments);kuraDeliver(log);return r}}
+{const _g=govTick;govTick=function(log){const r=_g.apply(this,arguments);kuraTick(log);return r}}
+{const _f=guildForfeit;guildForfeit=function(){const r=_f.apply(this,arguments);if(G&&G.kura&&G.kura.active)kuraAbort();return r}}
+{const _m=moveClearCity;moveClearCity=function(){if(G&&G.kura)G.kura=null;return _m.apply(this,arguments)}}
+/* ---------- 旬報後來訪視窗 ---------- */
+FACE_TITLE.kura='kura.t';
+FACE_EXT.kura=(e)=>{
+  const o=e.o;if(!o||!o.items||!o.items.length||kuraState().active||!kuraEligible())return null;
+  if(!o.items.every(x=>COMM_MAP[x.name]&&tradeOK(x.name)&&!(typeof sakeBanned==='function'&&sakeBanned(x.name))))return null;
+  UI.s.kuraOffer=o;
+  const names=o.items.map(x=>COMM_MAP[x.name].short).join(UT('ppl.pt.2'));
+  const tot=Math.round(o.items.reduce((a,x)=>a+x.qty*x.unit*o.turns,0));
+  const stk=o.items.map(x=>stockRefTxt(x.name)).join('');
+  return {
+    line:TX('kura',{g:names}),
+    effect:UT('kura.eff',{items:kuraItemsTxt(o.items,true),l:o.turns,a:fmt(tot)})+stk,
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="kuraTake">'+UT('btn.kuraTake')+'</button><button class="pixel-btn btn-sm" data-act="faceNext">'+UT('btn.ptPass')+'</button></div>'
+  };
+};
+ACT.kuraTake=()=>{
+  const o=UI.s.kuraOffer;UI.s.kuraOffer=null;if(!o)return UI.hideInfo();
+  if(moving()){toast(UT('mv.noNew'));return UI.hideInfo()}
+  if(!guildMember()||G.cartel.cheated){toast(UT('kura.noMember'));return UI.hideInfo()}
+  const S=kuraState();if(S.active){toast(UT('kura.full'));return UI.hideInfo()}
+  S.active={cid:o.cid,items:o.items.map(x=>({name:x.name,qty:x.qty,unit:x.unit,filled:0})),left:o.turns,start:G.turn+1};
+  toast(UT('kura.taken',{items:kuraItemsTxt(o.items,false),l:o.turns}),4600);
+  sfx.tap();save();UI.hideInfo();UI.render();
+};
+/* ---------- 接進相場「📦 合約」卡與私宅「商行往來」 ---------- */
+{const _x=pactExtras;pactExtras=function(){
+  const L=_x.apply(this,arguments),A=G&&G.kura&&G.kura.active;
+  if(A&&A.items)A.items.forEach(it=>{if(COMM_MAP[it.name])L.push({kind:'kura',ref:it,cid:A.cid,name:it.name,qty:it.qty,due:G.turn>=A.start,left:A.left})});
+  return L;
+}}
+{const _d=dealGroups;dealGroups=function(){
+  const res=_d.apply(this,arguments),A=G&&G.kura&&G.kura.active;
+  if(A&&A.items){
+    const g=res.find(x=>x[0]==='pact');
+    if(g)A.items.forEach(it=>{if(COMM_MAP[it.name])g[1].push({t:UT('deal2.kura',{g:COMM_MAP[it.name].short,q:it.qty}),s:UT(A.left>0?'deal2.left':'deal2.now',{n:A.left})})});
+  }
+  return res;
+}}
+
 /* ═════ [07zzy_sake] ═════ */
 'use strict';
 /* ★檔案總覽：酒問屋（DESIGN_NOTES 第三百零一節）
@@ -20862,8 +21157,9 @@ function dlDeliver(log){
   makeVoyageMix(its);
   let load=O.load;if(buyoutActive(ct.region_id,G.year,G.month,G.cycle))load*=O.buyout;   // 產地地區的大口買付：只送一半
   let room=Math.max(0,invCap()-invUsed()-pendingQty());
-  its.sort((a,b)=>b.w-a.w).forEach(x=>{x.q=Math.max(0,Math.min(room,Math.floor(load*x.w*CAP_SEA[weightClass(x.n)]*(x.si<0.75?O.famine:1))));room-=x.q});   // 凶作份量減半
+  its.sort((a,b)=>b.w-a.w).forEach(x=>{const av=originStockAvail(ct,x.n);x.q=Math.max(0,Math.min(room,av,Math.floor(load*x.w*CAP_SEA[weightClass(x.n)]*(x.si<0.75?O.famine:1))));room-=x.q});   // 凶作份量減半；從共用產地存貨扣（第三百八十三節）
   const L=its.filter(x=>x.q>0);if(!L.length){const t=NEWS('dl.full',{c:ct.name});pushNews(t);log.push(t);return}
+  L.forEach(x=>originStockTake(ct,x.n,x.q));
   const risk=clamp((voyRisk(cap,R0.d,'sea')+(R0.inland?voyRisk(cour,1,'land'):0))*O.risk*mtyRiskMul(),0,0.5);
   const what=L.map(x=>UT('dl.item',{g:x.c.short,q:x.q})).join(NAMES_SEP);
   if(chance(risk)){
@@ -20938,7 +21234,7 @@ function dlCard(){
     h+=L.slice(0,14).map(ct=>{
       const P=dlPermits(ct.region_id),R0=dlRoute(ct),ok=P.every(Boolean);
       return '<div class="mkt-row '+(ct.id===sel?'on':'')+'" data-act="dlSel" data-id="'+ct.id+'"'+(ok?'':' style="opacity:.6"')+'><div><b class="small">'+esc(ct.name)+'</b> <span class="tag green">'+esc(ct.region_name)+'</span>'+(R0.inland?' <span class="tag gray">'+UT('dl.inland')+'</span>':'')
-        +'<div class="tiny muted">'+dlGoods(ct).slice(0,3).map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)+'</div></div><div class="tiny" style="text-align:right">'+P.map((x,i)=>(x?'✅':'⬜')+UT('dl.pm.'+i)).join('<br>')+'</div></div>';
+        +'<div class="tiny muted">'+dlGoods(ct).map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)+'</div></div><div class="tiny" style="text-align:right">'+P.map((x,i)=>(x?'✅':'⬜')+UT('dl.pm.'+i)).join('<br>')+'</div></div>';
     }).join('')||'<div class="notice tiny">'+UT('dl.noCand')+'</div>';
     if(sel){const why=dlBlock(CITY(sel));h+='<button class="pixel-btn'+(why?'':' btn-gold')+'" style="width:100%;margin-top:6px;padding:8px"'+(why?' disabled':'')+' data-act="dlBuild" data-id="'+sel+'">'+(why?esc(why):UT(D.city?'btn.dlRebuild':'btn.dlBuild',{c:esc(CITY(sel).name),a:fmt(O.fee)}))+'</button>'}
   }
@@ -21186,6 +21482,126 @@ function buyReliefCard(){
   return '<div class="card" style="background:#eef2f8"><b class="small">'+UT('br.card.t')+'</b>'+L.map(([r,t])=>'<div class="tiny">'+UT('br.card.row',{r:esc(REG_NAME(r)),n:t-G.turn})+'</div>').join('')+'</div>';
 }
 {const _r=SHEETS.regional;SHEETS.regional=function(){const o=_r.apply(this,arguments);o.html=buyReliefCard()+o.html;return o}}
+
+/* ═════ [07zzzzzzzzzzzzzzzz_kanbune] ═════ */
+/* ======================= 御船年寄借（第三百八十四節，2026-11-30 修訂並實作） =======================
+ *  - 本地五階船奉行（reg_08）當面請託，一般商號即可申請（不限豪商），好感 60、打勝、−10，同一位官員冷卻 12 旬。
+ *  - 費用：一年（36 旬）8,000 兩，成功時付清；不加風聲、惡德；最多同時 3 艘。官員調職、撤職不影響已借合約。
+ *  - 官船不是店員、不佔船長名額、不必海運番頭；運量為海運七成、只買本業貨與御用品（不帶他行貨與私貨），遇險減半且船不會沒。
+ *  - 會受大口買付與大盤停貨二封鎖影響；賊亂時照常航行不停船。
+ *  - 商路頁一艘一張「⛵ 官船」卡，可改目的地、以拉霸調每趟委託金、暫停／恢復；到期前三旬提醒、到期交還船奉行。
+ *  狀態 G.kanbune=[{id,no,dest,budget,until,pause,warn}]；數值 ODDS.kanbune；文字 fav.rkanbune*、kb.*。 */
+const KBO=()=>ODDS.kanbune;
+const kbList=()=>G.kanbune||(G.kanbune=[]);
+const kbName=k=>UT('kb.shipName',{n:k.no||1});
+/** 可選目的地：已取得海運許可（入津御免）的港口城（有本業貨者排前）。 */
+function kbPortCands(){
+  const a=homeCity();if(!canSea(a))return [];
+  const own=voyNameSet();
+  return CITIES.filter(ct=>ct.id!==a.id&&canSea(ct)&&permitOf('sea',ct))
+    .map(ct=>({ct,d:distTurns(a,ct,'sea'),own:cityProds(ct).filter(n=>own.has(n))}))
+    .sort((x,y)=>(y.own.length?1:0)-(x.own.length?1:0)||y.own.length-x.own.length||x.d-y.d);
+}
+REG_FAVORS.push({k:'rkanbune',rank:5,local:true,faceOnly:true,cd:KBO().cd,pos:['reg_08'],avail:n=>localReg(n)&&kbList().length<KBO().max&&kbPortCands().length>0});
+REG_FAVORS.filter(f=>f.k==='rkanbune').forEach(f=>{f.name=UT('fav.rkanbune');f.desc=UT('fav.rkanbune.d',{n:KBO().turns,a:fmt(KBO().fee)})});
+{const _chk=regFavorCheck;regFavorCheck=function(f,n){
+  if(f&&f.k==='rkanbune'){
+    if(kbList().length>=KBO().max)return MSG('kb.max');
+    if(!kbPortCands().length)return MSG('kb.noPort');
+    if(G.silver<KBO().fee)return MSG('rfav.short',{a:fmt(KBO().fee)});
+  }
+  return _chk(f,n);
+}}
+REG_FAVOR.rkanbune=n=>{
+  const O=KBO(),L=kbList(),cands=kbPortCands();
+  const def=cands[0].ct;
+  const used=new Set(L.map(x=>x.no));let no=1;while(used.has(no))no++;
+  payPublic('spend.kanbune',O.fee);
+  const k={id:'kb'+G.turn+'_'+Math.floor(rnd()*1e4),no,dest:def.id,budget:O.defBudget,until:G.turn+O.turns,pause:false,warn:false};
+  L.push(k);
+  const s=kbName(k),t=NEWS('kb.grantN',{s,n:O.turns,c:def.name});pushNews(t);
+  return MSG('kb.grant',{s,n:O.turns,a:fmt(O.fee),c:def.name});
+};
+/** 官船出海風險：比照海運基本公式（固定膽識）再乘官船減半倍數。 */
+function kbRisk(d){
+  const R=ODDS.voyageRisk,O=KBO();
+  const base=clamp((R.seaBase+d*R.seaPerTurn)*(1-O.ca/R.courageDiv),R.min,R.max);
+  return base*O.riskMul*(G.flags.escort>0?R.escortMul:1);
+}
+/** 每旬（接在 autoVoyTick 之後）：處理到期提醒、到期交還、以及在港官船自動出發。 */
+function kbTick(log){
+  const L=G&&G.kanbune;if(!L||!L.length)return;
+  const O=KBO(),a=homeCity();
+  const say=(k,v,news)=>{const t=NEWS(k,v);if(news)pushNews(t);if(log)log.push(t)};
+  // 到期交還（在途的船照常跑完回港）與到期前提醒
+  for(let i=L.length-1;i>=0;i--){
+    const k=L[i],s=kbName(k),left=k.until-G.turn;
+    if(left<=0){L.splice(i,1);say('kb.expire',{s},true);continue}
+    if(left<=O.warnAt&&!k.warn){k.warn=true;say('kb.warn',{s,n:left},true)}
+  }
+  L.forEach(k=>{
+    if(k.pause)return;
+    if((G.ships||[]).some(x=>x.kanbune===k.id))return;   // 還在海上
+    const ct=CITY(k.dest),s=kbName(k);
+    if(!ct||!canSea(a)||!canSea(ct)||!permitOf('sea',ct)){say('kb.skip',{s,c:ct?ct.name:'？',w:UT('kb.noCand')});return}
+    if(typeof dpBlocked==='function'&&dpBlocked(ct)){say('kb.skip',{s,c:ct.name,w:MSG('dp.voyBlock',{r:REG_NAME(ct.region_id)}).replace(/[。！]$/,'')},true);return}
+    if(buyoutDepartureBlocked(ct)){say('kb.wait',{s,c:ct.name});return}
+    const budget=Math.max(100,Math.floor(k.budget||O.defBudget));
+    if(G.silver<budget){say('kb.broke',{s,c:ct.name,b:fmt(budget)},true);return}
+    const d=distTurns(a,ct,'sea'),bo=buyoutSnapshot(ct),unl=unloadProds(ct.id);
+    payPublic('spend.voyage|'+ct.id,budget);
+    G.ships.push({
+      id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,kanbune:k.id,origId:ct.id,mode:'sea',eta:d,eta0:d,
+      risk:kbRisk(d),feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,
+      cost:budget,budget,start:G.turn,capt:'kb_'+k.id,captName:s,cs:O.cs,ca:O.ca,capMul:O.capMul,noCross:true,
+      buyout:bo.hit,buyRelief:!!bo.relief,mtyCap:mtyCapMul('sea'),mtyRisk:mtyRiskMul(),
+      buyoutY:bo.y,buyoutM:bo.m,buyoutRegion:bo.rid,supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,stockRes:originReserveShip(ct,'sea',O.capMul,true,unl)
+    });
+    say('kb.go',{s,b:fmt(budget),c:ct.name});
+  });
+}
+{const _av=autoVoyTick;autoVoyTick=function(log){const r=_av.apply(this,arguments);kbTick(log);return r}}
+{const _mc=moveClearCity;moveClearCity=function(){const r=_mc.apply(this,arguments);if(G)G.kanbune=[];return r}}
+/** 商路頁：官船卡（有借官船時才出現，一艘一張操作區）。 */
+function kbCard(){
+  const L=G&&G.kanbune;if(!L||!L.length)return '';
+  const O=KBO(),a=homeCity(),cands=kbPortCands();
+  let h='<div class="card" style="background:#eef4f8"><b class="small">'+UT('kb.title')+'</b><div class="tiny muted">'+UT('kb.lead')+'</div>';
+  h+=L.map((k,i)=>{
+    const ct=CITY(k.dest),ship=(G.ships||[]).find(x=>x.kanbune===k.id),left=Math.max(0,k.until-G.turn);
+    const st=ship?UT('kb.st.out',{n:ship.eta}):k.pause?UT('kb.st.pause'):UT('kb.st.home');
+    const open=UI.s.kbOpen===k.id,bid='kb-b-'+k.id,lid='kb-bl-'+k.id;
+    let r='<div style="margin-top:6px;padding-top:6px'+(i?';border-top:1px dashed #a7b8c6':'')+'">';
+    r+='<div class="row small" style="gap:6px;align-items:center"><span>'+UT('kb.row',{n:esc(kbName(k)),c:esc(ct?ct.name:'？'),d:ct&&canSea(a)&&canSea(ct)?distTurns(a,ct,'sea'):'?'})+'</span><div style="display:flex;gap:4px;flex:none">'
+      +'<button class="pixel-btn btn-sm" data-act="kbDestToggle" data-id="'+k.id+'">'+UT(open?'btn.kbHide':'btn.kbDest')+'</button>'
+      +'<button class="pixel-btn btn-sm'+(k.pause?' btn-gold':'')+'" data-act="kbPause" data-id="'+k.id+'">'+UT(k.pause?'btn.kbResume':'btn.kbPause')+'</button></div></div>';
+    r+='<div class="tiny muted">'+UT('kb.rowSub',{l:left,s:st})+'</div>';
+    r+='<div class="tiny" style="margin-top:3px" id="'+lid+'">'+UT('kb.budget',{a:fmt(k.budget)})+'</div>';
+    r+=stepRow('<input id="'+bid+'" type="range" min="100" max="'+O.maxBudget+'" step="100" value="'+k.budget+'" data-chg="kbBudget" data-id="'+k.id+'" data-lbl="'+lid+'">',bid,k.budget<=100,k.budget>=O.maxBudget);
+    if(open){
+      r+='<div class="tiny muted" style="margin-top:4px">'+UT('kb.pickLead')+'</div>';
+      r+=cands.map(x=>'<div class="mkt-row '+(x.ct.id===k.dest?'on':'')+'" data-act="kbDestSet" data-id="'+k.id+'" data-dest="'+x.ct.id+'"><div><b class="small">'+esc(x.ct.name)+'</b> <span class="tag green">'+esc(x.ct.region_name)+'</span><div class="tiny muted">'+(x.own.length?x.own.map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP):UT('kb.noOwn'))+'</div></div><div class="tiny muted">'+UT('kb.turns',{d:x.d})+'</div></div>').join('')||'<div class="notice tiny">'+UT('kb.noCand')+'</div>';
+    }
+    return r+'</div>';
+  }).join('');
+  return h+'</div>';
+}
+ACT.kbDestToggle=el=>{UI.s.kbOpen=UI.s.kbOpen===el.dataset.id?null:el.dataset.id;renderRoutes()};
+ACT.kbDestSet=el=>{
+  const k=kbList().find(x=>x.id===el.dataset.id),ct=CITY(el.dataset.dest);if(!k||!ct)return;
+  k.dest=ct.id;UI.s.kbOpen=null;sfx.tap();save();toast(MSG('kb.destOk',{s:kbName(k),c:ct.name}));renderRoutes();
+};
+ACT.kbPause=el=>{
+  const k=kbList().find(x=>x.id===el.dataset.id);if(!k)return;
+  k.pause=!k.pause;sfx.tap();save();toast(MSG(k.pause?'kb.pauseOk':'kb.resumeOk',{s:kbName(k)}));renderRoutes();
+};
+CHG.kbBudget=el=>{
+  const k=kbList().find(x=>x.id===el.dataset.id);if(!k)return;
+  k.budget=clamp(Math.floor(Number(el.value)||100),100,KBO().maxBudget);
+  const lb=document.getElementById(el.dataset.lbl);if(lb)lb.innerHTML=UT('kb.budget',{a:fmt(k.budget)});
+  stepSync(el);save();
+};
+
 
 
 'use strict';
