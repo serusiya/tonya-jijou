@@ -947,7 +947,7 @@ const ODDS={
   voyageRisk:{name:'委託採買每旬遇險率',sea:0.03,land:0.022,guardLand:0.004,min:0.03,max:0.35,escortMul:0.5},
   voyageKind:{name:'委託採買：夾帶他行貨的機率（第三百五十三節；有沒有本業貨都一樣，不再整船改買他行貨）、夾帶最多用掉委託金與單趟運量的比例；唐物藥種夾帶違禁品的機率、數量、只夾帶哪幾樣（珍陀酒、珈琲豆、黑糖）',cross:0.2,xShare:0.2,xLoad:0.2,carry:0.2,carryMin:3,carryMax:5,carryItems:['wine','glass','cloth']},
   originSupply:{name:'每城、每項貨、每月固定的產地供貨指數；豐歉影響產地價與每旬產量',min:0.60,max:1.40,priceSlope:0.30,priceMin:0.85,priceMax:1.15,priceJitter:0.06,production:{staple:1.15,normal:0.85,luxury:0.35},repeat:{staple:0.8,normal:0.6,luxury:0.4}},
-  originStock:{name:'產地存貨（第三百八十三節）：最多保留旬數、豐歉門檻（約兩成歉收／六成普通／兩成豐收）、對應每旬船數、分類產量倍率、低於總量幾成顯示「當地貨源已被買走大半」',keepTurns:3,lowIdx:0.85,highIdx:1.15,tier:[1/3,2/3,1],kindMul:{staple:1,normal:0.75,luxury:0.3},depletedRatio:0.5},
+  originStock:{name:'產地存貨（第三百八十三、四百零六節）：最多保留旬數、豐歉門檻（約兩成歉收／六成普通／兩成豐收）、各類貨品每旬產量 [歉收,普通,豐收]、低於總量幾成顯示「當地貨源已被買走大半」',keepTurns:3,lowIdx:0.85,highIdx:1.15,prod:{staple:[60,120,180],normal:[30,60,90],luxury:[10,20,30]},depletedRatio:0.5},
   voyageMix:{name:'多項本業貨的委託採買分配：少數均衡，多數偏重或集中於一項',balanced:0.10,biased:0.60,biasedMin:0.60,biasedMax:0.75,focusMin:0.75,focusMax:0.90,supplyPow:1.5,pricePow:2},
   smugRisk:{name:'走私船每旬遇險率',p:0.04,min:0.03,max:0.45},
   /* —— 跨行貨物 —— */
@@ -1762,10 +1762,10 @@ const UI_TXT={
   'sc.allowRefuse':'「{n}」：{l}',
   'sc.allowGreedy':'「{n}」：{l} {g}',
   'ci.cap':'運量',
-  'ci.capVal':'{w}（海運一趟 {s} 件、陸運一趟 {l} 件）',
-  'rt.capT.sea':'📦 本業貨一趟能運多少（海運）',
-  'rt.capT.land':'📦 本業貨一趟能運多少（陸運）',
-  'rt.capRow':'{n} <span class="tag gray">{w}</span> 一趟 {q} 件',
+  'ci.capVal':'海運一趟 {s} 件、陸運一趟 {l} 件',
+  'rt.capT.sea':'📦 海運一趟運量',
+  'rt.capT.land':'📦 陸運一趟運量',
+  'rt.capRow':'目前一趟最多 {q} 件（不限貨種）',
   'btn.fireConfirm':'⚠ 確認辭退',
   'btn.fireDock':'辭退',
   'btn.go':'前往大店屋敷 ▶',
@@ -2867,7 +2867,7 @@ const UI_TXT={
   'wiki.wikiRegion.5':'朱紅線為街道，黑點為里程。',
   'wiki.wikiRegion.6':'{a}<div class="tiny muted" style="margin-top:3px">紅色名牌＝本店駐節城。天守閣＝行政都市，礦山＝礦產，帆船＝港口要衝，關門＝陸路要衝，茅屋＝農林。{b}點城市可看詳情。</div></div>',
   'wiki.h.4':'<div class="notice tiny">點物品查看說明（產地、季節、損耗、管制與公會）。</div>',
-  'wiki.body.4':'{a}</span> <span class="tag gray">{w}</span></span><span class="muted">基準 {b} 兩·產地 {c} 城</span></div>',
+  'wiki.body.4':'{a}</span></span><span class="muted">基準 {b} 兩·產地 {c} 城</span></div>',
   'wiki.wikiGoods':'{a} 的貨品',
   'wiki.wikiGoods.2':'{a} 種',
   'wiki.h.5':'{a}<div class="row" style="border-bottom:1px solid #b5a98f;padding-bottom:5px"><div><b>📖 遊戲百科</b><div class="tiny muted">玩法、官府與物產的總覽。各地城市見「地圖」。</div></div></div>',
@@ -5707,7 +5707,8 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  * ===================================================================== */
 const CHANGELOG=[
   {date:'2026年11月30日',items:[
-    '產地供貨改版（產地存貨）：每座城每項物產每旬依豐歉產出一批、最多放三旬；委託採買、自動排程、官船、直達線與回程採買皆從同一份存貨預扣並於歸來退回未買餘量，取消同月商隊順位折減。',
+    '運量設定更新：取消商品「笨重／一般／輕巧」三檔區分，改為單一基本運量（海運一趟 180 件、陸運一趟 60 件），商路頁、物品說明與百科同步簡化。',
+    '產地供貨改版（產地存貨）：每座城每項物產每旬依豐歉產出一批、最多放三旬（必需品 60／120／180、一般品 30／60／90、奢侈品 10／20／30）；委託採買、自動排程、官船、直達線與回程採買皆從同一份存貨預扣並於歸來退回未買餘量，取消同月商隊順位折減。',
     '新增「御船年寄借」：向本地五階船奉行當面請託，可用 4,000 兩租借一年官船（最多三艘）自動跑固定海運航線，不佔船長名額、不必海運番頭、運量七成、只買本業貨、遇險減半且賊亂不停船，於商路頁設定目的地與每趟委託金。',
     '闇商代出調整：人口督促期間請闇商人協助出貨時，被看穿的機率大幅調降。',
     '修正：未登場的互斥行業貨品（醬漬問屋或魚屋）不再透過抵押借錢、官吏硬塞、旅商換貨、朋友寄倉或逛祭典／初詣取得。',
@@ -6970,11 +6971,9 @@ function distTurns(a,b,mode){
 }
 /* 單趟運量上限：笨重的民生必需品與礦木較少，輕巧高價的奢侈品較多 */
 /** 單趟運量上限（依貨物笨重/一般/輕巧）。 */
-const CAP_LAND={heavy:30,normal:50,light:80},CAP_SEA={heavy:120,normal:150,light:200};
-/** 貨物重量等級：奢侈品輕巧、必需品與礦木笨重、其餘一般。 */
-function weightClass(name){const c=COMM_MAP[name];if(c.luxury)return 'light';if(c.staple||c.sys==='mining'||c.sys==='timber')return 'heavy';return 'normal'}
-/** 某物品某運輸方式的單趟運量上限。 */
-function capOf(name,mode){const w=weightClass(name),m=typeof mtyCapMul==='function'?mtyCapMul(mode):1;return mode==='sea'?Math.round(CAP_SEA[w]*regT('sea')*m):Math.round(CAP_LAND[w]*roadMult()*regT('land')*m)}   // 西道海運、東海道陸運 1.4 倍（第三百一十四節；與開闢道路相乘）   // 開闢道路：本地區陸運運量加倍，產地可買量跟著加倍（07zzp_works.js）
+const CAP_LAND=60,CAP_SEA=180;
+/** 某物品某運輸方式的單趟運量上限（已取消笨重／一般／輕巧三檔，海運 180、陸運 60，第四百零五節）。 */
+function capOf(name,mode){const m=typeof mtyCapMul==='function'?mtyCapMul(mode):1;return mode==='sea'?Math.round(CAP_SEA*regT('sea')*m):Math.round(CAP_LAND*roadMult()*regT('land')*m)}   // 西道海運、東海道陸運 1.4 倍（第三百一十四節；與開闢道路相乘）   // 開闢道路：本地區陸運運量加倍（07zzp_works.js）
 /** 運輸許可：海運需該地區的進港泊位許可、陸路需本地區的關所通行手形（遠國奉行所核發）。 */
 const permitOf=(mode,ct)=>mode==='sea'?(ct?seaPermitFor(ct):anySea()):landPermit();
 /** 船長/飛腳的膽識與商才換算成遇險率倍數（0.7～1.3）。 */
@@ -9572,7 +9571,7 @@ ACT.commInfo=el=>{
   const n=el.dataset.n,c=COMM_MAP[n],i=COMM_INFO[n];if(!c||!i)return;
   UI.showInfo(UT('ci.title',{n:c.short}),'<div class="small"><span class="tag">'+NM('kind',c.kind)+'</span> <span class="tag gray">'+esc(i.origin_type)+'</span>'+(c.flam?' <span class="tag red">'+UT('mk.flam')+'</span>':'')+'</div>'
    +ik(UT('ci.sys'),i.system_name)+ik(UT('ci.sysDesc'),i.system_desc)+ik(UT('ci.full'),i.name)+ik(UT('ci.unit'),i.unit)+'<div class="ik">'+UT('ci.base')+'</div><div class="iv">'+UT('ci.baseVal',{p:fmt1(c.base),d:(decayNow(c)*100).toFixed(1)})+(ODDS.spoil.amp[n]?UT('ci.spoilSeason'):'')+'</div>'
-   +ik(UT('ci.cap'),UT('ci.capVal',{w:NM('weight',weightClass(n)),s:capOf(n,'sea'),l:capOf(n,'land')}))+ik(UT('ci.regions'),(i.primary_regions||[]).join(NAMES_SEP))+ik(UT('ci.season'),i.seasonal_traits)+ik(UT('ci.vol'),i.price_volatility)+ik(UT('ci.demand'),i.demand_strata)+ik(UT('ci.decay'),i.decay_rate));
+   +ik(UT('ci.cap'),UT('ci.capVal',{s:capOf(n,'sea'),l:capOf(n,'land')}))+ik(UT('ci.regions'),(i.primary_regions||[]).join(NAMES_SEP))+ik(UT('ci.season'),i.seasonal_traits)+ik(UT('ci.vol'),i.price_volatility)+ik(UT('ci.demand'),i.demand_strata)+ik(UT('ci.decay'),i.decay_rate));
 };
 /** 物品旁的『ⓘ說明』按鈕。 */
 const infoBtn=n=>'<span class="ibtn" data-act="commInfo" data-n="'+esc(n)+'">'+UT('ci.btn')+'</span>';
@@ -11340,7 +11339,7 @@ function voyagePanel(){
 }
 /** 本業貨一趟能運多少（運量說明，第二百七十一節）：依海運或陸運列出每項本業貨的輕重與件數。 */
 function voyCapCard(mode){
-  return '<div class="card tiny" style="margin:4px 0"><b class="small">'+UT('rt.capT.'+mode)+'</b><div class="row" style="flex-wrap:wrap;gap:4px 10px;justify-content:flex-start;margin-top:2px">'+mkComms().map(c=>'<span>'+UT('rt.capRow',{n:esc(c.short),w:NM('weight',weightClass(c.name)),q:capOf(c.name,mode)})+'</span>').join('')+'</div></div>';
+  return '<div class="card tiny" style="margin:4px 0"><b class="small">'+UT('rt.capT.'+mode)+'</b><div class="tiny muted" style="margin-top:2px">'+UT('rt.capRow',{q:capOf(null,mode)})+'</div></div>';
 }
 /** 採買日誌：時間（遭難時紅字）、人名與去處、貨物表（貨名、數量、總價；遭難時數量下方紅字損失）、花費與退回。
  *  舊紀錄沒有分項資料，照原文完整列出。 */
@@ -11503,8 +11502,8 @@ const originSupplyForShip=(s,dest,name)=>s.supplyY===undefined?1:originSupplyInd
 
 /* ======================= 產地存貨（第三百八十三節） =======================
  * - 每座城的每項物產每旬產出一批，最多放三旬（dt = 2, 1, 0）；到第四旬清掉最舊的一批。
- * - 豐歉沿用每月供貨指數：歉收（約兩成）1/3 船、普通（約六成）2/3 船、豐收（約兩成）1 船；
- *   一船＝CAP_SEA[weightClass(name)]，再乘分類倍率（必需 1／一般 0.75／奢侈 0.3）。
+ * - 豐歉沿用每月供貨指數（約兩成歉收／六成普通／兩成豐收），直接查 ODDS.originStock.prod 各類單旬產量：
+ *   必需品 60/120/180、一般品 30/60/90、奢侈品 10/20/30（第四百零六節）。
  * - 存檔只記 G.originUsed['cityId|name'][batchTurn] = 已扣量；過期自動清除。舊存檔視為滿三旬未動。
  * - 大口買付月份：存貨清空、產量 0；買付苦情期間保留三分之一存貨與產量。 */
 const originUsedMap=()=>G.originUsed||(G.originUsed={});
@@ -11516,12 +11515,12 @@ function turnDateBack(dt){
 }
 function originBatchProd(ct,name,y,m,c){
   const S=ODDS.originStock,i=originSupplyIndex(ct.id,name,y,m);
-  const tier=i<S.lowIdx?S.tier[0]:i>S.highIdx?S.tier[2]:S.tier[1];
-  const km=S.kindMul[originSupplyKind(name)]||0.75;
+  const ti=i<S.lowIdx?0:i>S.highIdx?2:1;
+  const base=(S.prod[originSupplyKind(name)]||S.prod.normal)[ti];
   const bo=buyoutActive(ct.region_id,y,m,c);
   const boMul=bo?(buyReliefOn(ct.region_id)?ODDS.buyRelief.share:0):1;
   if(boMul<=0)return 0;
-  return Math.max(1,Math.round(CAP_SEA[weightClass(name)]*tier*km*boMul));
+  return Math.max(1,Math.round(base*boMul));
 }
 function originStockPrune(){
   const M=G&&G.originUsed;if(!M)return;
@@ -12428,7 +12427,7 @@ function wikiGoods(){
   let h=UT('wiki.h.4');
   SYS.forEach(s=>{
     const list=by[s.key]||[];if(!list.length||(G&&s.key===absentSys()))return;   // 這一局沒有的行業（魚屋或醬漬問屋）不列
-    const body=list.slice().sort((a,b)=>a.base-b.base).map(c=>{const n=(CITIES.filter(ct=>cityProds(ct).includes(c.name)).length);return '<div class="row tiny" style="margin-top:3px" data-act="commInfo" data-n="'+esc(c.name)+'"><span><span class="tag clk">'+esc(c.short.slice(0,8))+'</span> <span class="tag '+(c.luxury?'gold':c.staple?'green':'gray')+'">'+UT('wiki.body.4',{a:NM('kind',c.kind),w:NM('weight',weightClass(c.name)),b:fmt1(c.base),c:n})}).join('');
+    const body=list.slice().sort((a,b)=>a.base-b.base).map(c=>{const n=(CITIES.filter(ct=>cityProds(ct).includes(c.name)).length);return '<div class="row tiny" style="margin-top:3px" data-act="commInfo" data-n="'+esc(c.name)+'"><span><span class="tag clk">'+esc(c.short.slice(0,8))+'</span> <span class="tag '+(c.luxury?'gold':c.staple?'green':'gray')+'">'+UT('wiki.body.4',{a:NM('kind',c.kind),b:fmt1(c.base),c:n})}).join('');
     h+=wikiBox('s'+s.key,UT('wiki.wikiGoods',{a:esc(s.name)}),body,UT('wiki.wikiGoods.2',{a:list.length}));
   });
   return h;
@@ -21157,7 +21156,7 @@ function dlDeliver(log){
   makeVoyageMix(its);
   let load=O.load;if(buyoutActive(ct.region_id,G.year,G.month,G.cycle))load*=O.buyout;   // 產地地區的大口買付：只送一半
   let room=Math.max(0,invCap()-invUsed()-pendingQty());
-  its.sort((a,b)=>b.w-a.w).forEach(x=>{const av=originStockAvail(ct,x.n);x.q=Math.max(0,Math.min(room,av,Math.floor(load*x.w*CAP_SEA[weightClass(x.n)]*(x.si<0.75?O.famine:1))));room-=x.q});   // 凶作份量減半；從共用產地存貨扣（第三百八十三節）
+  its.sort((a,b)=>b.w-a.w).forEach(x=>{const av=originStockAvail(ct,x.n);x.q=Math.max(0,Math.min(room,av,Math.floor(load*x.w*CAP_SEA*(x.si<0.75?O.famine:1))));room-=x.q});   // 凶作份量減半；從共用產地存貨扣（第三百八十三、四百零五節）
   const L=its.filter(x=>x.q>0);if(!L.length){const t=NEWS('dl.full',{c:ct.name});pushNews(t);log.push(t);return}
   L.forEach(x=>originStockTake(ct,x.n,x.q));
   const risk=clamp((voyRisk(cap,R0.d,'sea')+(R0.inland?voyRisk(cour,1,'land'):0))*O.risk*mtyRiskMul(),0,0.5);
