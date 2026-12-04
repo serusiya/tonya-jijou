@@ -886,7 +886,7 @@ const ODDS={
   /* —— 每旬隨機事件（旬報）—— */
   eventRate:{name:'每旬隨機事件發生率',p:0.75},
   eventW:{name:'當季事件抽選權重（相對值）',fire:3,famine:2,harvest:2,typhoon:2,plague:2,military:2,sword:2,flower:2,dump:2,boom:2,inspect:2,fall:1.5,greed:1.5,thief:1.2,renqing:1.2},
-  officialTransfer:{name:'本城官員與外地官員互調（每旬）',p:0.10},
+  officialTransfer:{name:'本城官員與外地同系同階官員互調（每旬，第四百一十三節）：pRank＝一到六階每位官員每旬被調走的機率（低階常換、五六階很少動）；到任未滿 minTenure 旬不調；一旬最多一人',pRank:[0.006,0.006,0.003,0.003,0.001,0.001],minTenure:72},
   residenceTransfer:{name:'名門宅邸人物與外地同身分人物互換（每旬）；好感 ≥ keepAff 的本城熟人不搬走（第三百八十八節）',p:0.10,keepAff:60},
   fallScapegoat:{name:'官員受你牽連（好感<10）把罪責推給你',p:0.6},
   extortExp:{name:'官員索賄（含壓驚錢）開口後幾旬沒付就作廢、好感扣幾成（第三百八十一節）',turns:9,cut:0.3},
@@ -5693,6 +5693,8 @@ const NEWS_TXT={
   "dl.unpaid":"🚚【直達線】從【{c}】送來的貨要 {a} 兩，現款不夠，這一旬沒收；再付不出就斷線。",
   "dl.noGoods":"🚚【直達線】【{c}】這一旬沒有本業能賣的日常貨，沒有送。",
   "dl.full":"🚚【直達線】倉裡放不下，【{c}】的貨這一旬沒收。",
+  "dl.noStock":"🚚【直達線】【{c}】的貨源這陣子被買空了，這一旬沒有貨送來。",
+  "dl.none":"🚚【直達線】【{c}】這一旬沒有貨送來。",
   "dl.end.unpaid":"🚚【直達線】連兩旬付不出貨款，【{c}】的直達線斷了，建立費也不退。",
   "dl.end.chief":"🚚【直達線】大番頭不在了，【{c}】的直達線沒人打理，停了。",
   "dl.end.crew":"🚚【直達線】沒有空閒的{r}頂上，【{c}】的直達線停了。",
@@ -5751,8 +5753,10 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 const CHANGELOG=[
   {date:'2026年12月4日',items:[
     '協議配額設定更新：配額只有一兩件的冷門貨，多出一件不算違約；被查獲時旬報會說是哪項貨。',
-    '修正：曾經超量出貨一次，之後就再也接不到御藏納；現在每期例會後重新起算。',
+    '御藏納改為只要還在協議裡就有機會接到；沒被查獲的超量官府不知道，不再影響。',
     '番付：闇商代出被看穿，另記為「暗中代出被看穿」，不再寫成超賣。',
+    '產地直達線：產地碰上大口買付的月份照約定送一半；沒送到貨時旬報會寫清楚是倉庫放不下還是產地沒貨。',
+    '官員調動改為同系同階對調，低階常換、高階很少動，到任滿兩年才會調走。',
     '新增「去市場擺攤」：現款落到兩千兩以下時，店裡的人會建議自己批貨去市場賣，主畫面多一顆大按鈕。新增「替官府跑腿」：認識的一二階官員可以找你抄寫跑腿，拿點謝禮。「去店裡幫忙」改為知名度更高才停止。',
     '存檔改進：花了行動值的事做完就存檔；旬報後的來訪、忘年會、番付號外看完才算數，重新整理頁面後會接著跳出來，不再消失。',
     '查貨改版：官吏查貨、奉行所搜查、庫存「來路不明」查扣合併成官吏查貨。風聲不再招來搜查；袖之下期間官差不上門。密庫沒東西時賄賂不加風聲，公事公辦多半無事；密庫有走私貨時不打點就會被翻出來。查貨視窗要選了才能關。',
@@ -6175,9 +6179,9 @@ function officialMigrate(){
     if(Object.values(G.world.npcs).some(n=>n.cityId===G.cityId&&n.pos&&n.pos.court===court&&n.pos.rank===rank&&alive(n.cid)))return;
     const p=posPick(court,rank),free=a=>CHARS.filter(c=>!G.world.npcs[c.id]&&c.birth_year<=G.year-a&&c.death_year>G.year+2&&hasRole(c,'official'));
     let pool=free(rank>=3?30:22);if(!pool.length)pool=free(18);              // 名冊裡年長的官員用完時，放寬年齡
-    if(pool.length){const c=pick(pool);G.world.npcs[c.id]={cid:c.id,cityId:G.cityId,role:'official',pos:{court,rank,posId:p.id}};addKnown(c.id);return}
+    if(pool.length){const c=pick(pool);G.world.npcs[c.id]={cid:c.id,cityId:G.cityId,role:'official',pos:{court,rank,posId:p.id},postT:G.turn};addKnown(c.id);return}
     const far=Object.values(G.world.npcs).filter(n=>n.role==='official'&&n.pos&&n.pos.court!=='region'&&n.cityId!==G.cityId&&alive(n.cid));   // 名冊也用完：從外地調一位官員來補
-    if(far.length){const n=pick(far);n.cityId=G.cityId;n.pos={court,rank,posId:p.id};addKnown(n.cid)}
+    if(far.length){const n=pick(far);n.cityId=G.cityId;n.pos={court,rank,posId:p.id};n.postT=G.turn;addKnown(n.cid)}
   }));
 }
 /* 官員病逝或離任後，由未入名冊的同名冊人物遞補 */
@@ -6185,7 +6189,7 @@ function officialMigrate(){
 function replaceOfficial(old){
   const pool=CHARS.filter(c=>!G.world.npcs[c.id]&&c.birth_year<=G.year-25&&c.death_year>G.year+2&&hasRole(c,'official'));
   if(!pool.length)return null;
-  const c=pick(pool);G.world.npcs[c.id]={cid:c.id,cityId:old.cityId,role:'official',pos:Object.assign({},old.pos)};
+  const c=pick(pool);G.world.npcs[c.id]={cid:c.id,cityId:old.cityId,role:'official',pos:Object.assign({},old.pos),postT:G.turn};   // 遞補者從今天起算任期
   return c.id;
 }
 
@@ -7431,16 +7435,23 @@ function rumorsOf(cid){
 }
 
 /* ---------- 承諾 ---------- */
-/** 每旬人物流動：本城與同一座外地城市各交換一人，不增減各城職缺與宅邸人數。 */
+/** 官員到任的旬（任期起算）。開局就在任或舊存檔沒有紀錄的，當作已在任 0～108 旬（第四百一十三節）。 */
+function offSince(n){if(n.postT===undefined)n.postT=G.turn-rint(0,108);return n.postT}
+/** 每旬人物流動：本城與同一座外地城市各交換一人，不增減各城職缺與宅邸人數。
+ *  官員（第四百一十三節）：只跟外地同系同階的官員對調（官職不變、只換人）；每位本城官員照官階有各自的被調機率（低階常換、五六階很少動），
+ *  到任未滿兩年（72 旬）不調，一旬最多一人。自己扶持的浪人官員、巡迴在外的不調。 */
 function peopleMoveTick(log){
-  if(roll('officialTransfer')){
-    const local=officialsOf(G.cityId).filter(n=>!n.ronin);   // 自己扶持的浪人官員不調動
-    const foreign=Object.values(G.world.npcs).filter(n=>n.role==='official'&&n.cityId!==G.cityId&&n.pos&&n.pos.court!=='region'&&alive(n.cid));
-    if(local.length&&foreign.length){
-      const out=pick(local),incoming=pick(foreign),foreignId=incoming.cityId;
+  {
+    const T=ODDS.officialTransfer;
+    const local=shuffle(officialsOf(G.cityId).filter(n=>!n.ronin&&!awayNow(n)&&G.turn-offSince(n)>=T.minTenure));
+    const out=local.find(n=>chance(T.pRank[clamp(n.pos.rank,1,6)-1]||0));
+    const foreign=out?Object.values(G.world.npcs).filter(n=>n.role==='official'&&n.cityId!==G.cityId&&n.pos&&n.pos.court===out.pos.court&&n.pos.rank===out.pos.rank&&alive(n.cid)):[];
+    if(out&&foreign.length){
+      const incoming=pick(foreign),foreignId=incoming.cityId;
       const homePos=out.pos,foreignPos=incoming.pos;
       out.cityId=foreignId;out.pos=foreignPos;
       incoming.cityId=G.cityId;incoming.pos=homePos;
+      out.postT=G.turn;incoming.postT=G.turn;
       addKnown(incoming.cid);
       logRel(out.cid,MSG('log.transferOut',{c:CITY(foreignId).name}));
       logRel(incoming.cid,MSG('log.transferIn',{c:CITY(foreignId).name,p:posTitle(incoming)}));
@@ -14237,7 +14248,7 @@ function meetingPayout(log){
     const rv=rivalsHere(),ok=rv.filter(n=>!msOf(n).caught).length+1,pot=C.pot||0,amt=costOf('guildBond');
     if(pot>0){const sh=Math.round(pot/ok);G.silver+=sh;if(TURNRP)TURNRP.guildDiv=(TURNRP.guildDiv||0)+sh;const t=NEWS('guild.div',{k:Math.round(pot/amt),n:ok,sh:fmt(sh)});pushNews(t);log.push(t);sfx.coin()}
   }
-  C.pot=0;C.cheated=0;rivalsHere().forEach(n=>{msOf(n).caught=false});   // 新的一期：你的超量紀錄也歸零（御藏納看「本期未違約」，第四百零八節）
+  C.pot=0;C.cheated=0;rivalsHere().forEach(n=>{msOf(n).caught=false});   // 新的一期：你的超量紀錄也歸零（只作紀錄；御藏納已改為只看是否還在協議裡，第四百一十二節）
 }
 /** 新方針立即生效：重算本旬本業貨的同業供給與市價。 */
 function meetResupply(){ownComms().forEach(c=>{const m=G.mk[c.name];m.so=rivalSupply(c,m,false)});syncPrices()}
@@ -15510,7 +15521,7 @@ function roninSeat(cid,court,rank){
   const old=Object.values(G.world.npcs).find(x=>x.cid!==cid&&x.cityId===G.cityId&&x.pos&&x.pos.court===court&&x.pos.rank===rank&&alive(x.cid));
   let far='';
   if(old){const others=CITIES.filter(c=>c.id!==G.cityId);const to=pick(others);old.cityId=to.id;far=to.name;logRel(old.cid,MSG('log.transferOut',{c:to.name}))}
-  n.role='official';n.pos={court,rank,posId:p.id};n.ronin=true;n.cityId=G.cityId;   // 安插、升官都在你住的城（第三百九十一節）
+  n.role='official';n.pos={court,rank,posId:p.id};n.ronin=true;n.cityId=G.cityId;n.postT=G.turn;   // 安插、升官都在你住的城（第三百九十一節）
   const r=R(cid);r.lockAff=true;setAff(r,100);
   return {old:old?old.cid:null,far,title:p.title};
 }
@@ -20046,7 +20057,7 @@ ACT.help=el=>{
 /* ═════ [kura] ═════ */
 'use strict';
 /* ★檔案總覽：御藏納（協議成員專屬官方物資採買；DESIGN_NOTES 第四百節）
- * - 只給參加並遵守協議的成員（本期未超量出貨〔G.cartel.cheated，每次例會歸零〕、非大盤停貨、非遷居籌備、非遠島）。
+ * - 只給協議成員（被查獲就會被踢出協議，所以「還在協議裡」就是本期沒被查獲；沒被抓到的私下超量官府不知道，不影響；第四百一十二節）。非大盤停貨、非遷居籌備、非遠島。
  * - 例會之後第 1～5 旬（例會那一旬不算；winLo～winHi）之間隨機抽一旬必定由在城町奉行所六階長官以「旬報後來訪」發布（確保連交 3 旬不跨下次例會）。
  * - 隨機挑 1～2 項本業已取得交易許可的必需品或一般品（不含奢侈品、排除禁酒令中的清酒）；
  *   每旬約本城穩定供貨線 0.5～0.8 倍（2 項分攤），並受整張 3 旬合計總價上限 5,000 兩鉗制。
@@ -20055,7 +20066,7 @@ ACT.help=el=>{
  * - 狀態 G.kura={mt,dueT,offered,active:{cid,items:[{name,qty,unit,filled}],left,start}|null}；數值 ODDS.kura。 */
 const KU=()=>ODDS.kura;
 const kuraState=()=>G.kura||(G.kura={mt:null,dueT:null,offered:false,active:null});
-const kuraEligible=()=>!!(G&&!G.ended&&guildMember()&&!G.cartel.cheated&&!(G.exile>0)&&!(typeof dpStop==='function'&&dpStop())&&!(typeof moving==='function'&&moving()));
+const kuraEligible=()=>!!(G&&!G.ended&&guildMember()&&!(G.exile>0)&&!(typeof dpStop==='function'&&dpStop())&&!(typeof moving==='function'&&moving()));
 /** 發布御藏納的町奉行所長官：優先在城六階官員，極端空缺時退回在城最高階官員。 */
 function kuraOfficial(){
   const L=officialsOf(G.cityId).filter(n=>n.pos&&alive(n.cid)&&!jailed(n)&&!awayNow(n));
@@ -20094,7 +20105,7 @@ function kuraAbort(log){
 /** 每旬（自動出貨之前）：交出這一旬的御藏納；不算本城出貨、不壓行情、不計配額。 */
 function kuraDeliver(log){
   const S=G&&G.kura,A=S&&S.active;if(!A||G.turn<A.start)return;
-  if(!guildMember()||G.cartel.cheated){kuraAbort(log);return}
+  if(!guildMember()){kuraAbort(log);return}
   let amt=0,short=false;const parts=[];
   A.items.forEach(it=>{
     const c=COMM_MAP[it.name];if(!c)return;
@@ -20122,7 +20133,7 @@ function kuraDeliver(log){
 function kuraTick(log){
   if(!G||G.ended)return;
   const S=kuraState(),K=KU();
-  if(S.active&&(!guildMember()||G.cartel.cheated))kuraAbort(log);
+  if(S.active&&!guildMember())kuraAbort(log);
   const mt=G.guild?G.guild.mt:null;
   if(mt!=null&&S.mt!==mt){S.mt=mt;S.offered=false;S.dueT=mt+rint(K.winLo,K.winHi)}
   if(!S.offered&&!S.active&&S.dueT!=null&&G.turn>=S.dueT&&G.turn<=S.mt+K.winHi&&kuraEligible()){
@@ -20153,7 +20164,7 @@ FACE_EXT.kura=(e)=>{
 ACT.kuraTake=()=>{
   const o=UI.s.kuraOffer;UI.s.kuraOffer=null;if(!o)return UI.hideInfo();
   if(moving()){toast(UT('mv.noNew'));return UI.hideInfo()}
-  if(!guildMember()||G.cartel.cheated){toast(UT('kura.noMember'));return UI.hideInfo()}
+  if(!guildMember()){toast(UT('kura.noMember'));return UI.hideInfo()}
   const S=kuraState();if(S.active){toast(UT('kura.full'));return UI.hideInfo()}
   S.active={cid:o.cid,items:o.items.map(x=>({name:x.name,qty:x.qty,unit:x.unit,filled:0})),left:o.turns,start:G.turn+1};
   toast(UT('kura.taken',{items:kuraItemsTxt(o.items,false),l:o.turns}),4600);
@@ -21275,7 +21286,8 @@ ACT.hanabiPick=el=>{
  *    原本另要的兩張專線御免（船手頭、道中奉行）已取消（第三百九十六節）。
  *  - 建立 5,000 兩，佔一名船長與一名飛腳（大番頭挑膽識高的），一個月後開始送，每旬一次約半船；為期一年，期滿大番頭來問續約（不另付錢）。
  *  - 價錢：當旬產地價加一成運費，到貨時付現款；付不出那一旬不收，連兩旬付不出就斷線。倉位不夠只收放得下的。奢侈品不送。
- *  - 遇險約為委託採買的三分之一（看船長、飛腳的膽識），出事那一旬的貨沒了、不付錢。產地地區的大口買付月份只送一半；凶作減半，豐產便宜。
+ *  - 遇險約為委託採買的三分之一（看船長、飛腳的膽識），出事那一旬的貨沒了、不付錢。產地地區的大口買付月份只送一半（不從共用產地存貨扣，第四百一十四節）；凶作減半，豐產便宜。
+ *  - 一件都沒收到時，旬報分開寫：倉庫放不下（dl.full）、產地貨源被買空（dl.noStock）、其他（dl.none）。
  *  - 不算向大盤進貨，大盤停貨照送。同一時間一條線。遷居時結束，新城條件符合時大番頭再建議。
  *  狀態 G.dline{asked,city,t0,start,until,capt,cour,miss,renew,last,lastT}；數值 ODDS.dline；文字 dl.*。 */
 const DLO=()=>ODDS.dline;
@@ -21339,11 +21351,21 @@ function dlDeliver(log){
   const cs=statsOfEmp(cour).commerce_skill;
   const its=goods.map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
   makeVoyageMix(its);
-  let load=O.load;if(buyoutActive(ct.region_id,G.year,G.month,G.cycle))load*=O.buyout;   // 產地地區的大口買付：只送一半
-  let room=Math.max(0,invCap()-invUsed()-pendingQty());
-  its.sort((a,b)=>b.w-a.w).forEach(x=>{const av=originStockAvail(ct,x.n);x.q=Math.max(0,Math.min(room,av,Math.floor(load*x.w*CAP_SEA*(x.si<0.75?O.famine:1))));room-=x.q});   // 凶作份量減半；從共用產地存貨扣（第三百八十三、四百零五節）
-  const L=its.filter(x=>x.q>0);if(!L.length){const t=NEWS('dl.full',{c:ct.name});pushNews(t);log.push(t);return}
-  L.forEach(x=>originStockTake(ct,x.n,x.q));
+  /* 產地地區的大口買付：只送一半，而且不從共用產地存貨扣（關係已經打通，大盤買空市面也留了這條線的份；第四百一十四節）。
+     平常月份照舊從共用產地存貨扣（第三百八十三、四百零五節）。凶作份量減半。 */
+  const bo=buyoutActive(ct.region_id,G.year,G.month,G.cycle);
+  let load=O.load;if(bo)load*=O.buyout;
+  const room0=Math.max(0,invCap()-invUsed()-pendingQty());let room=room0,noStock=0;
+  its.sort((a,b)=>b.w-a.w).forEach(x=>{
+    const want=Math.floor(load*x.w*CAP_SEA*(x.si<0.75?O.famine:1)),av=bo?want:originStockAvail(ct,x.n);
+    if(!bo&&want>0&&av<=0)noStock++;
+    x.q=Math.max(0,Math.min(room,av,want));room-=x.q;
+  });
+  const L=its.filter(x=>x.q>0);
+  if(!L.length){   // 一件都沒收到：分開寫原因（第四百一十四節）
+    const t=NEWS(room0<=0?'dl.full':noStock?'dl.noStock':'dl.none',{c:ct.name});pushNews(t);log.push(t);return;
+  }
+  if(!bo)L.forEach(x=>originStockTake(ct,x.n,x.q));
   const risk=clamp((voyRisk(cap,R0.d,'sea')+(R0.inland?voyRisk(cour,1,'land'):0))*O.risk*mtyRiskMul(),0,0.5);
   const what=L.map(x=>UT('dl.item',{g:x.c.short,q:x.q})).join(NAMES_SEP);
   if(chance(risk)){
