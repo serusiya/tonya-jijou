@@ -841,7 +841,7 @@ const walletOf=k=>COSTS[k].cur;
 const afford=(k,mul)=>G[COSTS[k].cur]>=costOf(k,mul);
 const affordAmt=(k,amt)=>G[COSTS[k].cur]>=amt;
 /** 主動支出帳：鍵＝「文字鍵|對象代號」（如 spend.buy|prod_0101、cost:visit），畫面以 spendLabel 轉成文字。 */
-const SPEND_ARG={'spend.buy':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.lot':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.xloan':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.tribute':a=>nameOf(a),'spend.bribe':a=>nameOf(a),'spend.voyage':a=>CITY(a)?CITY(a).name:a,'spend.staffEv':a=>UT('sev.label.'+a),'spend.ronin':a=>nameOf(a)};
+const SPEND_ARG={'spend.buy':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.lot':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.brokerLot':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.xloan':a=>COMM_MAP[a]?COMM_MAP[a].short:a,'spend.tribute':a=>nameOf(a),'spend.bribe':a=>nameOf(a),'spend.voyage':a=>CITY(a)?CITY(a).name:a,'spend.staffEv':a=>UT('sev.label.'+a),'spend.ronin':a=>nameOf(a)};
 function spendLabel(k){
   if(k.startsWith('cost:')){const c=COSTS[k.slice(5)];return c?c.name:k}
   const i=k.indexOf('|'),t=i<0?k:k.slice(0,i),a=i<0?'':k.slice(i+1);
@@ -936,7 +936,7 @@ const ODDS={
   /* —— 官府 —— */
   imperial:{name:'欽差突查：風聲高於此值才會被罰款',heat:4},
   calm:{name:'巡見使口添：一般風聲不增加的旬數（重罪照加）',turns:9},
-  out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費（私房錢）、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripGold:20,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
+  out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費（私房錢）、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感；注文數量（第四百一十六節）：對方城市這項貨幾旬的需求、最少幾件、依友人身分的總金額上限（好感越高最多再加幾成）',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripGold:20,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDemT:[2,4],chumonMin:10,chumonCapV:{guest:3000,rival:5000,broker:6000,manager:8000},chumonCapAff:0.5,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
   kake:{name:'定約掛賣（31_trips.js〔kake〕）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產、三個方案的數量與價格倍率、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:60,selfAff:100,selfP:0.03,marks:[3,5],turns:9,frac:1/9,plans:[{k:'lo',q:1.2,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.8,p:1}],dep:0.2,worthCap:0.3,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,mining:{frac:1/5,worthCap:0.6}},
   evil:{name:'惡德（31_trips.js〔tripev2〕；判定與懲罰見 ODDS.komon）：闕所、暗殺、放火、栽贓、打壓；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,failMul:0.5},
   heat:{name:'風聲來源（只算與官員的往來與勾結）：拜訪官員出過價（visit 一般與清官、visitGreedy 貪官）、寄信給貪官、一般請託開口、賣捌口利、吉原夜宴有役人入席；own＝勾結類請託各有自己的風聲、不另加；none＝不加風聲的請託（壓風聲與正當申報）',visit:0.1,visitGreedy:0.15,favor:0.1,sellAid:0.5,feast:0.5,own:['sellAid','rconsignSea','rconsignLand','rkokusho','suspend','rwreck','rrobbed'],none:['hush','kogi','rvisit','fireAid','cargoAid','theftAid','rbuyRelief']},
@@ -1002,6 +1002,7 @@ const ODDS={
   ,komonRumor:{name:'木戶黃門年度傳聞（30_life.js〔komon〕）：惡德值到 region 傳聞落在本地區、到 near 落在本城附近（離本城最近的 nearN 座城之一）',region:10,near:20,nearN:3}
   ,shun:{name:'不在協議時（沒參加或違約被查獲後）：仲買人銷貨的牌價成數（平常 0.7）、旅商人代售價再打的折扣（25_guild.js〔dealers〕）',broker:0.5,xsell:0.7}
   ,rivalLot:{name:'同業調貨（25_guild.js〔dealers〕）：每次的數量範圍、金額上限範圍（取兩者較少的那個）',qty:[30,50],cap:[3000,4000]}
+  ,brokerLot:{name:'仲買人調貨（33_orders.js〔brokerlot〕，第四百一十七節）：不在協議時才有；挑貨與份量同同業調貨，價錢是同業調貨的幾倍',mult:1.1}
   ,regConsign:{name:'官船捎帶／官荷捎帶（28_relations.js〔regfavor〕）：第二貴貨的機率、到貨旬數、風聲；sea／land 約值與付款',second:0.2,turns:3,heat:0.2,sea:{value:3000,pay:2000},land:{value:1500,pay:1000}}
   ,honjin:{name:'本陣御用達（28_relations.js〔regfavor〕）：每旬約值、旬數、市價加成、失約扣好感',value:500,turns:3,markup:1.2,failAff:30}
   ,letter:{name:'外地遠國奉行所寄信（28_relations.js〔letters〕）：送信費、好感增量、最多加到、寄給貪官的風聲（其餘官員不加）',fee:100,gainMin:4,gainMax:8,cap:60,heat:0.1}
@@ -1695,6 +1696,10 @@ LINES.help={
   guest:['貨都對過了，帳也記清了，省了我大半天。這點謝禮你收下。','有你幫忙整貨，這趟出門安心多了。拿去喝杯茶。','你算盤打得比我的伙計還快！下回再來搭把手。'],
   rival:['同行肯來幫忙看店，難得難得。這點心意，別嫌少。','今天客人多，多虧你在。不過我店裡的門道，你可別學了去。','倉裡的進貨單你也看見了，嘴巴緊些。謝禮在這。']
 };
+/** 仲買人調貨（33_orders.js〔brokerlot〕）：不在協議時，仲買人肯替你張羅貨，但要多收一點。 */
+LINES.brokerLot={
+  say:['「同業不肯勻，我替你從外頭找。只是這一趟跑腿，價錢得加一點。」','「公會那邊的事我不管，有錢賺就行。貨是有，就是貴些。」','「貴號眼下難，我懂。這批貨我四處湊來的，多收一成，不算過分吧？」']
+};
 /** 去市場擺攤（33_orders.js〔stall〕）：店裡的人建議時說的話（tip）、擺完攤的一句（go）。 */
 LINES.stall={
   tip:['東家，帳上的銀子不多了。小的斗膽：不如自己批點雜貨去市場擺攤，多少貼補些。','現款見底了，倉裡的貨一時又動不得。市場上擺個攤，雖然辛苦，倒是來錢快。','這陣子手頭緊，街坊都在市場擺攤賺幾個零用。東家要不要也去試試？'],
@@ -2268,6 +2273,7 @@ const UI_TXT={
   'spend.xloan':'商人週轉：{n}',
   'spend.bribe':'拜訪賄賂：{n}',
   'spend.lot':'菓子折得標：{n}',
+  'spend.brokerLot':'仲買人調貨：{n}',
   'spend.party':'忘年會宴席',
   'spend.bond':'協議訂約金',
   /* —— 說親、查抄、花魁禮物 —— */
@@ -3093,6 +3099,11 @@ const UI_TXT={
   'deal.dealerReqs':'調貨：{a} × {b}',
   'deal.dealerReqs.2':'他從自家倉裡勻一批給你，照相場市價約 {a} 兩，當場入倉。',
   'deal.rvShort':'聽說貴號{a}吃緊。',
+  'deal.blDesc':'{l}他從外頭替你張羅一批，比同業勻貨貴一成，約 {a} 兩，當場入倉。',
+  'deal.blDone':'「{a}」替你張羅來「{b}」{c} 單位，已入倉；現款 -{d} 兩（好感 -{e}）。',
+  'deal.blOff':'調貨（不肯）',
+  'deal.blOff.d':'大盤正停你的貨，仲買人也不敢沾手，等停貨過了再說。',
+  'deal.cd':'請託冷卻中：還要 {n} 旬',
   'deal.rvOff':'調貨（不肯）',
   'deal.rvOff.d':'貴號不在協議裡，同業都在避嫌，沒人肯勻貨給你。重新在例會上加入協議才行。',
   'deal.dealerReqs.4s':'他把貨轉到外地脫手，約可得 {a} 兩；不算你在本城的出貨。',
@@ -5760,6 +5771,8 @@ const CHANGELOG=[
     '協議配額設定更新：配額只有一兩件的冷門貨，多出一件不算違約；被查獲時旬報會說是哪項貨。',
     '御藏納改為只要還在協議裡就有機會接到；沒被查獲的超量官府不知道，不再影響。',
     '番付：闇商代出被看穿，另記為「暗中代出被看穿」，不再寫成超賣。',
+    '不在協議時，仲買人可以替你調貨，價錢比同業貴一成。商人（含差配人）的人物卡片會顯示請託冷卻還剩幾旬。',
+    '外地友人的注文改為照對方城市的需求下單，總金額也看對方的身家，不再動輒一整船。',
     '產地直達線可設定每次金額，隨時調整：照金額能買多少收多少，現款不夠時收付得起的部分，卡上會預估下一旬能收多少。',
     '產地直達線：產地碰上大口買付的月份照約定送一半；沒送到貨時旬報會寫清楚是倉庫放不下還是產地沒貨。',
     '官員調動改為同系同階對調，低階常換、高階很少動，到任滿兩年才會調走。',
@@ -18577,7 +18590,7 @@ function kakeRecvCard(){
  * - 探聽買付（ACT.ofIntel）：好感 60 以上的友人，寄信改為寫信探聽他那個地區本年度下一次的大口買付；照寄信扣行動、付送信費與禮金，不扣好感（第二百六十七節）。
  * - 來訪：好感 60 以上的友人偶爾來訪（旬報後的來訪事件 ofCome），一旬最多一位。
  * - 出遊訪友（ACT.ofTrip）：本旬約定、下一旬動身，離家 1～4 旬（G.away{cid,start,len,until}）；離家期間沒有行動點數，店務照遠島的做法（14_ui.js 的 awayMode）。
- * - 注文：好感 40 以上的友人來信訂貨（回府時事件 chumon），接下後六旬內由船長或飛腳整批送去（商路頁 chumonCard、ACT.cmGo），貨款現銀帶回；
+ * - 注文：好感 40 以上的友人來信訂貨（回府時事件 chumon；數量照對方城市 2～4 旬需求、總金額依友人身分設上限，第四百一十六節），接下後六旬內由船長或飛腳整批送去（商路頁 chumonCard、ACT.cmGo），貨款現銀帶回；
  *   送貨沿用卸留請負的外運航程（s.out，outboundSettle 外層接手 s.out.chumon）。同時能接的筆數＝船長（海路）或飛腳（陸路）的人數。
  * - 遠國奉行「引薦外城商人」（rintro）。筆記名冊多一個「外城」分類。每旬 outTick（advanceTurn 的 kakeTick 之後）。
  * - 數值 ODDS.out；台詞 LINES.of；文字 of.*、cm.*（04_ui_text）；新聞 of.*、cm.*（06_news）。 */
@@ -18734,9 +18747,14 @@ function chumonRoll(){
   for(const cid of L){
     const ct=outCity(cid),mode=chumonMode(ct);if(!mode)continue;
     const prod=cityProds(ct),cs=tradeComms().filter(c=>!c.luxury&&!prod.includes(c.name));if(!cs.length)continue;
-    const c=pick(cs),qty=Math.max(1,Math.min(Math.round(capOf(c.name,mode)*(0.4+0.6*rnd())),itemCap(c.name)));
-    const up=O.chumonUp[0]+(O.chumonUp[1]-O.chumonUp[0])*clamp((R(cid).aff-O.chumonAff)/(100-O.chumonAff),0,1);
-    return {cid,city:ct.id,name:c.name,qty,unit:Math.round(marketQuote(c.name)*(1+up)*10)/10,mode};
+    const c=pick(cs),af=clamp((R(cid).aff-O.chumonAff)/(100-O.chumonAff),0,1);
+    const up=O.chumonUp[0]+(O.chumonUp[1]-O.chumonUp[0])*af,unit=Math.round(marketQuote(c.name)*(1+up)*10)/10;
+    /* 數量（第四百一十六節）：照友人那座城這項貨 2～4 旬的需求（最少 10 件），總金額不超過他的身家（依身分，好感越高最多再加五成），
+       也不超過一趟運量與本店這項貨的單項上限。 */
+    const dem=Math.round(cityD(ct,c)*(O.chumonDemT[0]+(O.chumonDemT[1]-O.chumonDemT[0])*rnd()));
+    const capV=(O.chumonCapV[npc(cid).role]||O.chumonCapV.guest)*(1+O.chumonCapAff*af);
+    const qty=Math.max(1,Math.min(Math.max(O.chumonMin,dem),Math.floor(capV/Math.max(0.1,unit)),capOf(c.name,mode),itemCap(c.name)));
+    return {cid,city:ct.id,name:c.name,qty,unit,mode};
   }
   return null;
 }
@@ -20286,6 +20304,48 @@ ACT.ojob=el=>{
   sfx.coin();UI.render();refreshSheet();
 };
 {const _a=advanceTurn;advanceTurn=function(){const log=_a.apply(this,arguments);try{ojobCheck(log)}catch(e){}return log}}
+
+/* ═════ [brokerlot] ═════ */
+'use strict';
+/* ★仲買人調貨、商人請託冷卻顯示（DESIGN_NOTES 第四百一十七節）
+ * - 仲買人調貨：不在協議裡（guildShunned）時，仲買人的請託多一項「調貨」。挑貨與份量跟同業調貨一樣（共用 25_guild.js〔dealers〕 的 rivalLot 快取：
+ *   本旬缺口金額最大的本業貨，30～50 件、金額上限 3,000～4,000 兩，再受倉位、單項上限、現款限制），價錢是同業調貨的一成一（ODDS.brokerLot.mult）。
+ *   拜訪打勝、好感 ≥60 才能開口；好感 −10，冷卻 3 旬（跟仲買人其他請託共用）。大盤停貨期間不肯（只列一行說明）。參加協議時不出現（去找同業調貨）。
+ * - 冷卻顯示：旅商人、仲買人、同業、私梟、差配人的人物卡片與請託清單，冷卻中時寫「請託冷卻中：還要 N 旬」；沒冷卻不寫。官員不列。 */
+const DEAL_CD_ROLES=['guest','broker','rival','smuggler','manager'];
+const dealCdLeft=cid=>{const r=G.rel[cid];if(!r||r.dealT===undefined)return 0;return Math.max(0,DEAL_CD-(G.turn-r.dealT))};
+function brokerBuyLot(cid){
+  rivalLot(cid);const S=G.rvLot,o=S&&S.t===G.turn&&S.m[cid];if(!o||!COMM_MAP[o.n])return null;
+  const n=o.n,c=COMM_MAP[n],unit=rivalUnit(n)*ODDS.brokerLot.mult;
+  const q=Math.max(0,Math.min(o.q0,Math.floor(o.cap/unit),itemRoom(n),Math.floor(G.silver/unit)));
+  return q>0?{c,n,q,unit,cost:Math.round(unit*q),short:o.short}:null;
+}
+{const _d=dealerReqs;dealerReqs=function(cid){
+  let L=_d.apply(this,arguments);const n=npc(cid);if(!n||n.pos)return L;
+  if(n.role==='broker'&&dealReady(cid)&&guildShunned()){
+    if(typeof dpStop==='function'&&dpStop())L=[{k:'bl_off',info:true,name:UT('deal.blOff'),desc:UT('deal.blOff.d')}].concat(L);
+    else{const B=brokerBuyLot(cid);if(B)L=[{k:'bl_'+B.n,name:UT('deal.dealerReqs',{a:B.c.short,b:B.q}),desc:(B.short?UT('deal.rvShort',{a:B.c.short}):'')+UT('deal.blDesc',{a:fmt(B.cost),l:TX('brokerLot.say')})}].concat(L)}
+  }
+  if(!L.length&&DEAL_CD_ROLES.includes(n.role)&&!dealReady(cid))L=[{k:'deal_cd',info:true,name:UT('deal.cd',{n:dealCdLeft(cid)}),desc:''}];
+  return L;
+}}
+{const _do=dealerDo;dealerDo=function(cid,k){
+  if(k==='deal_cd'||k==='bl_off')return UT('deal.cd',{n:dealCdLeft(cid)});
+  if(k&&k.startsWith('bl_')){
+    const B=brokerBuyLot(cid);if(!B||B.n!==k.slice(3)||!guildShunned())return UT('deal.dealerDo');
+    const r=R(cid),nm=nameOf(cid);
+    G.silver-=B.cost;addStock(B.n,B.q,B.unit);stockAdd(B.n,B.q,false);notePublicSpend('spend.brokerLot|'+B.n,B.cost);
+    setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;logRel(cid,UT('deal.dealerDo.2',{a:B.c.short,b:B.q,c:REQ_AFF.normal}));
+    coinFx();return UT('deal.blDone',{a:nm,b:B.c.short,c:B.q,d:fmt(B.cost),e:REQ_AFF.normal});
+  }
+  return _do.apply(this,arguments);
+}}
+{const _pb=personBlock;personBlock=function(cid,ctx){
+  const h=_pb.apply(this,arguments),n=npc(cid);
+  if(!n||n.pos||!DEAL_CD_ROLES.includes(n.role)||h.indexOf('class="card locked"')>=0)return h;
+  const left=dealCdLeft(cid);if(left<=0)return h;
+  return h.slice(0,h.lastIndexOf('</div>'))+'<div class="tiny muted" style="margin-top:3px">⏳ '+UT('deal.cd',{n:left})+'</div></div>';
+}}
 
 /* ═════ [sake] ═════ */
 'use strict';
