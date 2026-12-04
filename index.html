@@ -1024,7 +1024,7 @@ const ODDS={
   ,dapan:{name:'大盤制裁（34_industry.js〔dapan〕，第三百二十八節）：開局幾旬後開始判定、觸發市佔、連續穩定出貨幾旬、敲打與每段停貨的旬數、敲打答應時出貨上限（穩定供貨線的幾成）、謝禮（少賣那兩成貨值的幾成）、解除後冷卻旬數（停貨滿九旬才判定，第三百七十三節取消收手）；pen＝市佔增跌幅倍數（停貨期間、停貨一或二沒撐過的冷卻期間，第三百七十四節）與制裁結束後被壓下的份額每旬收回幾成；停貨二大口買付的相鄰地區',after:72,share:0.25,streak:9,turns:9,cap:0.8,cut:0.2,gift:0.5,cool:36,pen:{during:{up:0.5,down:2},stop1:{up:1/3,down:2},stop2:{up:2/3,down:1.5},heal:0.1},adj:{reg_north:['reg_east','reg_west','reg_central'],reg_east:['reg_south','reg_central','reg_north'],reg_west:['reg_north','reg_central','reg_south'],reg_south:['reg_east','reg_central','reg_west'],reg_central:['reg_north','reg_east','reg_west','reg_south']}}
   ,bekke:{name:'別家（34_industry.js〔bekke〕，第三百二十、三百三十一節）：開店要的市佔、大番頭任職旬數、現款；別家在協議裡時你向大盤進貨的折扣、向別家調貨的加價、別家收他行貨抽的一成（付你九成）',share:0.30,tenure:36,cash:30000,disc:0.96,rvMark:1.1,xCut:0.9}
   ,buyRelief:{name:'買付苦情（巡見使六階，第三百七十二節）：作用旬數、大口買付月份還能買到的份量（平常的幾成）、同一位巡見使的冷卻旬數',turns:18,share:1/3,cd:18}
-  ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、大口買付月份與凶作的份量倍數、連幾旬付不出就斷線',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,buyout:0.5,famine:0.5,failMax:2}
+  ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、大口買付月份與凶作的份量倍數、連幾旬付不出就斷線、每次金額每格幾兩（第四百一十五節）',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,buyout:0.5,famine:0.5,failMax:2,amtStep:500}
   ,mty:{name:'年行司寄合（35_late_game.js〔mty〕，第三百六十八節）：任命的名望階與淨資產、寄合月份（上旬）、決議作用旬數、運量倍數、遇險倍數、旅商人改投你那一邊的好感門檻與機率、連續缺席幾次卸任與扣的知名度、卸任後幾旬不再任命、引見時好感至少',tier:4,worth:100000,months:[2,5,8,11],turns:9,cap:1.2,riskCut:0.5,swayAff:60,sway:0.5,miss:3,missFame:3,cool:36,introAff:30}
   ,kura:{name:'御藏納（33_orders.js〔kura〕，第四百節）：協議成員專屬官方物資採買；連交旬數、例會後隨機發布窗口（第幾旬到第幾旬）、每旬件數佔穩定供貨線比例、單價（當旬牌價倍數）、整張合約總價上限',turns:3,winLo:1,winHi:5,mulLo:0.5,mulHi:0.8,priceLo:1.30,priceHi:1.35,maxVal:5000}
   ,kanbune:{name:'御船年寄借（35_late_game.js〔kanbune〕，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位船奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官船固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
@@ -4482,6 +4482,9 @@ const UI_TXT={
   'dl.wait':'還要 {n} 旬開始送貨',
   'dl.left':'一年期還剩 {n} 旬',
   'dl.last':'上一趟：{w}，付了 {a} 兩',
+  'dl.amt':'每次金額：{a} 兩',
+  'dl.est':'照這個金額，下一旬約收 {g} × {q}（約 {a} 兩）；半船全收約 {fq} 件、{fa} 兩',
+  'dl.short':'現款不到每次金額，到貨時只收付得起的',
   'dl.lastLost':'上一趟遇險，{w} 都沒了，沒付錢',
   'dl.lastUnpaid':'上一趟付不出 {a} 兩，貨退回去了',
   'dl.item':'{g} × {q}',
@@ -5690,7 +5693,9 @@ const NEWS_TXT={
   "dl.buildN":"🚚【直達線】{f}打通沿路關係，拉了一條從【{c}】來的產地直達線。",
   "dl.arrive":"🚚【直達線】從【{c}】送到 {w}，付 {a} 兩。",
   "dl.wreck":"🚚【直達線】從【{c}】來的貨路上遇險，{w} 都沒了；這一趟不付錢。",
-  "dl.unpaid":"🚚【直達線】從【{c}】送來的貨要 {a} 兩，現款不夠，這一旬沒收；再付不出就斷線。",
+  "dl.unpaid":"🚚【直達線】從【{c}】送來的貨，現款連一件都付不起（至少要 {a} 兩），這一旬沒收；再付不出就斷線。",
+  "dl.arrivePart":"🚚【直達線】現款不到每次金額，從【{c}】只收了付得起的 {w}，付 {a} 兩。",
+  "dl.budget":"🚚【直達線】每次金額 {a} 兩連一件都買不到，【{c}】的貨這一旬沒收。",
   "dl.noGoods":"🚚【直達線】【{c}】這一旬沒有本業能賣的日常貨，沒有送。",
   "dl.full":"🚚【直達線】倉裡放不下，【{c}】的貨這一旬沒收。",
   "dl.noStock":"🚚【直達線】【{c}】的貨源這陣子被買空了，這一旬沒有貨送來。",
@@ -5755,6 +5760,7 @@ const CHANGELOG=[
     '協議配額設定更新：配額只有一兩件的冷門貨，多出一件不算違約；被查獲時旬報會說是哪項貨。',
     '御藏納改為只要還在協議裡就有機會接到；沒被查獲的超量官府不知道，不再影響。',
     '番付：闇商代出被看穿，另記為「暗中代出被看穿」，不再寫成超賣。',
+    '產地直達線可設定每次金額，隨時調整：照金額能買多少收多少，現款不夠時收付得起的部分，卡上會預估下一旬能收多少。',
     '產地直達線：產地碰上大口買付的月份照約定送一半；沒送到貨時旬報會寫清楚是倉庫放不下還是產地沒貨。',
     '官員調動改為同系同階對調，低階常換、高階很少動，到任滿兩年才會調走。',
     '新增「去市場擺攤」：現款落到兩千兩以下時，店裡的人會建議自己批貨去市場賣，主畫面多一顆大按鈕。新增「替官府跑腿」：認識的一二階官員可以找你抄寫跑腿，拿點謝禮。「去店裡幫忙」改為知名度更高才停止。',
@@ -21285,7 +21291,8 @@ ACT.hanabiPick=el=>{
  *  - 只能選本店所在地區以外的產地（港口、內陸都可以），要有那個地區的入津御免與陸運通行手形（書狀可求）；
  *    原本另要的兩張專線御免（船手頭、道中奉行）已取消（第三百九十六節）。
  *  - 建立 5,000 兩，佔一名船長與一名飛腳（大番頭挑膽識高的），一個月後開始送，每旬一次約半船；為期一年，期滿大番頭來問續約（不另付錢）。
- *  - 價錢：當旬產地價加一成運費，到貨時付現款；付不出那一旬不收，連兩旬付不出就斷線。倉位不夠只收放得下的。奢侈品不送。
+ *  - 價錢：當旬產地價加一成運費，到貨時付現款。每次金額（第四百一十五節）：卡上隨時調整（每格 500 兩），照金額能買多少收多少；
+ *    現款不到金額時能付多少收多少，連一件都付不起才算付不出，連兩旬付不出就斷線。倉位不夠只收放得下的。奢侈品不送。
  *  - 遇險約為委託採買的三分之一（看船長、飛腳的膽識），出事那一旬的貨沒了、不付錢。產地地區的大口買付月份只送一半（不從共用產地存貨扣，第四百一十四節）；凶作減半，豐產便宜。
  *  - 一件都沒收到時，旬報分開寫：倉庫放不下（dl.full）、產地貨源被買空（dl.noStock）、其他（dl.none）。
  *  - 不算向大盤進貨，大盤停貨照送。同一時間一條線。遷居時結束，新城條件符合時大番頭再建議。
@@ -21338,9 +21345,27 @@ function dlBuild(cid,prev){
   if(!capt)capt=dlPick('sea').id;if(!cour)cour=dlPick('land').id;
   payPublic('spend.dline',O.fee);
   Object.assign(D,{city:ct.id,t0:G.turn,start:G.turn+O.wait,until:G.turn+O.wait+O.turns,capt,cour,miss:0,renew:false,last:null,lastT:null,asked:true});
+  if(!(D.amt>0)){const e=dlEstimate(ct);D.amt=Math.max(O.amtStep,Math.round((e?e.cost:O.amtStep)/O.amtStep)*O.amtStep)}   // 新建時預設＝當下估算的半船金額（換產地沿用原設定）
   pushNews(NEWS('dl.buildN',{f:moveYago(),c:ct.name}));
   save();return {ok:true,msg:MSG('dl.built',{c:ct.name,n:O.wait})};
 }
+/** 每次金額（第四百一十五節）：玩家在直達線卡上隨時調整，每格 500 兩；舊存檔沒設定的當 500 兩。 */
+const dlAmt=()=>{const D=dlS();return D.amt>0?D.amt:DLO().amtStep};
+/** 這條線各貨的單價（當旬產地價、飛腳商才、加運費）。 */
+function dlItems(ct){
+  const O=DLO(),cour=G.emps.find(e=>e.id===dlS().cour),cs=cour?statsOfEmp(cour).commerce_skill:50;
+  return dlGoods(ct).map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
+}
+/** 估算下一趟：照當旬行情、各貨平均分配的半船全收件數與金額，以及照每次金額大約能收幾件（卡片顯示用，實際配貨照舊有隨機）。 */
+function dlEstimate(ct){
+  const O=DLO(),its=dlItems(ct);if(!its.length)return null;
+  const bo=buyoutActive(ct.region_id,G.year,G.month,G.cycle),load=O.load*(bo?O.buyout:1);
+  let q=0,cost=0;its.forEach(x=>{const k=Math.floor(load/its.length*CAP_SEA*(x.si<0.75?O.famine:1));q+=k;cost+=k*x.unit});
+  const avg=q>0?cost/q:0,budQ=avg>0?Math.min(q,Math.floor(dlAmt()/avg)):0;
+  return {q,cost:Math.round(cost),budQ,budCost:Math.round(budQ*avg),names:its.map(x=>x.c.short).join(NAMES_SEP)};
+}
+/** 每次金額可調的上限：半船全收估算的一倍半，取到 500 兩的倍數（至少一格）。 */
+function dlAmtMax(ct){const O=DLO(),e=ct&&dlEstimate(ct);return Math.max(O.amtStep,Math.ceil((e?e.cost*1.5:O.amtStep)/O.amtStep)*O.amtStep)}
 /** 這一旬送貨。 */
 function dlDeliver(log){
   const D=dlS(),O=DLO(),ct=CITY(D.city);if(!ct)return;
@@ -21348,8 +21373,7 @@ function dlDeliver(log){
   if(!cap||!cour)return;
   const goods=dlGoods(ct);
   if(!goods.length){const t=NEWS('dl.noGoods',{c:ct.name});pushNews(t);log.push(t);return}
-  const cs=statsOfEmp(cour).commerce_skill;
-  const its=goods.map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
+  const its=dlItems(ct);
   makeVoyageMix(its);
   /* 產地地區的大口買付：只送一半，而且不從共用產地存貨扣（關係已經打通，大盤買空市面也留了這條線的份；第四百一十四節）。
      平常月份照舊從共用產地存貨扣（第三百八十三、四百零五節）。凶作份量減半。 */
@@ -21361,10 +21385,22 @@ function dlDeliver(log){
     if(!bo&&want>0&&av<=0)noStock++;
     x.q=Math.max(0,Math.min(room,av,want));room-=x.q;
   });
-  const L=its.filter(x=>x.q>0);
+  let L=its.filter(x=>x.q>0);
   if(!L.length){   // 一件都沒收到：分開寫原因（第四百一十四節）
     const t=NEWS(room0<=0?'dl.full':noStock?'dl.noStock':'dl.none',{c:ct.name});pushNews(t);log.push(t);return;
   }
+  /* 每次金額（第四百一十五節）：照設定金額能買多少收多少；現款不到設定金額時，能付多少收多少。
+     只有連一件都付不起才算「付不出」（連兩旬斷線）；設定金額太少、連一件都買不到時只寫旬報，不算付不出。 */
+  const amt=dlAmt(),budget=Math.min(amt,Math.max(0,G.silver)),minUnit=Math.min(...L.map(x=>x.unit));
+  let left=budget;L.forEach(x=>{const k=Math.max(0,Math.min(x.q,Math.floor(left/x.unit+1e-9)));x.q=k;left-=k*x.unit});
+  L=L.filter(x=>x.q>0);
+  if(!L.length){
+    if(amt<minUnit){const t=NEWS('dl.budget',{c:ct.name,a:fmt(amt)});pushNews(t);log.push(t);return}
+    D.miss=(D.miss||0)+1;D.last={t:G.turn,unpaid:true,what:'',cost:amt};
+    if(D.miss>=O.failMax){dlEnd('unpaid',log);return}
+    const t=NEWS('dl.unpaid',{c:ct.name,a:fmt(Math.min(amt,Math.ceil(minUnit)))});pushNews(t);log.push(t);return;
+  }
+  const part=G.silver<amt;
   if(!bo)L.forEach(x=>originStockTake(ct,x.n,x.q));
   const risk=clamp((voyRisk(cap,R0.d,'sea')+(R0.inland?voyRisk(cour,1,'land'):0))*O.risk*mtyRiskMul(),0,0.5);
   const what=L.map(x=>UT('dl.item',{g:x.c.short,q:x.q})).join(NAMES_SEP);
@@ -21372,16 +21408,11 @@ function dlDeliver(log){
     D.last={t:G.turn,lost:true,what};const t=NEWS('dl.wreck',{c:ct.name,w:what});pushNews(t);log.push(t);
     lossNote('cargo',L.reduce((a,x)=>a+x.q*marketQuote(x.n),0));return;
   }
-  const cost=Math.round(L.reduce((a,x)=>a+x.q*x.unit,0));
-  if(G.silver<cost){
-    D.miss=(D.miss||0)+1;D.last={t:G.turn,unpaid:true,what,cost};
-    if(D.miss>=O.failMax){dlEnd('unpaid',log);return}
-    const t=NEWS('dl.unpaid',{c:ct.name,a:fmt(cost)});pushNews(t);log.push(t);return;
-  }
+  const cost=Math.min(Math.round(L.reduce((a,x)=>a+x.q*x.unit,0)),Math.floor(Math.max(0,G.silver)));
   payPublic('spend.dlineGoods',cost);D.miss=0;
   L.forEach(x=>{addStock(x.n,x.q,x.unit);stockAdd(x.n,x.q,false)});
   D.last={t:G.turn,what,cost};D.lastT=G.turn;
-  const t=NEWS('dl.arrive',{c:ct.name,w:what,a:fmt(cost)});log.push(t);
+  const t=NEWS(part?'dl.arrivePart':'dl.arrive',{c:ct.name,w:what,a:fmt(cost)});log.push(t);
 }
 /** 每旬：大番頭的建議、送貨、期滿續約、人手檢查。 */
 function dlTick(log){
@@ -21426,6 +21457,11 @@ function dlCard(){
     h+='<div class="small" style="margin-top:3px">'+UT('dl.route',{c:esc(ct.name),p:esc(R0.to?R0.to.name:homeCity().name),v:R0.inland?UT('dl.via',{p:esc(R0.from?R0.from.name:'')}):''})+'</div>';
     h+='<div class="tiny muted">'+UT('dl.crew',{a:esc(cap?cap.name:'？'),b:esc(cour?cour.name:'？')})+'</div>';
     h+='<div class="tiny">'+(G.turn<D.start?UT('dl.wait',{n:D.start-G.turn}):UT('dl.left',{n:Math.max(0,D.until-G.turn)}))+'</div>';
+    { const e=dlEstimate(ct),a=dlAmt();
+      h+='<div class="row" style="justify-content:flex-start;align-items:center;gap:6px;margin-top:4px"><span class="small">'+UT('dl.amt',{a:fmt(a)})+'</span>'
+        +'<button class="pixel-btn btn-sm" data-act="dlAmt" data-d="-1"'+(a<=O.amtStep?' disabled':'')+'>－</button><button class="pixel-btn btn-sm" data-act="dlAmt" data-d="1"'+(a>=dlAmtMax(ct)?' disabled':'')+'>＋</button></div>';
+      if(e)h+='<div class="tiny muted">'+UT('dl.est',{g:esc(e.names),q:e.budQ,a:fmt(e.budCost),fq:e.q,fa:fmt(e.cost)})+'</div>';
+      if(G.silver<a)h+='<div class="tiny" style="color:#b3261e">'+UT('dl.short',{a:fmt(a)})+'</div>'; }
     if(D.last)h+='<div class="tiny" style="margin-top:2px">'+(D.last.lost?UT('dl.lastLost',{w:esc(D.last.what)}):D.last.unpaid?UT('dl.lastUnpaid',{a:fmt(D.last.cost)}):UT('dl.last',{w:esc(D.last.what),a:fmt(D.last.cost)}))+'</div>';
   }else h+='<div class="tiny muted" style="margin-top:2px">'+UT('dl.lead',{a:fmt(O.fee),n:O.wait})+'</div>';
   if(!b){h+='<div class="notice tiny">'+UT('dl.no.chief')+'</div></div>';return h}
@@ -21446,6 +21482,10 @@ function dlCard(){
   }
   return h+'</div>';
 }
+ACT.dlAmt=el=>{   // 每次金額：隨時調整、不扣行動、不必重新訂約（第四百一十五節）
+  const D=dlS(),ct=CITY(D.city);if(!ct)return;
+  const O=DLO(),d=Number(el.dataset.d)||0;D.amt=clamp(dlAmt()+d*O.amtStep,O.amtStep,dlAmtMax(ct));sfx.tap();save();renderRoutes();
+};
 ACT.dlToggle=()=>{UI.s.dlOpen=!UI.s.dlOpen;UI.s.dlCancelArm=false;renderRoutes()};
 ACT.dlSel=el=>{UI.s.dlSel=el.dataset.id;renderRoutes()};
 ACT.dlBuild=el=>{
