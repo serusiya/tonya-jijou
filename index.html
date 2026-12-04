@@ -1002,6 +1002,7 @@ const ODDS={
   ,komonRumor:{name:'木戶黃門年度傳聞（30_life.js〔komon〕）：惡德值到 region 傳聞落在本地區、到 near 落在本城附近（離本城最近的 nearN 座城之一）',region:10,near:20,nearN:3}
   ,shun:{name:'不在協議時（沒參加或違約被查獲後）：仲買人銷貨的牌價成數（平常 0.7）、旅商人代售價再打的折扣（25_guild.js〔dealers〕）',broker:0.5,xsell:0.7}
   ,rivalLot:{name:'同業調貨（25_guild.js〔dealers〕）：每次的數量範圍、金額上限範圍（取兩者較少的那個）',qty:[30,50],cap:[3000,4000]}
+  ,shipOrd:{name:'外地船手頭的官船注文（33_orders.js〔shipord〕，第四百二十節）：加價、送達港口這項貨幾旬的需求、最少件數、總值範圍、交齊加好感、失約扣好感',up:0.3,demT:[3,5],min:10,val:[3000,6000],doneAff:5,failAff:15}
   ,brokerLot:{name:'仲買人調貨（33_orders.js〔brokerlot〕，第四百一十七節）：不在協議時才有；挑貨與份量同同業調貨，價錢是同業調貨的幾倍',mult:1.1}
   ,regConsign:{name:'官船捎帶／官荷捎帶（28_relations.js〔regfavor〕）：第二貴貨的機率、到貨旬數、風聲；sea／land 約值與付款',second:0.2,turns:3,heat:0.2,sea:{value:3000,pay:2000},land:{value:1500,pay:1000}}
   ,honjin:{name:'本陣御用達（28_relations.js〔regfavor〕）：每旬約值、旬數、市價加成、失約扣好感',value:500,turns:3,markup:1.2,failAff:30}
@@ -1012,8 +1013,8 @@ const ODDS={
   ,friendTip:{name:'好感 100 的商人朋友在閒聊中講出官員軟肋',p:0.2}
   ,swap:{name:'旅商換貨（28_relations.js〔friends〕）：每旬機率、換來本業貨的機率、比價浮動、次貨機率與折損、夾帶違禁品機率、寄夾旬數',p:0.03,own:0.5,ratioMin:0.7,ratioMax:1.3,poor:0.15,poorMin:0.2,poorMax:0.4,contra:0.05,contraTurns:6}
   ,tally:{name:'唐船割符（28_relations.js〔regfavor4〕）'}
-  ,unload:{name:'國中物卸留（28_relations.js〔regfavor4〕）：公款、審理旬數',pay:3000,review:3}
-  ,unloadJob:{name:'卸留請負（28_relations.js〔regfavor4〕）：需求倍數（旬數）、期限、報酬倍率、遇險損失、失約扣好感',turns:9,limit:6,payRate:1.5,lossRate:0.7,failAff:30,minQty:5}
+  ,unload:{name:'國中物卸留（28_relations.js〔regfavor4〕）：公款（第四百一十九節起 0）、審理旬數、卸留持續旬數',pay:0,review:3,dur:9}
+  ,unloadJob:{name:'卸留請負（28_relations.js〔regfavor4〕）：需求倍數（旬數）、期限、報酬倍率、遇險損失、失約扣好感、失約扣不扣知名度（第四百一十九節起不扣）',turns:9,limit:6,payRate:1.5,lossRate:0.7,failAff:15,failFame:false,minQty:5}
   ,kokusho:{name:'國商助成（28_relations.js〔regfavor4〕）：出資、旬數、每旬回扣、風聲',pay:5000,turns:10,min:430,max:470,heat:0.5}
   ,daimyo:{name:'大名行列過境（29_favors.js〔daimyo〕）：當旬本業貨需求倍率',mult:2}
   ,stress:{name:'壓力（30_life.js〔stress〕）：疲憊／心力交瘁門檻、病倒門檻、病癒後壓力；每用一點行動、拒見、交涉失利、不善言辭、暗殺放火栽贓打壓、供貨不穩、失火、現款為負；自然恢復、每點沒用完的行動、夫人與子女在家、宴會、夜宴、指名、節慶、忘年會、闔家同遊；疲憊以上進出貨拉霸手抖的機率（疲憊、心力交瘁）與偏離幅度（拉霸全長的比例、最少一格）；心力交瘁後幾歲起、每年壽數判定加多少；扣知名度事件對應的壓力',tiers:[40,70],sick:90,after:60,ap:1,refuse:3,lose:2,snub:5,dirty:8,unstable:2,fire:6,debt:3,natural:2,idle:1,family:1,banquet:5,feast:5,nominate:2,fest:5,party:15,famwalk:10,oldAge:45,shakeP:[0.3,0.6],shakeFrac:0.02,oldDeath:0.02,fameKeys:{raid1:5,raid2:8,raid3:10,riot:8,inspect:5,arrest:8,tributeFail:3}}
@@ -3631,11 +3632,11 @@ const UI_TXT={
   'fav.rtally':'唐船割符',
   'fav.rtally.d':'郡代要替地區進口必需品，向你借船出國採買。拿到一張割符，用掉為止都有效：任何空閒的船長都能派去走一趟，風聲不增加，入港不會被扣。只有本地區的郡代能辦。',
   'fav.runload':'國中物卸留',
-  'fav.runload.d':'官府放出多餘的儲備：付公款，審理一個月後的下一個整月，你選的港口臨時有一樣你平常到不了產地的本業貨可買。要向外地的船手頭請託，寫信或當面拜訪都可以。',
+  'fav.runload.d':'官府放出多餘的儲備：審理一個月後，從下一個整月起連續三個月，你選的港口臨時有一樣你平常到不了產地的本業貨可買。要向外地的湊番所役請託，寫信或當面拜訪都可以。',
   'fav.runload.n':'國中物卸留：{g}',
-  'fav.runload.dd':'付公款 {a} 兩，選一座這個地區的港口；審理一個月後的下一個整月，那座港口臨時有{g}可買。',
+  'fav.runload.dd':'選一座這個地區的港口；審理一個月後，從下一個整月起連續三個月，那座港口臨時有{g}可買。',
   'fav.rujob':'卸留請負',
-  'fav.rujob.d':'替郡國把一批本業貨運到本地區另一座城存放，照送到的數量領錢；六旬內出發的外運都算，交不齊就算失約。只有本地區的船手頭能辦。',
+  'fav.rujob.d':'替郡國把一批本業貨運到本地區另一座城存放，照送到的數量領錢；六旬內出發的外運都算，交不齊就算失約。只有本地區的湊番所役能辦。',
   'fav.rujob.n':'卸留請負：{g} × {q}',
   'fav.rujob.dd':'運到【{c}】（{m}），每單位領 {p} 兩；{t} 旬內出發的外運都算，交不齊就算失約。',
   'fav.rkokusho':'國商助成',
@@ -4275,6 +4276,17 @@ const UI_TXT={
   'cm.taken':'接下「{n}」的注文：{g} × {q}，{t} 旬內送到【{c}】。到商路頁裝貨出發。',
   'cm.full':'眼下沒有人手能跑這一趟。',
   'cm.card.t':'📜 注文',
+  'cm.card.tShip':'📜 船手頭注文',
+  'fav.rshipord':'官船注文',
+  'fav.rshipord.d':'船手頭向你訂一批本業貨，要你派船整批送到他那個地區的港口；照送到的數量付錢，價錢比牌價高三成。回程可以帶委託金在當地採買。只能向外地的船手頭請託。',
+  'fav.rshipord.n':'官船注文：{g} × {q}',
+  'fav.rshipord.dd':'送到【{c}】，每單位 {u} 兩（約 {a} 兩）；{t} 旬內整批出發，送不齊就算失約。到商路頁安排出發。',
+  'so.taken':'接下官船注文：{g} × {q} 送到【{c}】，{t} 旬內整批出發。到商路頁安排出發。',
+  'so.busy':'手上已經有一張船手頭的注文，送完再說。',
+  'so.none':'眼下沒有合適的注文（要有那個地區的入津御免，也要有空閒的船長）。',
+  'so.log.take':'接下官船注文：{g} × {q}。',
+  'so.log.done':'官船注文整批送到 {q}。好感 +{g}。',
+  'so.log.short':'官船注文只送到 {q}／{n}，失約。好感 -{g}。',
   'cm.card.sub':'「{n}」·【{c}】：{g} × {q}，每單位 {u} 兩；還有 {t} 旬可以出發（{m}）。',
   'cm.card.sent':'「{n}」·【{c}】：{g} × {q} 已在路上。',
   'cm.card.noStock':'倉裡能出的「{g}」不夠 {q} 單位（現有 {h}）。',
@@ -5109,13 +5121,13 @@ const MSG_TXT={
   /* —— 遠國奉行所四階新請託（28_relations.js〔regfavor4〕） —— */
   'r4.unloadNone':'這個地區眼下沒有合適的貨或港口，這件事辦不成。',
   'r4.unloadPick':'要讓哪一座港口臨時有{g}可買？（沒有那個地區入津御免的港口，派不了船去）',
-  'r4.unloadForeign':'這件事只能向外地的船手頭請託。',
+  'r4.unloadForeign':'這件事只能向外地的湊番所役請託。',
   'r4.ujobBusy':'卸留請負的差事還沒辦完。',
   'r4.ujobNone':'本地區眼下沒有派得到人的卸留處，這件事辦不成。',
   'r4.kokushoBusy':'國商助成還沒走完。',
   'r4.tallyHeld':'割符還在手上，用掉之前不能再請。',
   'r4.tally':'拿到一張唐船割符：到河岸藏的走私面板，可以派任何空閒的船長借給官方出差一趟。',
-  'r4.unload':'已付公款 {a} 兩。{m} 月整個月，【{c}】會臨時有{g}可買。',
+  'r4.unload':'從 {m} 月起連續 {n} 旬，【{c}】會臨時有{g}可買。',
   'r4.ujob':'接下卸留請負：{g} × {q} 運到【{c}】，{t} 旬內出發的外運都算。到商路頁安排外運。',
   'r4.kokusho':'出資 {a} 兩扶助地區商業。',
   'r4.ujClosed':'卸留請負的出發期限已過。',
@@ -5520,6 +5532,7 @@ const NEWS_TXT={
   "of.trip.loss":"🧳【作客】店裡沒有大番頭主事，這一旬帳上短少 {a} 兩。",
   "cm.line":"注文交貨{g} × {q}：送到 {got}{lost}，「{m}」付了 {a} 兩。",
   "cm.fail":"📜【注文】答應「{m}」的「{g}」沒能如期送去，他好感 -{a}。",
+  "so.short":"📜【注文】給「{m}」的「{g}」只送到 {q}／{n}，算失約，他好感 -{a}。",
   "kake.unlock":"📦【掛賣】貴號的生意做出了名堂，城裡的作坊開始託旅商人打聽：肯不肯定約長期供貨。",
   "kake.unlockMine":"📦【掛賣】城裡的刀鍛冶、鑄物師託旅商人來打聽：貴號肯不肯定約長期供貨。",
   "kake.sign":"📦【掛賣】與「{n}」立約：{g} 每旬 {q} 單位，連續九旬；手付 {d} 兩入帳。",
@@ -5750,7 +5763,7 @@ const NEWS_CAT={
   market:["kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["fast.start","fast.end","sake.banStart","sake.banEnd","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
-  trouble:["dp.stop1","dp.stop2","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
+  trouble:["dp.stop1","dp.stop2","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
@@ -5771,6 +5784,9 @@ const CHANGELOG=[
     '協議配額設定更新：配額只有一兩件的冷門貨，多出一件不算違約；被查獲時旬報會說是哪項貨。',
     '御藏納改為只要還在協議裡就有機會接到；沒被查獲的超量官府不知道，不再影響。',
     '番付：闇商代出被看穿，另記為「暗中代出被看穿」，不再寫成超賣。',
+    '同業與仲買人調貨挑貨改為依序補缺：官方契約優先，其次商人掛賣，再來一般出貨，最後才是注文。',
+    '新增「官船注文」：向外地船手頭請託，派船把一批本業貨整批送到他那個地區的港口，價錢比牌價高三成，回程可以帶委託金採買。',
+    '國中物卸留與卸留請負改由遠國奉行所的湊番所役辦理：卸留不用錢、連續九旬可買，兩者冷卻九旬；卸留請負失約的處罰減輕。',
     '不在協議時，仲買人可以替你調貨，價錢比同業貴一成。商人（含差配人）的人物卡片會顯示請託冷卻還剩幾旬。',
     '外地友人的注文改為照對方城市的需求下單，總金額也看對方的身家，不再動輒一整船。',
     '產地直達線可設定每次金額，隨時調整：照金額能買多少收多少，現款不夠時收付得起的部分，卡上會預估下一旬能收多少。',
@@ -13997,14 +14013,30 @@ const guildShunned=()=>!guildMember();
 function shunLine(cid,role){const L=Ls('shun.'+role);return L[Math.floor(seeded('shun'+cid+'_'+G.turn)()*L.length)]}
 /** 同業調貨的單價：大盤市價（未參加協議價）。 */
 const rivalUnit=n=>unitBuyCost(n)/(guildMember()?ODDS.rivalShip.buyMult:1);
-/** 本旬某項本業貨的缺口（單位）：協議配額（未參加看穩定供貨線）＋這次推進要交的合約（掛賣、上貢、本陣御用達）＋還沒出發的注文，扣掉現有庫存。 */
-function rivalGap(n){
-  const kk=pactAll().filter(p=>p.name===n&&p.due).reduce((a,p)=>a+p.qty,0);   // 這次推進要交的合約：掛賣、上貢、本陣御用達
-  const cm=(G.chumon||[]).filter(o=>o.name===n&&!o.sent).reduce((a,o)=>a+o.qty,0);
-  return Math.max(0,quotaOf(n)+kk+cm-(G.inv[n]||0));
+/** 調貨補缺口的四個層級（第四百二十一節）：官方契約 → 商人掛賣 → 一般出貨 → 注文。合約種類對應層級：
+ *  1 官方＝上貢、本陣御用達、御救販售（含平亂）、官府注文（平時、軍需）、御藏納、貴人訂貨；2 商人＝掛賣、闇商代出；
+ *  3 一般出貨＝協議配額（未參加看穩定供貨線）；4 注文＝還沒出發的注文（外城友人、船手頭官船注文）。 */
+const GAP_TIER={tribute:1,honjin:1,kyusai:1,heika:1,govS:1,govW:1,kura:1,patron:1,kake:2,yami:2};
+/** 某項本業貨各層的需要量與缺口：庫存先抵前面的層級。回傳 {need:[,t1..t4],gap:[,t1..t4],total}。 */
+function rivalGapTiers(n){
+  const need=[0,0,0,0,0];
+  pactAll().forEach(p=>{if(p.name===n&&p.due)need[GAP_TIER[p.kind]||2]+=p.qty});   // 這次推進要交的合約
+  need[3]=quotaOf(n);
+  need[4]=(G.chumon||[]).filter(o=>o.name===n&&!o.sent).reduce((a,o)=>a+o.qty,0);
+  let rem=G.inv[n]||0;const gap=[0,0,0,0,0];
+  for(let k=1;k<=4;k++){const c=Math.min(rem,need[k]);gap[k]=need[k]-c;rem-=c}
+  return {need,gap,total:gap[1]+gap[2]+gap[3]+gap[4]};
+}
+/** 本旬某項本業貨的總缺口（單位）。 */
+const rivalGap=n=>rivalGapTiers(n).total;
+/** 照層級挑缺口：從官方契約開始，哪一層有缺就在那一層挑缺口金額最大的貨；都不缺回傳 null。 */
+function rivalPickGap(L){
+  const T=L.map(c=>({c,g:rivalGapTiers(c.name).gap,u:rivalUnit(c.name)}));
+  for(let k=1;k<=4;k++){const C=T.filter(x=>x.g[k]>0).sort((a,b)=>b.g[k]*b.u-a.g[k]*a.u);if(C.length)return C[0].c}
+  return null;
 }
 /** 同業調貨：本旬這位同業能調給你的貨，沒有就回傳 null（第二百四十六節）。
- *  有缺口的貨裡挑缺口金額最大的一項；都沒缺就隨機。數量 30～50、金額上限 3,000～4,000 兩取較少者，再受倉位與現款限制。
+ *  照層級補缺口（官方契約 → 商人掛賣 → 一般出貨 → 注文，第四百二十一節）：哪一層有缺就在那一層挑缺口金額最大的一項；都沒缺就隨機。數量 30～50、金額上限 3,000～4,000 兩取較少者，再受倉位與現款限制。
  *  同一人同一旬第一次開出的貨與份量記在 G.rvLot，重開視窗不換；之後拜訪別的同業時再依當下的缺口重新挑。 */
 function rivalLot(cid){
   const L=tradeComms();if(!L.length)return null;
@@ -14012,9 +14044,8 @@ function rivalLot(cid){
   let o=S.m[cid];
   if(!o||!COMM_MAP[o.n]||!L.some(c=>c.name===o.n)){
     const O=ODDS.rivalLot,rd=seeded(cid+'_'+G.turn);
-    const gaps=L.map(c=>({c,v:rivalGap(c.name)*rivalUnit(c.name)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-    const c=gaps.length?gaps[0].c:L[Math.floor(rd()*L.length)];
-    o=S.m[cid]={n:c.name,q0:O.qty[0]+Math.floor(rd()*(O.qty[1]-O.qty[0]+1)),cap:Math.round(O.cap[0]+rd()*(O.cap[1]-O.cap[0])),short:gaps.length>0};
+    const gc=rivalPickGap(L),c=gc||L[Math.floor(rd()*L.length)];   // 照層級補缺口（第四百二十一節）
+    o=S.m[cid]={n:c.name,q0:O.qty[0]+Math.floor(rd()*(O.qty[1]-O.qty[0]+1)),cap:Math.round(O.cap[0]+rd()*(O.cap[1]-O.cap[0])),short:!!gc};
   }
   const n=o.n,c=COMM_MAP[n],unit=rivalUnit(n);
   const q=Math.max(0,Math.min(o.q0,Math.floor(o.cap/unit),itemRoom(n),Math.floor(G.silver/unit)));
@@ -16414,17 +16445,17 @@ SPEND_ARG['spend.consignSea']=SPEND_ARG['spend.consignLand']=a=>COMM_MAP[a]?COMM
 /* ======================= 遠國奉行所四階新請託（第一百五十二、一百六十五節） =======================
  *  - 唐船割符（郡代，本地）：拿到一張割符，河岸藏走私面板多一個「借給官方出差」；任何空閒船長都能派，私房錢照付、扣 1 行動點數、
  *     風聲不增加；只擲海難、不擲入港被扣。割符船回來就用掉；同時只能持有一張。
- *  - 國中物卸留（船手頭，外地，只能寫信）：公款 3,000 兩；挑該地區有出產、而你的船長飛腳到不了的本業貨一樣，玩家選一座該地區港口；
- *     審理三旬後的下一個整月，那座港口臨時出產這樣貨（以委託採買的出發旬判定）。一個地區同時只能有一樣。
- *  - 卸留請負（船手頭，本地）：把一批本業貨運到本地區另一座城交差；數量＝本城需求 × 你的市佔 × 九旬。開口後六旬內出發的外運都算，
+ *  - 國中物卸留（三階湊番所役，外地，寫信或當面；第四百一十九節起不用錢、冷卻 9 旬）：挑該地區有出產、而你的船長飛腳到不了的本業貨一樣，玩家選一座該地區港口；
+ *     審理三旬後的下一個整月起連續九旬，那座港口臨時出產這樣貨（以委託採買的出發旬判定）。一個地區同時只能有一樣。
+ *  - 卸留請負（三階湊番所役，本地；冷卻 9 旬，失約只扣好感 15）：把一批本業貨運到本地區另一座城交差；數量＝本城需求 × 你的市佔 × 九旬。開口後六旬內出發的外運都算，
  *     照送到的數量領基準價一點五倍；去程、回程各擲一次遇險；交不齊比照本陣御用達失約。
  *  - 國商助成（勘定吟味役，本地）：出資現款 5,000 兩，之後十旬每旬私房錢約 450 兩；官員調走、過世或下獄就斷了。全國同時只能有一筆。
  *  都是一般請託：好感 −10，同一位官員冷卻 12 旬。數值 ODDS.unload、ODDS.unloadJob、ODDS.kokusho；文字 fav.r*、r4.*。
  *  狀態：G.tally、G.unloads、G.ujob、G.kokusho。 */
 REG_FAVORS.push(
   {k:'rtally',rank:4,cd:12,pos:['reg_04'],local:true,tally:true,avail:()=>!G.tally&&canSea(homeCity())},
-  {k:'runload',rank:4,cd:12,pos:['reg_05'],unload:true,avail:n=>farReg(n)&&!!unloadOffer(n)},   // 外地船手頭：寫信或當面都能求（第三百七十六節）
-  {k:'rujob',rank:4,cd:12,pos:['reg_05'],local:true,ujob:true,avail:n=>!G.ujob&&!!ujobOffer(n)},
+  {k:'runload',rank:3,cd:9,pos:['reg_02'],unload:true,avail:n=>farReg(n)&&!!unloadOffer(n)},   // 外地湊番所役：寫信或當面都能求（第三百七十六、四百一十九節）
+  {k:'rujob',rank:3,cd:9,pos:['reg_02'],local:true,ujob:true,avail:n=>!G.ujob&&!!ujobOffer(n)},   // 本地湊番所役（第四百一十九節）
   {k:'rkokusho',rank:4,cd:12,pos:['reg_06'],local:true,kokusho:true,avail:()=>!G.kokusho}
 );
 REG_FAVORS.filter(f=>f.tally||f.unload||f.ujob||f.kokusho).forEach(f=>{f.name=UT('fav.'+f.k);f.desc=UT('fav.'+f.k+'.d')});
@@ -16451,7 +16482,7 @@ function unloadOffer(n){
 function unloadWindow(){
   const R_=ODDS.unload.review,ready=G.turn+R_,cyc=((G.cycle-1+R_)%3)+1,from=ready+(cyc===1?0:4-cyc);
   const ahead=Math.floor((G.cycle-1+(from-G.turn))/3),month=((G.month-1+ahead)%12)+1;
-  return {from,to:from+2,month};
+  return {from,to:from+ODDS.unload.dur-1,month};
 }
 /** 選港口（請託清單按下後）。 */
 function unloadPick(cid){
@@ -16561,7 +16592,7 @@ function ujobTick(log){
   }
   if(G.turn>J.until&&!busy){
     const r=G.rel[J.cid];if(r&&alive(J.cid)){setAff(r,Math.max(0,r.aff-ODDS.unloadJob.failAff));logRel(J.cid,UT('r4.log.fail',{d:ODDS.unloadJob.failAff}))}
-    loseFame('tributeFail');sfx.bad();
+    if(ODDS.unloadJob.failFame)loseFame('tributeFail');sfx.bad();
     const t=NEWS('r4.ujob.fail',{g:c.short,q:J.done,n:J.qty});pushNews(t);log.push(t);G.ujob=null;
   }
 }
@@ -16611,7 +16642,7 @@ ACT.tallyGo=()=>{
 }}
 {const _chk=regFavorCheck;regFavorCheck=function(f,n){
   if(f.tally&&G.tally)return MSG('r4.tallyHeld');
-  if(f.unload){if(!farReg(n))return MSG('r4.unloadForeign');if(!unloadOffer(n))return MSG('r4.unloadNone');if(G.silver<ODDS.unload.pay)return MSG('rfav.short',{a:fmt(ODDS.unload.pay)})}
+  if(f.unload){if(!farReg(n))return MSG('r4.unloadForeign');if(!unloadOffer(n))return MSG('r4.unloadNone');if(ODDS.unload.pay>0&&G.silver<ODDS.unload.pay)return MSG('rfav.short',{a:fmt(ODDS.unload.pay)})}
   if(f.ujob){if(G.ujob)return MSG('r4.ujobBusy');if(!ujobOffer(n))return MSG('r4.ujobNone')}
   if(f.kokusho){if(G.kokusho)return MSG('r4.kokushoBusy');if(G.silver<ODDS.kokusho.pay)return MSG('rfav.short',{a:fmt(ODDS.kokusho.pay)})}
   return _chk(f,n);
@@ -16620,9 +16651,9 @@ REG_FAVOR.rtally=n=>{G.tally={cid:n.cid,turn:G.turn,out:false};return MSG('r4.ta
 REG_FAVOR.runload=(n,arg)=>{
   const o=unloadOffer(n),port=o&&o.ports.includes(arg)?arg:o&&o.ports[0];
   const W=unloadWindow();
-  payPublic('spend.unload|'+o.name,ODDS.unload.pay);
+  if(ODDS.unload.pay>0)payPublic('spend.unload|'+o.name,ODDS.unload.pay);
   unloadList().push({rid:o.rid,city:port,name:o.name,cid:n.cid,ask:G.turn,from:W.from,to:W.to});
-  return MSG('r4.unload',{a:fmt(ODDS.unload.pay),c:CITY(port).name,g:COMM_MAP[o.name].short,m:W.month});
+  return MSG('r4.unload',{c:CITY(port).name,g:COMM_MAP[o.name].short,m:W.month,n:ODDS.unload.dur});
 };
 REG_FAVOR.rujob=n=>{
   const o=ujobOffer(n);
@@ -18779,7 +18810,7 @@ function chumonCard(){
   const ST=UI.s.cm||(UI.s.cm={});
   return L.map((o,i)=>{
     const c=COMM_MAP[o.name],ct=CITY(o.city),nm=esc(nameOf(o.cid));
-    let h='<div class="card warn"><b class="small">'+UT('cm.card.t')+'</b>';
+    let h='<div class="card warn"><b class="small">'+UT(o.kind==='ship'?'cm.card.tShip':'cm.card.t')+'</b>';   // 船手頭注文另一個標題（33_orders.js〔shipord〕）
     if(o.sent)return h+'<div class="tiny">'+UT('cm.card.sent',{n:nm,c:ct.name,g:c.short,q:o.qty})+'</div></div>';
     h+='<div class="tiny">'+UT('cm.card.sub',{n:nm,c:ct.name,g:c.short,q:o.qty,u:fmt1(o.unit),t:Math.max(0,o.until-G.turn+1),m:NM('crew',o.mode)})+'</div>';
     const caps=idleCaptains(o.mode),S=ST[o.id]||(ST[o.id]={});
@@ -18828,7 +18859,8 @@ ACT.cmGo=el=>{
   const robbed=banditRobs(s.mode),go=robbed||chance((s.riskGo||s.risk||0)*mtyRiskMul());
   const lost=go?Math.round(O.q*ODDS.unloadJob.lossRate):0,got=O.q-lost,pay=Math.round(got*(o?o.unit:marketQuote(O.name)));
   if(o){G.chumon=chumonList().filter(x=>x!==o);
-    if(got>0&&G.rel[o.cid]){const r=R(o.cid);setAff(r,clamp(r.aff+K.chumonDone,0,100));logRel(o.cid,UT('of.log.cm',{q:got,g:K.chumonDone}))}}
+    if(o.kind==='ship'){if(G.rel[o.cid])shipOrdResult(o,got)}   // 外地船手頭的官船注文：送不齊算失約（第四百二十節）
+    else if(got>0&&G.rel[o.cid]){const r=R(o.cid);setAff(r,clamp(r.aff+K.chumonDone,0,100));logRel(o.cid,UT('of.log.cm',{q:got,g:K.chumonDone}))}}
   E.lines.push(NEWS('cm.line',{g:c.short,q:O.q,got,lost:lost?UT('r4.out.lost',{n:lost}):'',m:o?nameOf(o.cid):'',a:fmt(pay)}));
   E.items.push({n:UT('r4.out.item',{g:c.short}),q:O.q,unit:O.q?pay/O.q:0,cost:0,lost});
   E.outPay=pay;E.outGo=go;if(lost>0)E.lossVal=(E.lossVal||0)+lost*marketQuote(O.name);
@@ -18869,8 +18901,9 @@ function outTick(log){
   chumonList().slice().forEach(o=>{
     if(o.sent||o.until>=G.turn)return;
     G.chumon=chumonList().filter(x=>x!==o);
-    if(G.rel[o.cid]){const r=R(o.cid);setAff(r,Math.max(0,r.aff-O.chumonFail));logRel(o.cid,UT('of.log.cmFail',{g:O.chumonFail}))}
-    put(NEWS('cm.fail',{m:nameOf(o.cid),g:COMM_MAP[o.name]?COMM_MAP[o.name].short:o.name,a:O.chumonFail}));
+    const fa=o.kind==='ship'?ODDS.shipOrd.failAff:O.chumonFail;   // 船手頭注文失約扣得較輕（第四百二十節）
+    if(G.rel[o.cid]){const r=R(o.cid);setAff(r,Math.max(0,r.aff-fa));logRel(o.cid,UT('of.log.cmFail',{g:fa}))}
+    put(NEWS('cm.fail',{m:nameOf(o.cid),g:COMM_MAP[o.name]?COMM_MAP[o.name].short:o.name,a:fa}));
   });
   if(visitAway())return;
   const F=outFriends();if(!F.length)return;
@@ -20346,6 +20379,53 @@ function brokerBuyLot(cid){
   const left=dealCdLeft(cid);if(left<=0)return h;
   return h.slice(0,h.lastIndexOf('</div>'))+'<div class="tiny muted" style="margin-top:3px">⏳ '+UT('deal.cd',{n:left})+'</div></div>';
 }}
+
+/* ═════ [shipord] ═════ */
+'use strict';
+/* ★外地船手頭的官船注文（DESIGN_NOTES 第四百二十節）
+ * - 請託：向外地的遠國奉行所四階船手頭（reg_05）開口，寫信或當面都可以；好感 ≥60、好感 −10、冷卻 12 旬（一般請託）。全行業都有；同時只能有一張。
+ * - 單子：挑一樣你能交易、那個地區不產的本業必需品或一般品；送到那個地區的一座港口（主城是港口就送主城，要有那裡的入津御免，還要有空閒的船長）。
+ *   數量＝那座港口這項貨 3～5 旬的需求，最少 10 件，不超過一趟海運運量，總值約 3,000～6,000 兩；價錢＝接單當旬牌價加三成。
+ * - 送貨照外城友人注文（31_trips.js〔outfriend〕 的 chumonList、chumonCard、ACT.cmGo、outboundSettle）：商路頁的注文卡選船長、回程委託金，
+ *   六旬內整批一趟出發；去程遇險損失七成，送到多少照價付現款；委託金大於 0 時回程在那座港口照一般委託採買採買。
+ * - 結果：整批送到＝好感 +5、知名度 +0.5；送不齊（遇險）或六旬內沒出發＝失約，好感 −15，不扣知名度。官員不在了也照樣付錢。
+ * - 數值 ODDS.shipOrd；文字 fav.rshipord*、cm.card.tShip、so.*。單子記在 G.chumon（kind:'ship'）。 */
+const SO=()=>ODDS.shipOrd;
+function shipOrdOffer(n){
+  if(!n||!farReg(n)||chumonList().some(o=>o.kind==='ship')||chumonRoom('sea')<=0)return null;
+  const rid=regOfNpc(n),okSea=new Set(destList('sea').map(x=>x.ct.id));
+  const ports=CITIES.filter(c=>c.region_id===rid&&canSea(c)&&okSea.has(c.id));if(!ports.length)return null;
+  const cap=capitalOf(rid),port=ports.includes(cap)?cap:ports[0];
+  const regProd=new Set();CITIES.filter(c=>c.region_id===rid).forEach(c=>cityProdsBase(c).forEach(x=>regProd.add(x)));
+  const L=tradeComms().filter(c=>!c.luxury&&!regProd.has(c.name));if(!L.length)return null;
+  const S=SO(),rd=seeded(n.cid+'|shipord|'+G.turn),c=L[Math.floor(rd()*L.length)];
+  const unit=Math.round(marketQuote(c.name)*(1+S.up)*10)/10;
+  const dem=Math.round(cityD(port,c)*(S.demT[0]+(S.demT[1]-S.demT[0])*rd())),capV=S.val[0]+(S.val[1]-S.val[0])*rd();
+  const qty=Math.max(1,Math.min(capOf(c.name,'sea'),Math.max(S.min,Math.min(dem,Math.floor(capV/Math.max(0.1,unit))))));
+  return {cid:n.cid,city:port.id,name:c.name,qty,unit,mode:'sea',kind:'ship'};
+}
+/** 交貨結果：整批送到加好感與知名度，送不齊算失約。 */
+function shipOrdResult(o,got){
+  const S=SO(),r=R(o.cid);
+  if(got>=o.qty){setAff(r,clamp(r.aff+S.doneAff,0,100));addFame(0.5);logRel(o.cid,UT('so.log.done',{q:got,g:S.doneAff}))}
+  else{setAff(r,Math.max(0,r.aff-S.failAff));logRel(o.cid,UT('so.log.short',{q:got,n:o.qty,g:S.failAff}));pushNews(NEWS('so.short',{m:nameOf(o.cid),g:COMM_MAP[o.name].short,q:got,n:o.qty,a:S.failAff}))}
+}
+REG_FAVORS.push({k:'rshipord',rank:4,cd:12,pos:['reg_05'],shipord:true,name:UT('fav.rshipord'),desc:UT('fav.rshipord.d'),avail:n=>!!shipOrdOffer(n)});
+{const _res=regFavorResolve;regFavorResolve=function(f,n){
+  if(f.shipord){const o=shipOrdOffer(n);if(!o)return Object.assign({},f,{off:true});const c=COMM_MAP[o.name];
+    return Object.assign({},f,{name:UT('fav.rshipord.n',{g:c.short,q:o.qty}),desc:UT('fav.rshipord.dd',{c:CITY(o.city).name,u:fmt1(o.unit),a:fmt(Math.round(o.unit*o.qty)),t:OF().chumonTurns})})}
+  return _res(f,n);
+}}
+{const _chk=regFavorCheck;regFavorCheck=function(f,n){
+  if(f.shipord){if(!farReg(n))return MSG('r4.unloadForeign');if(chumonList().some(o=>o.kind==='ship'))return UT('so.busy');if(!shipOrdOffer(n))return UT('so.none')}
+  return _chk(f,n);
+}}
+REG_FAVOR.rshipord=n=>{
+  const o=shipOrdOffer(n);if(!o)return UT('so.none');const c=COMM_MAP[o.name];
+  chumonList().push(Object.assign({id:G.turn+'_'+Math.floor(rnd()*1e5),until:G.turn+OF().chumonTurns-1,sent:false},o));
+  logRel(o.cid,UT('so.log.take',{g:c.short,q:o.qty}));
+  return UT('so.taken',{g:c.short,q:o.qty,c:CITY(o.city).name,t:OF().chumonTurns});
+};
 
 /* ═════ [sake] ═════ */
 'use strict';
