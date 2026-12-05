@@ -1059,6 +1059,7 @@ const ODDS={
   ,escort:{name:'陪同·朋友請你引薦官員（29_favors.js〔escort〕）：機率、冷卻、官員官階上限與好感門檻、朋友與官員好感增減、婉拒與失約扣好感、貪欲門檻、牽連機率與旬數、風聲',p:0.2,cd:12,maxRank:3,offAff:60,friendHi:10,friendLo:5,offHiMin:2,offHiMax:3,offBad:5,offCost:1,decline:10,skip:5,greedy:65,riskP:0.25,riskMin:6,riskMax:18,riskHeat:1}
   ,sake:{name:'酒問屋（34_industry.js〔sake〕，第三百零一節）：凶作後頒布禁酒令的機率與旬數；跟闇商人收私運珍陀酒（好感門檻、每次件數、牌價成數、幾旬一次）；禁酒令期間賣酒給闇商人（每次件數、牌價倍數、風聲）',banP:0.5,banTurns:18,buyAff:60,buyQty:[1,2],buyPrice:0.5,buyCd:3,bmQty:[5,10],bmPrice:1.5,bmHeat:0.5}
   ,fast:{name:'齋戒（34_industry.js〔pickle〕，第三百零二節）：只在醬漬問屋的局；每年頒布的機率、預告提前幾旬、為期幾旬、需求倍數（味噌、醃菜、梅干兩倍，醬油、味醂一倍半）',p:0.3,lead:3,turns:3,mult:{prod_0901:2,prod_0902:2,prod_0904:2,prod_0903:1.5,prod_0905:1.5}}
+  ,shareGate:{name:'市佔關卡（35_late_game.js〔sharegate〕，第四百三十七節）：三道關卡；離關卡多近算到頂；到頂後漲幅再乘幾；市佔超過幾成時漲幅乘幾（上一旬市佔由低到高）；有資格時每旬出現轉單卡的機率；公會長（不論是誰）市佔分數倍數、玩家任公會長的會長份（本城需求的比例，穩定供貨線與相場進貨上限）、任內保底',caps:[0.30,0.40,0.50],zone:0.03,wallMul:0.25,grow:[[0.20,0.5],[0.30,1/3]],cardP:1/6,gm:{mul:1.25,bonus:0.03,floor:0.15}}
   ,charity:{name:'開倉施粥壓打毀（第三百一十六節）：米鹽價超過打毀門檻時，打毀的連續旬數減幾旬、幾旬一次',riotCut:1,cd:3}
   ,relief:{name:'災情救濟',soupFame:6,soupHeat:3,soupStaple:0.75,soupAff:10,importTurns:2,importMult:2,importFame:2,buildTurns:2,buildMul:1.4,buildFame:3}
 };
@@ -2949,7 +2950,7 @@ const UI_TXT={
   'wiki.g.stress':'😮‍💨 身心與出遊',
   'wiki.g.stress.b':'每用一點行動都會累一點。累了，行動就少，談生意時也容易失手；再撐下去會病倒。家人在家、辦宴會、逢節慶都能喘口氣，也可以從主畫面「外城出遊」去寺社參拜、泡溫泉。',
   'wiki.g.big':'🏯 做大以後',
-  'wiki.g.big.b':'開業兩年後，生意做到全城兩成五以上、又一直足量出貨，大盤問屋會上門請你收手；不理就停貨一季，相場進不了貨，同業也不肯調貨，中途要了結只能花錢和解或請公儀調停。撐得住的成了大商、豪商。成了大商之後，交情滿了的大番頭可以出去用本家的名號開一間別家，從此大盤不再理你；不想纏鬥，也可以搬家。',
+  'wiki.g.big.b':'生意做到全城三成、四成、五成時各會卡住，要在卡住時遇上契機才推得動：同業出事、工房出名物、當上公會長或年行司、拿到大商京商名號，或者使些見不得人的手段；成了豪商就不再卡。當上公會長，同業與大主顧都會多讓你幾分。開業兩年後，生意做到全城兩成五以上、又一直足量出貨，大盤問屋會上門請你收手；不理就停貨一季，相場進不了貨，同業也不肯調貨，中途要了結只能花錢和解或請公儀調停。撐得住的成了大商、豪商。成了大商之後，交情滿了的大番頭可以出去用本家的名號開一間別家，從此大盤不再理你；不想纏鬥，也可以搬家。',
   'wiki.g.move':'🧳 遷居與帝都獻上',
   'wiki.g.move.b':'外城友人交情到了極點，可以約他替你在那裡安排落腳，搬家時可以順便轉行。倉裡的貨與本城的許可都帶不走，搬到新城三年後才能再搬。每個地區各有地利，搬過去就跟著換。\n名聲到了一定程度，普請方的大官會來說帝都在廣蒐天下名品：每一行的上等貨各湊一件成一組，湊齊就上門收。獻上一組，就能從獻過的名品裡挑兩樣當御用品，在相場買賣；獻滿四組，港口會開始出產還沒獻過的名品；獻滿五組，才能遷入帝都京畿圈。',
   'wiki.WIKI_GUIDE.23':'🌸 花街與名流',
@@ -4437,6 +4438,14 @@ const UI_TXT={
   'dp.mk.stop':'🏯 大盤停貨中，還剩 {n} 旬：相場進不了貨，同業不肯調貨，菓子折也標不得，只能靠委託採買、捎帶與倉裡的貨。要提早了結，只能在例會上和解，或請公儀調停。',
   'mk.share.dpStop':'🏯 大盤放話中：停貨這一季，市佔漲得慢、跌得快。',
   'mk.share.dpCool':'🏯 大盤放話中：市佔漲得慢、跌得快，還剩 {n} 旬。',
+  'mk.share.wall':'🧱 本城老主顧各有往來，生意推不動了，要等個契機。',
+  'mk.share.gm':'（公會長）',
+  'sg.card.t':'大主顧轉單',
+  'sg.card.gm':'「東家，公會長的店，大主顧們都放心。有幾家老字號說，往後就跟咱們訂貨了。」',
+  'sg.card.mty':'「東家當了年行司，城裡大戶都說咱們信得過，有幾家主顧轉過來了。」',
+  'sg.card.big':'「大商的名號一傳開，幾家大主顧主動上門，說要改跟咱們進貨。」',
+  'sg.card.kyo':'「京商的名號果然管用，京裡下來的大主顧指名要跟咱們往來。」',
+  'sg.card.eff':'生意推得動了，還能再往上做。',
   'dp.mk.perm':'🏯 大盤不再供貨。搬到別處，才能從頭來過。',
   'dp.rvOff':'調貨（不肯）',
   'dp.rvOff.d':'大盤打過招呼，同業都不敢勻貨給你。',
@@ -5966,7 +5975,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_SEA／NEWS_LAND：忘年會上優先由船長／飛腳開口的話題。 */
 const NEWS_CAT={
   firm:["hb.showN","villa.doneN","villa.reN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
-  market:["kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
+  market:["sg.open.heir","sg.open.famous","sg.open.frame","sg.open.suppress","sg.open.assassin","sg.open.kessho","sg.open.kesshoTop","sg.open.qgm","sg.open.qmty","sg.open.qbig","sg.open.qkyo","kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["fast.start","fast.end","sake.banStart","sake.banEnd","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
   trouble:["dp.stop1","dp.stop2","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
@@ -5981,6 +5990,20 @@ Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'ws.nbGone':'🏺【工房】「{p}」的原料斷了，街坊閒了好幾旬，夫人只好請她們先回家。',
   'ws.prodigal':'🏺【工房】{n}從店頭拿走 {a} 兩。',
   'ws.rough':'🏺【工房】店裡夥計幫忙趕工，手藝粗了些。',
+  'sg.wall.0':'📈【生意】大番頭來報：城裡的老主顧各有固定往來的店家，貴號的生意做到這裡就推不動了；要再往上，得有個契機。',
+  'sg.wall.1':'📈【生意】大番頭來報：生意做到這一步，同業都把貴號當眼中釘；沒有響亮的名號，大主顧不會輕易轉單。',
+  'sg.wall.2':'📈【生意】大番頭來報：再往上，就是跟全城最大的幾家硬碰硬了；不是一方豪商，就得有什麼大變故。',
+  'sg.open.heir':'📈【生意】同業換了新東家，老主顧不認新人，陸續轉到貴號來問貨。',
+  'sg.open.famous':'📈【生意】貴號工房出了本城名物，街坊連帶來店裡問本業的貨。',
+  'sg.open.frame':'📈【生意】同業被官府查辦，他的老主顧轉到貴號來了。',
+  'sg.open.suppress':'📈【生意】同業遭打壓一蹶不振，他的大主顧改找貴號進貨。',
+  'sg.open.assassin':'📈【生意】同業東家橫死，店裡人心惶惶，老主顧紛紛轉單到貴號。',
+  'sg.open.kessho':'📈【生意】同業家產被闕所，他的客人大半歸了貴號。',
+  'sg.open.kesshoTop':'📈【生意】城裡最大的同業被闕所，整條街的生意重新洗牌，貴號接下了他的大主顧。',
+  'sg.open.qgm':'📈【生意】看在公會長的面子上，幾家老字號的大主顧改跟貴號訂貨。',
+  'sg.open.qmty':'📈【生意】東家當了年行司，城裡大戶說貴號信得過，幾家主顧轉了過來。',
+  'sg.open.qbig':'📈【生意】大商的名號傳開，幾家大主顧主動上門，說要改跟貴號進貨。',
+  'sg.open.qkyo':'📈【生意】京商的名號果然管用，京裡下來的大主顧指名要跟貴號往來。',
   'ws.fire':'🔥【工房】工房起火，存貨燒掉約 {a}%。',
   'ws.riot':'🔨【工房】打毀的人潮也砸進工房，店頭成品被搶走 {n} 件。',
   'ws.riotSafe':'🔨【工房】打毀的人潮湧到工房門口，所幸店頭沒貨可搶。',
@@ -6011,6 +6034,8 @@ const CHANGELOG=[
     '「店頭」改名「工房手代」，改為提高店頭賣價；工房二級起可請「工房番頭」幫忙省料、壓低加工費與求批價錢。兩者都改在工房視窗管理，也能從工房直接物色。',
     '成年的孩子可以在私宅改派進店，從手代或工房手代做起，再慢慢升上去；自家子女工錢只領一半，不會捲款潛逃。',
     '工房生意有了起落：街上買氣時好時壞，每樣貨各有當季；相撲、大名行列、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，打毀時店頭成品會被搶。工房視窗會寫出這旬生意好壞的原因。',
+    '市佔做到三成、四成、五成時會卡住，要在卡住時遇上契機才推得動（同業出事、工房出名物、公會長、年行司、大商、京商等），成了豪商就不再卡；兩成以上漲得比較慢。本城的公會長市佔較高，你當公會長時另有會長份與保底。',
+    '修正暗殺同業後，同一家店由兩位私生子繼承、城裡同業多出一家的問題。',
     '修改背景資料',
     '旅商分成米酒、食藥、金木、絹瓷四種行當，名冊可依行當篩選；旅商上門換貨多半拿自己那一行的貨。',
   ]},
@@ -9867,11 +9892,11 @@ function depDisplay(x){
 /** 市佔率卡片：我與本城同行的佔比與趨勢。 */
 function shareCard(){
   shareFactor();const sh=G.share;if(!sh)return '';
-  const rows=sh.rows.map(r=>({n:r.name,v:r.share,pv:r.prev,tag:r.raided?UT('mk.share.raided'):r.ev>1.1?UT('mk.share.hot'):r.ev<0.9?UT('mk.share.hurt'):''})).concat([{n:UT('mk.share.me'),v:sh.me,pv:null,me:true,tag:''}]).sort((a,b)=>b.v-a.v);
+  const rows=sh.rows.map(r=>({n:r.name,v:r.share,pv:r.prev,tag:(typeof gmCid==='function'&&gmCid()===r.cid?UT('mk.share.gm'):'')+(r.raided?UT('mk.share.raided'):r.ev>1.1?UT('mk.share.hot'):r.ev<0.9?UT('mk.share.hurt'):'')})).concat([{n:UT('mk.share.me'),v:sh.me,pv:null,me:true,tag:typeof gmIsMe==='function'&&gmIsMe()?UT('mk.share.gm'):''}]).sort((a,b)=>b.v-a.v);
   const line=r=>{const pct=(r.v*100).toFixed(1);const tr=r.pv!==null&&r.pv!==undefined?(r.v>r.pv+0.002?'<span class="up">▲</span>':r.v<r.pv-0.002?'<span class="down">▼</span>':''):'';return '<div style="margin-top:3px"><div class="row tiny"><span'+(r.me?' style="font-weight:bold;color:#9b2c3a"':'')+'>'+esc(r.n)+r.tag+' '+tr+'</span><b>'+pct+'%</b></div>'+bar(r.v,0.5,r.me?'gold':'gray')+'</div>'};
   return '<div class="card"><div class="row"><b class="small">'+UT('mk.share.title')+'</b><span class="tag '+(sh.factor>=1?'green':'red')+'">'+UT(sh.factor>=1.25?'mk.share.f1':sh.factor>=1.05?'mk.share.f2':sh.factor>=0.95?'mk.share.f3':'mk.share.f4')+'</span></div>'+rows.map(line).join('')
    +'<div class="tiny muted" style="margin-top:4px">'+UT('mk.share.others',{p:(sh.others*100).toFixed(1)})+'</div>'
-   +(()=>{const m=typeof dpShareMul==='function'&&dpShareMul();return m?'<div class="tiny" style="margin-top:2px;color:#9b2c3a">'+UT(m.k==='during'?'mk.share.dpStop':'mk.share.dpCool',{n:m.left||0})+'</div>':''})()   // 大盤放話（第三百七十四節）
+   +(()=>{const m=typeof dpShareMul==='function'&&dpShareMul();return m?'<div class="tiny" style="margin-top:2px;color:#9b2c3a">'+UT(m.k==='during'?'mk.share.dpStop':'mk.share.dpCool',{n:m.left||0})+'</div>':''})()+(typeof sgNote==='function'?sgNote():'')   // 大盤放話（第三百七十四節）
    +citySatLine()
    +'</div>';
 }
@@ -10109,7 +10134,7 @@ function autoShip(log){
   const stableUp=rep.fame>0;
   if(rep.fame>0){const f0=G.fame||0;rep.fame=Math.round(Math.max(0,Math.min(rep.fame,ODDS.fame.gate-f0))*10)/10;if(!rep.fame)rep.fameGate=true}   // 穩定供貨是小事件：到門檻（125）就不再加
   if(rep.fame)setFame((G.fame||0)+rep.fame);
-  if(stableUp){G.mybias=Math.min(4,(G.mybias||1)*(1+0.01*rep.fame));rep.shareUp=true}   // 穩定供貨：市佔率微幅增加
+  if(stableUp){G.mybias=Math.min(4,(G.mybias||1)*(1+0.01*rep.fame*(typeof sgGrowMul==='function'?sgGrowMul():1)));rep.shareUp=true}   // 穩定供貨：市佔率微幅增加
   if(rep.ship.length){const t=NEWS('autoShip.1',{rev:rep.ship.map(x=>x.n+'×'+x.q+UT('mk.revParen',{a:fmt(x.rev)})).join(NAMES_SEP)});log.push(t);pushNews(t)}
   markShipOk();                                    // 市佔修正：本旬出貨是否達配額一半（11_market.js 的 shareAdjust）
   TURNRP=rep;
@@ -14627,7 +14652,7 @@ function strangerTo(cid){
 /** 旬末：本城過世的同業由外地陌生同業（或名冊新人）以私生子名義繼承。 */
 function rivalHeirTick(log){
   const W=G.world.npcs,lost=(G.rivalHeirs||[]).slice();G.rivalHeirs=[];
-  Object.values(W).forEach(n=>{if(n.role==='rival'&&n.cityId===G.cityId&&!n.heir&&!alive(n.cid))lost.push({cid:n.cid,ms:n.ms?Object.assign({},n.ms):null,raided:!!n.raided,npc:n})});
+  Object.values(W).forEach(n=>{if(n.role==='rival'&&n.cityId===G.cityId&&!n.heir&&!alive(n.cid)&&!lost.some(L=>L.cid===n.cid))lost.push({cid:n.cid,ms:n.ms?Object.assign({},n.ms):null,raided:!!n.raided,npc:n})});   // 遭暗殺的同業已在 G.rivalHeirs 記過，不再重複（否則一人死由兩人繼承）
   lost.forEach(L=>{
     const far=Object.values(W).filter(m=>m.role==='rival'&&m.cityId!==G.cityId&&m.cityId&&!m.kessho&&alive(m.cid)&&strangerTo(m.cid));   // 闕所除名的人不會回來
     let h=far.length?pick(far):null;
@@ -14638,7 +14663,7 @@ function rivalHeirTick(log){
     }
     h.cityId=G.cityId;h.raided=L.raided;
     if(L.ms)h.ms=Object.assign({},L.ms);else delete h.ms;
-    if(L.npc)L.npc.heir=h.cid;
+    {const old=L.npc||W[L.cid];if(old)old.heir=h.cid}   // 遭暗殺那筆也記上，之後的過世檢查才不會再補人
     const t=NEWS(isFemale(CH(h.cid))?'rival.heirF':'rival.heir',{old:nameOf(L.cid),name:nameOf(h.cid)});pushNews(t);log.push(t);
   });
 }
@@ -22990,6 +23015,80 @@ ACT.kidHome=el=>{const e=G.emps.find(x=>x.id===el.dataset.id);if(!e||!e.kidId)re
 function kidStaffSync(){G.emps.forEach(e=>{if(e.kidId){e.aff=100;e.wage=kidWage(e.rank);if(!kidById(e.kidId))e.kidGone=true}});G.emps=G.emps.filter(e=>!e.kidGone)}
 {const _t=advanceTurn;advanceTurn=function(){if(G&&!G.ended)kidStaffSync();const r=_t.apply(this,arguments);if(G&&!G.ended)kidStaffSync();return r}}
 {const _p=promoteEmp;promoteEmp=function(id){const r=_p.apply(this,arguments);if(r&&r.ok)kidStaffSync();return r}}
+/* ═════ 〔sharegate〕 市佔關卡、公會長的份量、二成以上漲得慢（第四百三十七節） ═════
+ *  三道關卡 30／40／50%：到頂（離關卡 3% 以內）時發生的契機才能打開一道；豪商名號不受關卡限制。
+ *  契機：一次性事件 sgEvent(k)（到頂時發生才算，一件開一道）；資格（到頂當下有才算）每旬機率出轉單卡。
+ *  公會長（不論是誰）市佔分數 ×1.25；玩家任公會長另有會長份（suspBonus 外層）與任內保底。
+ *  狀態 G.sgate{city,open,warn}、G.sgMem{turn,prev,cur}；數值 ODDS.shareGate。 */
+const SGO=()=>ODDS.shareGate;
+function sgS(){if(!G.sgate||G.sgate.city!==G.cityId)G.sgate={city:G.cityId,open:0,warn:-1};return G.sgate}
+const sgFree=()=>(G.dpTitle||0)>=2;                                      // 豪商：所有關卡都不擋
+/** 目前的關卡（比例）；沒有關卡回傳 1。 */
+function sgCap(){if(sgFree())return 1;const o=sgS().open,C=SGO().caps;return o<C.length?C[o]:1}
+/** 市佔卡在關卡附近。 */
+function sgAtCap(){const c=sgCap();if(c>=1)return false;if(!G.share)shareFactor();const s=(G.share&&G.share.me)||0;return s>=c-SGO().zone-1e-9}
+/** 每道關卡認得的一次性事件（高的也能開低的）與資格。 */
+const SG_EV=[['heir','famous','frame','suppress','assassin','kessho','kesshoTop'],['assassin','kessho','kesshoTop'],['kesshoTop']];
+function sgQual(){const o=sgS().open,big=(G.dpTitle||0)>=1,kyo=!!G.kyoTitle;
+  if(o===0)return gmIsMe()?'gm':mtyOn()?'mty':big?'big':kyo?'kyo':null;
+  if(o===1)return big?'big':kyo?'kyo':null;
+  return null}
+function sgOpen(key,log){const S=sgS();S.open++;S.warn=-1;G.share=marketShares();const t=NEWS('sg.open.'+key);pushNews(t);if(log)log.push(t);return t}
+/** 一次性事件：到頂時發生才算。 */
+function sgEvent(k,log){try{if(!G||G.ended||sgFree()||!sgAtCap())return;const o=sgS().open;if(o>=SG_EV.length||!SG_EV[o].includes(k))return;sgOpen(k,log)}catch(e){console.error(e)}}
+/** 市佔修正：公會長份量 → 二成以上漲得慢、到頂再慢 → 關卡 → 玩家公會長保底。 */
+function sgAdjust(r){
+  const O=SGO(),me=r.mine,others=r.others,gm=typeof gmCid==='function'?gmCid():null;
+  const renorm=(s)=>{const a=1-others-me.share,b=1-others-s;r.rows.forEach(x=>{if(a>0)x.share=x.share*b/a});me.share=s};
+  if(gm){   // 公會長的份量：分數 ×1.25，其餘照比例縮
+    const tot=1-others;let gs=gm==='me'?me.share:((r.rows.find(x=>x.cid===gm)||{}).share||0);
+    if(gs>0){const ng=Math.min(tot*0.95,gs*O.gm.mul),k=(tot-ng)/(tot-gs);
+      r.rows.forEach(x=>{x.share=x.cid===gm?ng:x.share*k});me.share=gm==='me'?ng:me.share*k}}
+  const M=G.sgMem||(G.sgMem={turn:G.turn,prev:null,cur:null});
+  if(M.turn!==G.turn){M.prev=M.cur;M.turn=G.turn}
+  let s=me.share;const cap=sgCap();
+  if(M.prev!==null&&s>M.prev){let mul=1;O.grow.forEach(([at,m])=>{if(M.prev>=at)mul=m});if(cap<1&&M.prev>=cap-O.zone)mul*=O.wallMul;s=M.prev+(s-M.prev)*mul}
+  s=Math.min(s,cap);
+  if(gm==='me')s=Math.max(s,Math.min(O.gm.floor,cap));
+  M.cur=s;if(s!==me.share)renorm(s);
+  r.me=me.share;r.factor=clamp(1+3*(me.share-0.05),0.85,1.5);
+  return r;
+}
+{const _m=marketShares;marketShares=function(){const r=_m.apply(this,arguments);try{if(G&&G.cityId)sgAdjust(r)}catch(e){console.error(e)}return r}}
+/** 會長份：玩家任公會長時，穩定供貨線與相場進貨上限多算本城需求的一小份（不越過關卡）。 */
+{const _s=suspBonus;suspBonus=function(){const b=_s.apply(this,arguments);try{if(G&&typeof gmIsMe==='function'&&gmIsMe()){const sh=(G.share&&G.share.me)||0;return b+Math.max(0,Math.min(SGO().gm.bonus,sgCap()-sh))}}catch(e){}return b}}
+/** 惡德事件：本城同業身上的栽贓、打壓、暗殺、闕所。 */
+{const _e=evilAdd;evilAdd=function(kind,cid,half){const r=_e.apply(this,arguments);try{
+  if(!half&&cid&&['frame','suppress','assassin','kessho'].includes(kind)){const n=npc(cid);
+    if(n&&n.role==='rival'&&(n.cityId===G.cityId||kind==='kessho')){
+      let k=kind;if(kind==='kessho'){const rows=(G.share&&G.share.rows)||[];const top=rows.slice().sort((a,b)=>b.share-a.share)[0];if(top&&top.cid===cid)k='kesshoTop'}
+      sgEvent(k)}}
+}catch(e){console.error(e)}return r}}
+/** 同業換了東家（不算你暗殺的那位，那件已算過）。 */
+{const _h=rivalHeirTick;rivalHeirTick=function(log){
+  const nat=Object.values(G.world.npcs).filter(n=>n.role==='rival'&&n.cityId===G.cityId&&!n.heir&&!alive(n.cid)&&!(G.slain||[]).includes(n.cid));   // 自己過世的同業（你暗殺的那位已算過）
+  const r=_h.apply(this,arguments);try{if(nat.some(n=>n.heir))sgEvent('heir',log)}catch(e){console.error(e)}return r}}
+/** 工房產品成為本城名物。 */
+{const _w=wsTurn;wsTurn=function(log){const was=wsOn()?G.ws.lines.map(l=>wsFameTier(l)):[];const r=_w.apply(this,arguments);try{
+  if(wsOn()&&G.ws.lines.some((l,i)=>wsFameTier(l)==='famous'&&was[i]&&was[i]!=='famous'))sgEvent('famous',log)}catch(e){console.error(e)}return r}}
+/** 每旬：第一次碰到關卡時大番頭提醒；有資格時機率出轉單卡。 */
+function sgTick(log){
+  if(!G||G.ended||sgFree())return;
+  G.share=marketShares();
+  const S=sgS();if(!sgAtCap())return;
+  if(S.warn!==S.open){S.warn=S.open;const t=NEWS('sg.wall.'+S.open);pushNews(t);log.push(t)}
+  const q=sgQual();
+  if(q&&chance(SGO().cardP)){sgOpen('q'+q,log);const b=(G.emps||[]).find(e=>e.rank==='chief'&&!jailedEmp(e))||(G.emps||[]).find(e=>e.rank==='banto'&&!jailedEmp(e));
+    if(b)queueFaceEvent({type:'sgCard',empId:b.id,q,turn:G.turn})}
+}
+{const _k=kenjoTick;kenjoTick=function(log){const r=_k.apply(this,arguments);try{sgTick(log)}catch(e){console.error(e)}return r}}
+FACE_TITLE.sgCard='sg.card.t';
+FACE_EXT.sgCard=e=>({line:UT('sg.card.'+e.q),effect:UT('sg.card.eff')});
+/** 相場頁市佔欄：到頂時一句。 */
+function sgNote(){try{if(!G||sgFree()||!sgAtCap())return '';return '<div class="tiny" style="margin-top:2px;color:#9b2c3a">'+UT('mk.share.wall')+'</div>'}catch(e){return ''}}
+/** 二成以上漲得慢：穩定供貨的加成也跟著打折。 */
+function sgGrowMul(){const s=(G.share&&G.share.me)||0;let m=1;SGO().grow.forEach(([at,x])=>{if(s>=at)m=x});return m}
+{const _m=moveClearCity;moveClearCity=function(){if(G){G.sgate=null;G.sgMem=null}return _m.apply(this,arguments)}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
