@@ -1097,6 +1097,11 @@ const WS_POOL={food:['dango','onigiri','sabamiso','tempura','irimame','shiokoji'
   med:['yokuzai','koukou','kyuza','nankou','yakuzen','bainiku','yunohana','touki'],
   ware:['senko','uchiwa','kiseru','chochin','tetsubin','hibachi','urushizara','geiyu'],
   dye:['kinuuchiwa','kinukou','zori','aiwashi','tetsuzome','kinubako','murasakishi','yufu']};
+/** 工房產品的當季（第四百三十四節）：當季客流多、反季（春秋、夏冬互為反季）客流少；沒列的四季都一樣。 */
+const WS_SEASON={spring:['kinuhanka','moxa','meimoxa','dengaku','dango','onigiri','kinukou','zori','murasakishi'],
+  summer:['amazake','tenugui','umeshu','yanagikage','bainiku','senko','uchiwa','chochin','kinuuchiwa','yufu'],
+  autumn:['jitou','chadogu','sabamiso','kanroni','yakuzen','geiyu','tetsuzome'],
+  winter:['konbumaki','tetsunabe','wataire','ryogo','tsukemono','irimame','nankou','yunohana','tetsubin','hibachi']};
 ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）',
   propose:9,remarry:9,buildCost:[3000,8000,20000],lines:[1,3,5],nbPer:2,fieldPer:2,cellCap:200,   // 成親滿幾旬提議；建造／升級費；產線數；每條產線街坊、場地上限、倉位
   perHand:85,markup:1.75,fee:0.05,wage:2,wageCommoner:1.5,idleWage:0.5,shortFire:2,overtime:4,   // 一份人手一旬處理的原料基準價值；加工費；街坊工錢；缺料連續幾旬請走街坊；加班錢
@@ -1113,6 +1118,10 @@ ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）
   staffCap:{shopHand:[1,1,2],wsBanto:[0,1,1]},hand:{base:0.03,per:0.06,cap:0.15},banto:{base:0.04,per:0.08,cap:0.10},   // 工房手代、工房番頭名額（一、二、三級）與加成（每人 base＋能力×per，合計上限 cap）
   qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）；挑產品偏好：負＝偏便宜、正＝偏貴
 };
+ODDS.ws.buzz={name:'工房買氣（35_late_game.js〔wsbuzz〕，第四百三十四節）：自身起伏的範圍、每旬拉回一倍的比例、隨機幅度；當季、反季；城市事件與災難對客流的倍數（all 全部產線、food／med／ware／dye 指定種類改用此數、hi 只算定高價的產線；once 只算一旬，其餘當旬最重、每旬回復三分之一；seq 逐旬倍數）；相撲、大名行列、賊亂、打毀風險（主食指標超過 riskIdx）的倍數；打毀搶走店頭成品的比例',
+  mood:[0.8,1.2],pull:0.3,noise:0.08,on:1.2,off:0.85,fade:3,
+  ev:{fire:{all:0.6,ware:1.3},famine:{all:0.8},typhoon:{all:0.5,once:1},plague:{all:0.7,med:1.4},boom:{all:1.15},sword:{hi:1.25},riot:{seq:[0,0.7,0.7]}},
+  sumo:1.5,daimyo:1.2,bandit:0.9,risk:0.85,riskIdx:2.2,loot:0.25};
 
 /** 擲骰：以 ODDS[k].p（或自訂 p）判定是否發生。 */
 const roll=(k,p)=>chance(p===undefined?ODDS[k].p:p);
@@ -4699,6 +4708,22 @@ Object.assign(UI_TXT,{
   'ws.noWifeHalt':'夫人不在，工房沒人主持。',
   'ws.scale':'{t} {lv} 級；街坊 {n} 人；工房倉 {u} / {c}',
   'ws.lastNet':'上旬盈虧 ',
+  'ws.whySep':'；',
+  'ws.why.moodUp':'這陣子街上買氣旺',
+  'ws.why.moodDn':'這陣子客人少',
+  'ws.why.fire':'大火之後街上冷清，器物倒有人來補',
+  'ws.why.famine':'凶作，大家省著花',
+  'ws.why.typhoon':'颱風過境，沒人出門',
+  'ws.why.plague':'疫病流行，只有藥好賣',
+  'ws.why.boom':'行情看漲，人潮多',
+  'ws.why.sword':'有錢人家講究，高價貨好賣',
+  'ws.why.riot':'打毀過後，街坊不敢上門',
+  'ws.why.sumo':'相撲開場，人潮湧進',
+  'ws.why.daimyo':'大名行列過境，看熱鬧的人多',
+  'ws.why.bandit':'賊亂未平，客人少',
+  'ws.why.risk':'米鹽騰貴，百姓省吃儉用',
+  'ws.season.on':'當季',
+  'ws.season.off':'不當令',
   'ws.lastDetail':'<span class="tiny muted">（賣得 {r}，原料 {m}，開銷 {o}）</span>',
   'ws.noLast':'<span class="tiny muted">還沒開張過</span>',
   'ws.haltShort':'<span class="tiny muted">停擺</span>',
@@ -4759,7 +4784,7 @@ Object.assign(UI_TXT,{
   'kidStaff.full':'（沒有空缺）',
   'btn.kidHome':'讓他回家',
   'wiki.g.ws':'🏺 工房',
-  'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙，成年後能顧店頭；店頭職位可以延攬，手代也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨。夫人離家，工房就停擺；搬到別城，工房也得重來。',
+  'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙做，成年後可改派成工房手代；工房手代、工房番頭也能延攬，店裡的手代、番頭也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨。生意也有起落：街上買氣時好時壞，每樣貨各有當季；相撲、大名行列、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，打毀時連店頭成品都會被搶。夫人離家，工房就停擺；搬到別城，工房也得重來。',
   'wsq.req':'🏺 工房求批',
   'wsq.req.d':'請他替工房批原料：{g}。',
   'wsq.none':'他眼下批不出工房要的料。',
@@ -5957,6 +5982,8 @@ Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'ws.prodigal':'🏺【工房】{n}從店頭拿走 {a} 兩。',
   'ws.rough':'🏺【工房】店裡夥計幫忙趕工，手藝粗了些。',
   'ws.fire':'🔥【工房】工房起火，存貨燒掉約 {a}%。',
+  'ws.riot':'🔨【工房】打毀的人潮也砸進工房，店頭成品被搶走 {n} 件。',
+  'ws.riotSafe':'🔨【工房】打毀的人潮湧到工房門口，所幸店頭沒貨可搶。',
   'wsq.sign':'🏺【工房】{n}答應替工房批料：每旬{g}。',
   'wsq.end':'🏺【工房】{n}的求批送完了。',
   'wsq.broken':'🏺【工房】{n}不在本城了，工房的求批就此停了。',
@@ -5983,6 +6010,7 @@ const CHANGELOG=[
     '工房的「站店頭」改為「幫忙看店」大按鈕，按過會變暗；派手代幫忙的人數改用拉桿。',
     '「店頭」改名「工房手代」，改為提高店頭賣價；工房二級起可請「工房番頭」幫忙省料、壓低加工費與求批價錢。兩者都改在工房視窗管理，也能從工房直接物色。',
     '成年的孩子可以在私宅改派進店，從手代或工房手代做起，再慢慢升上去；自家子女工錢只領一半，不會捲款潛逃。',
+    '工房生意有了起落：街上買氣時好時壞，每樣貨各有當季；相撲、大名行列、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，打毀時店頭成品會被搶。工房視窗會寫出這旬生意好壞的原因。',
     '修改背景資料',
     '旅商分成米酒、食藥、金木、絹瓷四種行當，名冊可依行當篩選；旅商上門換貨多半拿自己那一行的貨。',
   ]},
@@ -6958,16 +6986,16 @@ function setEv(test,mult){Object.keys(G.mk).forEach(n=>{if(test(COMM_MAP[n]))G.m
  *  四種災難只在對應季節：春疫病、夏颱風、秋凶作、冬大火，不限次數（第二百五十二節）。 */
 const ALL_SEASONS=['spring','summer','autumn','winter'];
 const EVENTS=[
-  {w:ODDS.eventW.fire,seasons:['winter'],f(){setEv(c=>commTag(c,'fire'),1.8+rnd()*0.9);markDisaster('fire');return NEWS('setEv.1',{city:homeCity().name})}},
+  {k:'fire',w:ODDS.eventW.fire,seasons:['winter'],f(){setEv(c=>commTag(c,'fire'),1.8+rnd()*0.9);markDisaster('fire');return NEWS('setEv.1',{city:homeCity().name})}},
   {k:'famine',w:ODDS.eventW.famine,seasons:['autumn'],f(){setEv(c=>commTag(c,'grain'),1.5+rnd()*0.7);markDisaster('famine');return NEWS('setEv.2')}},
   {w:ODDS.eventW.harvest,seasons:['autumn'],f(){setEv(c=>commTag(c,'grain'),0.72);return NEWS('setEv.3')}},
-  {w:ODDS.eventW.typhoon,seasons:['summer'],f(){setEv(c=>commTag(c,'typhoon'),1.4+rnd()*0.4);G.ships.forEach(s=>{if(s.mode==='sea')s.eta++});markDisaster('typhoon');return NEWS('setEv.4')}},
-  {w:ODDS.eventW.plague,seasons:['spring'],f(){setEv(c=>c.sys==='medicine',1.5+rnd()*0.5);markDisaster('plague');return NEWS('setEv.5')}},
+  {k:'typhoon',w:ODDS.eventW.typhoon,seasons:['summer'],f(){setEv(c=>commTag(c,'typhoon'),1.4+rnd()*0.4);G.ships.forEach(s=>{if(s.mode==='sea')s.eta++});markDisaster('typhoon');return NEWS('setEv.4')}},
+  {k:'plague',w:ODDS.eventW.plague,seasons:['spring'],f(){setEv(c=>c.sys==='medicine',1.5+rnd()*0.5);markDisaster('plague');return NEWS('setEv.5')}},
   {k:'military',w:ODDS.eventW.military,seasons:ALL_SEASONS,f(){setEv(c=>commTag(c,'military'),1.4+rnd()*0.4);return NEWS('setEv.10')}},   // 軍需：銅、鐵、硫磺
-  {w:ODDS.eventW.sword,seasons:ALL_SEASONS,f(){setEv(c=>c.luxury,1.25);return NEWS('setEv.6')}},
+  {k:'sword',w:ODDS.eventW.sword,seasons:ALL_SEASONS,f(){setEv(c=>c.luxury,1.25);return NEWS('setEv.6')}},
   {w:ODDS.eventW.flower,seasons:ALL_SEASONS,f(){return NEWS('setEv.7')}},
   {w:ODDS.eventW.dump,seasons:ALL_SEASONS,f(){setEv(c=>c.sys===G.sysKey,0.82);return NEWS('setEv.8')}},
-  {w:ODDS.eventW.boom,seasons:ALL_SEASONS,f(){setEv(c=>c.sys===G.sysKey,1.22);return NEWS('setEv.9')}},
+  {k:'boom',w:ODDS.eventW.boom,seasons:ALL_SEASONS,f(){setEv(c=>c.sys===G.sysKey,1.22);return NEWS('setEv.9')}},
   {w:ODDS.eventW.inspect,seasons:ALL_SEASONS,kind:'inspect',f(){return inspection()}},
   {w:ODDS.eventW.fall,seasons:ALL_SEASONS,kind:'fall',f(){return officialFall()}},
   {w:ODDS.eventW.greed,seasons:ALL_SEASONS,kind:'greed',f(){return officialExtort()}},
@@ -9612,7 +9640,11 @@ function wsSceneDraw(c,now,dt){
   B(1,5,42,19,ink);B(2,6,40,18,wood);for(let i=0;i<8;i++)B(3+i*5,6,1,18,woodD);
   B(-2,2,48,4,tile);B(0,-1,44,3,tileHi);B(3,-3,38,2,tile);for(let i=0;i<8;i++)B(-1+i*6,2,1,4,'#55504c');
   // 店口
+  const riotNow=!halt&&typeof wsRiotNow==='function'&&wsRiotNow();
   if(halt){B(8,9,28,15,woodD);for(let i=0;i<6;i++)B(9+i*5,9,1,15,'#5a3e28');B(8,16,28,1,'#5a3e28')}
+  else if(riotNow){   // 打毀過後：遮板被砸得歪七扭八（第四百三十四節）
+    B(8,9,28,15,'#2a2018');[[8,9,6,15],[15,12,5,12],[23,9,4,8],[29,11,7,13]].forEach(([a,b,w,hh])=>{B(a,b,w,hh,woodD);B(a,b,1,hh,'#5a3e28')});
+    for(let i=0;i<5;i++)B(15+i,12+i*2,1,1,'#2a2018');B(23,17,4,1,'#2a2018');B(10,23,3,1,'#a07a50');B(26,23,2,1,'#c9a46a');B(31,22,3,2,'#a07a50')}
   else{
     B(8,11,28,13,'#2a2018');B(8,20,28,4,'#a07a50');B(8,20,28,1,'#c9a46a');
     const goods={food:['#e9dcb4','#c9a46a','#f4ece1'],ware:['#5a5d63','#b08a52','#e9e1d0'],med:['#2a2622','#a8323a','#c9a46a'],dye:['#2f4f7f','#e8e2d2','#6a7fa8']}[W.type]||['#c9a46a'];
@@ -9639,7 +9671,7 @@ const WS_CUST=[{cloth:'#7a6a5a',cloth2:'#e8dcc4'},{cloth:'#5a6b7a',cloth2:'#efe3
 function wsScenePeople(now,dt){
   const W=G.ws,out=[],L=W.last||{},door=WS_X+18;
   YARD.wsc=YARD.wsc||[];
-  if(W.halt){YARD.wsc=[];return out}
+  if(W.halt||(typeof wsRiotNow==='function'&&wsRiotNow())){YARD.wsc=[];return out}
   const fest=typeof festScene==='function'&&festScene();
   if(fest){if(YARD.wscT!==G.turn){YARD.wscT=G.turn;YARD.wsq=[0,1,2,3].map(i=>({x:door+4+i*9,y:113+(i%2),v:i}))}
     YARD.wsq.forEach(q=>out.push({y:q.y,draw:c=>drawPerson(c,q.x,q.y,Object.assign({frame:0,moving:false,faceLeft:true,pose:'look',pt:now,variant:q.v},WS_CUST[q.v%WS_CUST.length]))}));}
@@ -9665,7 +9697,7 @@ function wsScenePeople(now,dt){
 }
 /** 工房開張、擴建或停擺時，夫人、孩子、店頭重新找位置（不必等走完原本的路）。 */
 {const _s=sceneSync;sceneSync=function(force){
-  const k=typeof wsOn==='function'&&G&&wsOn()?G.ws.lv+(G.ws.halt?'h':''):'';
+  const k=typeof wsOn==='function'&&G&&wsOn()?G.ws.lv+(G.ws.halt?'h':'')+(wsRiotNow()?'r':''):'';
   const r=_s.apply(this,arguments);
   if(SCENE.wsK!==k){SCENE.wsK=k;SCENE.ents.forEach(e=>{if(e.id==='wife'||e.kind==='kid'||WSRANKS.includes(e.rank)||e.kind==='proto'){e.tx=0;e.ty=0;e.wait=Math.min(e.wait||0,300)}})}
   return r}}
@@ -22598,6 +22630,63 @@ function wsTurn(log){
 }
 {const _a=autoShip;autoShip=function(log){const r=_a.apply(this,arguments);try{wsTurn(log)}catch(e){console.error(e)}return r}}
 {const _t=advanceTurn;advanceTurn=function(){if(G&&!G.ended)wsMarkDispatch();return _t.apply(this,arguments)}}
+/* 〔wsbuzz〕工房買氣：自身起伏、當季、城市事件與災難（第四百三十四節）
+ *  W.mood：買氣（0.8～1.2 慢慢漂動）；W.fx：事件衝擊 [{k,i}]，i＝已過幾旬；ODDS.ws.buzz。 */
+const WS_SEASON_OF={};Object.entries(WS_SEASON).forEach(([s,a])=>a.forEach(r=>{WS_SEASON_OF[r]=s}));
+const WS_OPP={spring:'autumn',autumn:'spring',summer:'winter',winter:'summer'};
+const WSB=()=>ODDS.ws.buzz;
+/** 這項產品此季：1 當季、-1 反季、0 平常。 */
+function wsSeasonOf(r){const s=WS_SEASON_OF[r];if(!s)return 0;const n=season();return n===s?1:n===WS_OPP[s]?-1:0}
+const wsSeasonMul=r=>{const v=wsSeasonOf(r);return v>0?WSB().on:v<0?WSB().off:1};
+/** 記下一筆事件衝擊（同種事件重來就從頭算）。 */
+function wsFxPush(k){if(!wsOn()||!WSB().ev[k])return;const W=G.ws;W.fx=(W.fx||[]).filter(f=>f.k!==k);W.fx.push({k,i:0})}
+/** 某筆衝擊對某條產線這旬的倍數：當旬最重，之後每旬回復三分之一。 */
+function wsFxMul(f,l){
+  const B=WSB(),E=B.ev[f.k];if(!E)return 1;
+  if(E.seq)return f.i<E.seq.length?E.seq[f.i]:1;
+  const t=wsRec(l.r).t,m=E[t]!=null?E[t]:(E.hi!=null?((l.tier||'mid')==='hi'?E.hi:1):(E.all!=null?E.all:1)),n=E.once?1:B.fade;
+  return f.i>=n?1:1+(m-1)*(1-f.i/n);
+}
+const wsFxLive=f=>{const E=WSB().ev[f.k];return !!E&&f.i<(E.seq?E.seq.length:E.once?1:WSB().fade)};
+/** 這條產線本旬的買氣總倍數。 */
+function wsBuzzMul(l){
+  const B=WSB(),W=G.ws;let m=(W.mood||1)*wsSeasonMul(l.r);
+  (W.fx||[]).forEach(f=>{m*=wsFxMul(f,l)});
+  if(sumoActive())m*=B.sumo;
+  if(daimyoActive())m*=B.daimyo;
+  if(banditHome())m*=B.bandit;
+  if((G.staple&&G.staple.idx||1)>B.riskIdx)m*=B.risk;
+  return m;
+}
+/** 本旬買氣的原因（畫面用）：[鍵, 漲或跌]。 */
+function wsBuzzWhy(){
+  const B=WSB(),W=G.ws,out=[];
+  (W.fx||[]).filter(f=>wsFxLive(f)&&W.lines.some(l=>Math.abs(wsFxMul(f,l)-1)>0.001)).forEach(f=>out.push([f.k,['boom','sword'].includes(f.k)]));   // 只寫真的影響到產線的事（例如沒有定高價的貨，就不寫高價貨好賣）
+  if(sumoActive())out.push(['sumo',true]);
+  if(daimyoActive())out.push(['daimyo',true]);
+  if(banditHome())out.push(['bandit',false]);
+  if((G.staple&&G.staple.idx||1)>B.riskIdx)out.push(['risk',false]);
+  const md=W.mood||1;if(md>=1.1)out.push(['moodUp',true]);else if(md<=0.9)out.push(['moodDn',false]);
+  return out;
+}
+const wsRiotNow=()=>!!(wsOn()&&(G.ws.fx||[]).some(f=>f.k==='riot'&&f.i<=0));
+{const _f=wsFlowMul;wsFlowMul=function(l){return _f.apply(this,arguments)*wsBuzzMul(l)}}
+{const _w=wsTurn;wsTurn=function(log){
+  if(!wsOn())return _w.apply(this,arguments);
+  const B=WSB(),W=G.ws;
+  W.mood=clamp(1+((W.mood||1)-1)*(1-B.pull)+(rnd()*2-1)*B.noise,B.mood[0],B.mood[1]);   // 買氣慢慢漂動、往一倍拉回
+  const why=wsBuzzWhy();
+  const r=_w.apply(this,arguments);
+  if(G.ws){if(G.ws.last)G.ws.last.why=why;G.ws.fx=(G.ws.fx||[]).map(f=>({k:f.k,i:f.i+1})).filter(wsFxLive)}
+  return r}}
+/** 城裡的事件與災難記進工房。 */
+EVENTS.forEach(e=>{if(e.k&&WSB().ev[e.k]){const _f=e.f;e.f=function(){const t=_f.apply(this,arguments);try{wsFxPush(e.k)}catch(x){console.error(x)}return t}}});
+/** 打毀：工房店頭的成品也被搶（原料不動），之後幾旬沒客人上門。 */
+{const _r=riot;riot=function(log){const out=_r.apply(this,arguments);try{
+  if(wsOn()){const W=G.ws,gf=1-Math.min(0.4,0.12*guardCount());let n=0;
+    W.lines.forEach(l=>{const q=Math.floor(l.st*WSB().loot*gf);l.st-=q;n+=q});
+    wsFxPush('riot');const t=NEWS(n>0?'ws.riot':'ws.riotSafe',{n});pushNews(t);if(log)log.push(t)}
+}catch(e){console.error(e)}return out}}
 /** 季末番付：記工房這一季的營業額（商號紀錄的走勢）。 */
 {const _p=bzPublish;bzPublish=function(log){const out=_p.apply(this,arguments);if(wsOn()){const R=recOf(),c=recCode(),row=R.t.find(x=>x[0]===c);if(row)row[3]=Math.round(G.ws.revQ||0);G.ws.revQ=0}return out}}
 {const _w=bzWorth;bzWorth=function(k){const v=_w.apply(this,arguments);return k==='me'?v+Math.round(wsStockVal()):v}}
@@ -22651,6 +22740,7 @@ SHEETS.workshop=()=>{
   else h+='<div class="notice tiny">'+UT('ws.noWifeHalt')+'</div>';
   h+='<div class="small" style="margin-top:4px">'+UT('ws.scale',{t:NM('wsType',W.type),lv:W.lv,n:wsNb(),u:wsUsed(),c:wsCapacity()})+'</div>';
   h+='<div class="small">'+UT('ws.lastNet')+(L?(L.halt?UT('ws.haltShort'):wsNet(L.net)+UT('ws.lastDetail',{r:fmt(L.rev),m:fmt(L.raw),o:fmt(L.run)})):UT('ws.noLast'))+'</div>';
+  if(L&&!L.halt&&L.why&&L.why.length)h+='<div class="tiny">'+L.why.map(([k,up])=>'<span style="color:'+(up?'#b3261e':'#1e7e34')+'">'+UT('ws.why.'+k)+'</span>').join(UT('ws.whySep'))+'</div>';   // 上旬買氣的原因（第四百三十四節）
   if(W.halt)h+='<div class="notice tiny">'+UT('ws.haltNote')+'</div>';
   if(W.lv<3){const why=wsUpBlock();h+='<div style="margin-top:4px"><button class="pixel-btn btn-sm'+(why?'':' btn-gold')+'" data-act="wsUp"'+(why?' disabled':'')+'>'+UT('btn.wsUp',{lv:W.lv+1,a:fmt(O.buildCost[W.lv])})+'</button>'+(why?'<div class="tiny muted">'+why+'</div>':'')+'</div>'}
   h+='</div>';
@@ -22659,7 +22749,7 @@ SHEETS.workshop=()=>{
   if(wsHandBonus()>0)h+='<div class="tiny muted">'+UT('ws.handNow',{a:Math.round(wsHandBonus()*100)})+'</div>';
   W.lines.forEach((l,i)=>{
     h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><b>'+esc(wsName(l.r))+'</b><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
-      +'<div class="tiny muted">'+NM('wsFame',wsFameTier(l))+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
+      +'<div class="tiny muted">'+NM('wsFame',wsFameTier(l))+(typeof wsSeasonOf==='function'&&wsSeasonOf(l.r)?' <span style="color:'+(wsSeasonOf(l.r)>0?'#b3261e':'#1e7e34')+'">'+UT(wsSeasonOf(l.r)>0?'ws.season.on':'ws.season.off')+'</span>':'')+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
   });
   const stood=W.stand===G.turn;
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+UT('btn.wsStand')+'</button></div>';   // 幫忙看店：按過就變暗
