@@ -424,7 +424,7 @@ const IMG_KOMON="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAAQABAAD/2wBDACgcHiMe
  * ===================================================================== */
 const NAMES={
   /* 店員職位（晉升階梯＋專職） */
-  rank:{apprentice:'丁稚',clerk:'手代',banto:'番頭',chief:'大番頭',captain:'船長',courier:'飛腳',guard:'保鏢',landBanto:'陸運番頭',seaBanto:'海運番頭',shopHand:'店頭'},
+  rank:{apprentice:'丁稚',clerk:'手代',banto:'番頭',chief:'大番頭',captain:'船長',courier:'飛腳',guard:'保鏢',landBanto:'陸運番頭',seaBanto:'海運番頭',shopHand:'工房手代',wsBanto:'工房番頭'},
   /* 季節、旬 */
   season:{spring:'春',summer:'夏',autumn:'秋',winter:'冬'},
   cycle:['上旬','中旬','下旬'],
@@ -916,7 +916,7 @@ const ODDS={
   rivalShip:{name:'同業每旬實際出貨（隨機波動與超賣）／相場進貨係數（參加協議者享聯合採購價；未參加者照市價）',base:0.58,otherShare:0.005,lo:0.7,hi:1.1,normalPow:4,overP:0.1,overRival:0.05,mulMin:1.8,mulMax:2.6,news:0.4,buyMult:0.93},
   priceWin:{name:'收市價計算視窗（旬數）：必需品快漲快跌，奢侈品最慢',staple:3,normal:6,luxury:9},
   fest:{name:'節慶當旬需求倍率（一般貨／節慶搶手貨）',all:2,hot:2.5},
-  enlist:{name:'延攬熟人：各職階所需好感、各職能力下限、介紹人交情扣減、婉拒扣好感（28_relations.js〔enlist〕）',aff:{clerk:50,shopHand:50,captain:50,courier:50,guard:50,banto:65,landBanto:65,seaBanto:65,chief:80},stat:{clerk:{commerce_skill:40},shopHand:{diplomacy_charm:40},banto:{commerce_skill:50},landBanto:{commerce_skill:50},seaBanto:{commerce_skill:50},chief:{commerce_skill:50,integrity_loyalty:40},courier:{diplomacy_charm:50},captain:{audacity_courage:50},guard:{audacity_courage:50,integrity_loyalty:45}},   // stat：延攬各職的能力下限（比物色寬）
+  enlist:{name:'延攬熟人：各職階所需好感、各職能力下限、介紹人交情扣減、婉拒扣好感（28_relations.js〔enlist〕）',aff:{clerk:50,shopHand:50,captain:50,courier:50,guard:50,banto:65,wsBanto:65,landBanto:65,seaBanto:65,chief:80},stat:{clerk:{commerce_skill:40},shopHand:{diplomacy_charm:40},wsBanto:{commerce_skill:40},banto:{commerce_skill:50},landBanto:{commerce_skill:50},seaBanto:{commerce_skill:50},chief:{commerce_skill:50,integrity_loyalty:40},courier:{diplomacy_charm:50},captain:{audacity_courage:50},guard:{audacity_courage:50,integrity_loyalty:45}},   // stat：延攬各職的能力下限（比物色寬）
   introMin:1,introMax:2,refuse:2},
   drift:{name:'另謀高就：本城沒見過面的人才多於保留數時，每旬一人搬到別的城的機率',p:0.35,keep:12},
   roleShift:{name:'職業調整：每季第一旬，本城低於基本數的身分從多出的身分轉入一人（只轉沒見過面、手帳沒有的人）',base:{broker:2,guest:6,manager:4}},
@@ -1029,6 +1029,7 @@ const ODDS={
   ,lend:{name:'朋友來借東西（28_relations.js〔friends〕）：閒置連續旬數、冷卻、婉拒扣好感、違禁品機率（一般／闇商人）、借倉旬數與佔倉比例、寄放費率、借人旬數與酬勞、答應加好感',idleTurns:3,cd:12,refuseAff:10,contra:0.05,contraSmug:0.3,lodgeMin:3,lodgeMax:5,lodgeShareMin:0.3,lodgeShareMax:0.5,lodgeFeeRate:0.08,lodgeFeeMin:50,crewMin:2,crewMax:4,feeSea:[150,300],feeLand:[100,200],okAff:5,crewAff:5,hurtMin:2,hurtMax:4,bustInspect:0.6,betrayAff:40}
   ,stash:{name:'向朋友借倉庫（28_relations.js〔friends〕）：放不下時發生的機率、冷卻、保管費率、寄放旬數、過期代賣價、朋友家出事的損失比例',p:0.5,cd:12,feeRate:0.1,turns:3,sellRate:0.7,fireLoss:0.5,theftLoss:0.3}
   ,friendTip:{name:'好感 100 的商人朋友在閒聊中講出官員軟肋',p:0.2}
+  ,kidStaff:{wage:0.5,skim:0.5,name:'成年子女進店（35_late_game.js〔kidstaff〕）：工錢倍數、私吞倍數'}
   ,swap:{trade:0.75,name:'旅商換貨（28_relations.js〔friends〕）：trade＝換來的他行貨出自他行當的機率；每旬機率、換來本業貨的機率、比價浮動、次貨機率與折損、夾帶違禁品機率、寄夾旬數',p:0.03,own:0.5,ratioMin:0.7,ratioMax:1.3,poor:0.15,poorMin:0.2,poorMax:0.4,contra:0.05,contraTurns:6}
   ,tally:{name:'唐船割符（28_relations.js〔regfavor4〕）'}
   ,unload:{name:'國中物卸留（28_relations.js〔regfavor4〕）：公款（第四百一十九節起 0）、審理旬數、卸留持續旬數',pay:0,review:3,dur:9}
@@ -1109,6 +1110,7 @@ ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）
   fire:0.006,fireMul:{food:1.3,ware:1.3,med:1,dye:1},fireLoss:[0.35,0.6],
   hire:{max:2,charmFast:60},prodigalP:0.03,prodigalCut:[0.05,0.1],
   good:{flavor:0.25,bulk:[0.3,0.5]},pick:{commoner:-1,official:1},
+  staffCap:{shopHand:[1,1,2],wsBanto:[0,1,1]},hand:{base:0.03,per:0.06,cap:0.15},banto:{base:0.04,per:0.08,cap:0.10},   // 工房手代、工房番頭名額（一、二、三級）與加成（每人 base＋能力×per，合計上限 cap）
   qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）；挑產品偏好：負＝偏便宜、正＝偏貴
 };
 
@@ -4705,8 +4707,8 @@ Object.assign(UI_TXT,{
   'ws.sec.sell':'🧺 店頭販售',
   'ws.lineStock':'存貨 {s}，上旬賣出 {sold} 件',
   'ws.tierPill':'{t}價 {p} 兩',
-  'btn.wsStand':'站店頭（1 行動）','btn.wsStood':'這旬已站過店頭',
-  'ws.standNote':'你親自招呼，這旬客人多一些。',
+  'btn.wsStand':'幫忙看店',
+  'ws.dispN':'{n} 人',
   'ws.sec.line':'🔨 產線與原料',
   'ws.recipe':'{a} × {qa} ＋ {b} × {qb} → {y} 件',
   'ws.lack':'缺{g}','ws.enough':'原料夠','ws.made':'上旬做了 {n} 件',
@@ -4718,9 +4720,16 @@ Object.assign(UI_TXT,{
   'ws.kidsMake':'孩子 {n} 個在旁邊幫忙。',
   'ws.disp':'這旬派手代去幫忙（最多 {m} 人）：',
   'ws.dispNote':'手藝粗些，人多撐數量；派去的人這旬不算店裡的手代，每人另付加班錢 {o} 兩。推進一旬後自動回來。',
-  'ws.sellStaff':'販售：店頭 {n} / {m} 人',
-  'ws.kidsSell':'；成年的孩子{n}也在店頭幫忙',
-  'ws.sellHow':'店頭在私宅延攬或物色，手代也可以改派過去。',
+  'ws.sec.hand':'🧺 販售：工房手代 {n} / {m} 人',
+  'ws.handHow':'工房手代越會招呼，店頭的賣價就越好。',
+  'ws.handNow':'工房手代招呼得好，賣價 +{a}%。',
+  'ws.sec.banto':'📒 管理：工房番頭 {n} / {m} 人',
+  'ws.bantoHow':'工房番頭精打細算：省料、壓低加工費與求批的價錢。',
+  'ws.bantoNow':'眼下成本 −{a}%。',
+  'ws.bantoLater':'工房擴建到二級，就能請一位工房番頭管帳。',
+  'btn.wsRecruit':'🔍 物色工房人手（{a}）',
+  'ws.recruitHow':'物色時只看工房手代與工房番頭；拜訪時也能延攬，店裡的手代、番頭可以在私宅改派過來。',
+  'ws.tagHand':'賣價 +{a}%','ws.tagBanto':'成本 −{a}%','ws.tagOver':'名額外',
   'ws.feed.t':'🏺 工房備料',
   'ws.feed.lead':'夫人會從河岸藏搬這旬要用的量；要留給本業的貨就停供。',
   'ws.feed.inv':'河岸藏 {q}',
@@ -4739,6 +4748,16 @@ Object.assign(UI_TXT,{
   'rep.ws':'工房店頭',
   'rec.tWs':'🏺 工房營業額',
   'btn.wsBack':'{g}搬回河岸藏',
+  'kidStaff.h':'👪 成年子女',
+  'kidStaff.lead':'成年的孩子可以進店做事，從手代或工房手代做起；要有空缺才能派。工錢只領一半，不會捲款潛逃。',
+  'kidStaff.tag':'自家子女',
+  'kidStaff.tagHtml':'<span class="tag green">自家子女</span>',
+  'kidStaff.info':'{a} 歲·商才 {c}·如才 {d}·忠誠 {i}',
+  'kidStaff.working':'在店裡當{r}。',
+  'kidStaff.idle':'游手好閒，不肯做事。',
+  'btn.kidAssign':'改派為{r}',
+  'kidStaff.full':'（沒有空缺）',
+  'btn.kidHome':'讓他回家',
   'wiki.g.ws':'🏺 工房',
   'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙，成年後能顧店頭；店頭職位可以延攬，手代也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨。夫人離家，工房就停擺；搬到別城，工房也得重來。',
   'wsq.req':'🏺 工房求批',
@@ -4759,7 +4778,8 @@ Object.assign(UI_TXT,{
   'wsq.noneYet':'還沒有向旅商求批。',
   'wsq.who':'他行原料找這些旅商：',
   'wsq.whoItem':'{r}（{g}）',
-  'duty.shopHand':'工房店頭：在夫人的工房招呼客人，如才越高客人越多。不在晉升階梯，名額照工房等級。'
+  'duty.shopHand':'工房手代：在夫人的工房招呼客人，如才越高，店頭賣價越好。名額照工房等級，年資夠可晉升為工房番頭。',
+  'duty.wsBanto':'工房番頭：替夫人管工房的帳，商才越高，省下的料、加工費與求批的錢越多。工房二級起才有。'
 });
 function UT(key,vars){
   let v=UI_TXT[key];if(v===undefined)return key;
@@ -5359,6 +5379,8 @@ Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'ws.upMsg':'工房擴建成 {lv} 級，夫人添做「{p}」。',
   'ws.laterEstate':'之後可以到私宅跟夫人說。','ws.declined':'夫人沒再多說。想開時到私宅跟她說。',
   'ws.stoodAlready':'這旬已經站過店頭了。','ws.stand':'你在店頭招呼了一整天。','ws.standOfficial':'夫人嫌站店頭不體面，你自己站了一整天。',
+  'kidStaff.notAdult':'孩子還沒成年。','kidStaff.prodigal':'{n}游手好閒，不肯做事。','kidStaff.already':'{n}已經在店裡做事了。',
+  'kidStaff.assigned':'{n}進店當{r}，從頭學起。','kidStaff.home':'{n}回家去了。',
   'ws.full':'工房倉滿了。','ws.whFull':'河岸藏放不下了。','ws.backed':'{g} × {q} 搬回河岸藏。','ws.moved':'{g} × {q} 搬進工房。'
 });
 function MSG(key,vars){
@@ -5958,6 +5980,9 @@ const CHANGELOG=[
     '新增「店頭」職位：工房的販售員工，可延攬、物色，手代也能改派過去。',
     '工房可以向旅商求批他行原料：拜訪交情夠的旅商，請託裡有「工房求批」，連送九旬、貨到才付款。工房倉的原料也能搬回河岸藏。',
     '院子裡看得到工房了：等級、工房種類、客人上門、停擺都會畫出來，點工房也能前往。百科新增「工房」說明。',
+    '工房的「站店頭」改為「幫忙看店」大按鈕，按過會變暗；派手代幫忙的人數改用拉桿。',
+    '「店頭」改名「工房手代」，改為提高店頭賣價；工房二級起可請「工房番頭」幫忙省料、壓低加工費與求批價錢。兩者都改在工房視窗管理，也能從工房直接物色。',
+    '成年的孩子可以在私宅改派進店，從手代或工房手代做起，再慢慢升上去；自家子女工錢只領一半，不會捲款潛逃。',
     '修改背景資料',
     '旅商分成米酒、食藥、金木、絹瓷四種行當，名冊可依行當篩選；旅商上門換貨多半拿自己那一行的貨。',
   ]},
@@ -7779,6 +7804,9 @@ const TB_MODE={landBanto:'land',seaBanto:'sea'},MODE_TB={land:'landBanto',sea:'s
 TBANTO.forEach(k=>{RANK_WAGE[k]=RANK_WAGE.banto;RANK_SKIM[k]=RANK_SKIM.banto;RANK_SKIM_BASE[k]=RANK_SKIM_BASE.banto});
 /** 工房的販售員工「店頭」（第四百二十三節）：不在晉升階梯，名額照工房等級（slotCap）；工錢、私吞比照手代，物色、延攬時比照手代。 */
 const WSHAND='shopHand';RANK_WAGE[WSHAND]=RANK_WAGE.clerk;RANK_SKIM[WSHAND]=RANK_SKIM.clerk;RANK_SKIM_BASE[WSHAND]=RANK_SKIM_BASE.clerk;
+/** 工房番頭（第四百三十一節）：工房二級起一名；工錢、私吞比照番頭；工房手代可晉升為工房番頭。 */
+const WSBANTO='wsBanto';RANK_WAGE[WSBANTO]=RANK_WAGE.banto;RANK_SKIM[WSBANTO]=RANK_SKIM.banto;RANK_SKIM_BASE[WSBANTO]=RANK_SKIM_BASE.banto;
+const WSRANKS=[WSHAND,WSBANTO];
 /** 專職說明（表格檔 duty.<職位>）。 */
 const SPECIAL_DESC={};SPECIAL.forEach(k=>SPECIAL_DESC[k]=UT('duty.'+k));
 /** 運輸方式對應的專職：sea→captain、land→courier。 */
@@ -7816,7 +7844,7 @@ function empTick(log){
       e.skim+=amt;G.silver-=amt;
     }
     if(e.kakeIn)e.kakeIn=0;
-    if((e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
+    if(!e.kidId&&(e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
       const take=Math.round(Math.max(0,G.silver)*0.3);G.silver-=take;rm.push(e);
       const t=NEWS('empTick.1',{rank:rankName(e.rank),name:e.name,take:fmt(take)});pushNews(t);log.push(t);sfx.bad();
     }
@@ -7835,14 +7863,14 @@ function fireEmp(id){
 function slotFree(rank){return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}
 /** 名冊的角色代號 → 可聘職位；丁稚只由 hireApprentice 另行招收。 */
 const EMP_SUITABLE=[
-  ['manager',['clerk','shopHand','banto','chief','landBanto','seaBanto']],
+  ['manager',['clerk','shopHand','banto','wsBanto','chief','landBanto','seaBanto']],
   ['rival',['clerk','banto','landBanto','seaBanto']],
   ['guest',['clerk','shopHand']],
   ['broker',['clerk','shopHand','courier']],
   ['smuggler',['captain']],
   ['guard',['guard']]
 ];
-const RECRUIT_RANKS=['clerk','shopHand','banto','chief','landBanto','seaBanto','captain','courier','guard'];
+const RECRUIT_RANKS=['clerk','shopHand','banto','wsBanto','chief','landBanto','seaBanto','captain','courier','guard'];
 /** 人物依名冊角色可擔任的所有職位（固定依介面順序回傳）。 */
 function suitableEmpRanks(cid){
   const c=CH(cid);if(!c)return [];
@@ -7853,8 +7881,9 @@ function suitableEmpRanks(cid){
 /** 套用介紹人可引薦的店內最高職階；專職不受店內職階上下限影響。 */
 function candidateHireRanks(cid,maxRank){
   const maxI=Math.max(1,RANKS.indexOf(maxRank));
-  const ix=r=>TBANTO.includes(r)?RANKS.indexOf('banto'):r===WSHAND?RANKS.indexOf('clerk'):RANKS.indexOf(r);   // 運輸番頭比照番頭、店頭比照手代
-  return suitableEmpRanks(cid).filter(r=>SPECIAL.includes(r)||(ix(r)>=1&&ix(r)<=maxI));
+  const ix=r=>TBANTO.includes(r)||r===WSBANTO?RANKS.indexOf('banto'):r===WSHAND?RANKS.indexOf('clerk'):RANKS.indexOf(r);   // 運輸番頭、工房番頭比照番頭；工房手代比照手代
+  const ws=!!(G.recruit&&G.recruit.ws);   // 從工房物色：只看工房的兩個職位；私宅物色：不看工房職位
+  return suitableEmpRanks(cid).filter(r=>(ws?WSRANKS.includes(r):!WSRANKS.includes(r))&&(SPECIAL.includes(r)||(ix(r)>=1&&ix(r)<=maxI)));
 }
 /** 依引薦分數決定可聘到的最高職階；具名成人最低從手代起聘。 */
 function maxRankFor(score){return score>=2.5?'chief':score>=1.5?'banto':'clerk'}
@@ -7904,7 +7933,7 @@ function hireCandidate(cid,rank){
   if(!G.recruit||!G.recruit.cands.includes(cid))return {ok:false,msg:MSG('hireCandidate.4')};
   if(!candidateHireRanks(cid,G.recruit.rank).includes(rank))return {ok:false,msg:MSG('hireCandidate.3',{rank:rankName(rank)})};
   if(!slotFree(rank))return {ok:false,msg:MSG('slotFull',{rank:rankName(rank)})};
-  const ri=RANKS.indexOf(TBANTO.includes(rank)?'banto':rank===WSHAND?'clerk':rank),max=RANKS.indexOf(G.recruit?G.recruit.rank:'apprentice');
+  const ri=RANKS.indexOf(TBANTO.includes(rank)||rank===WSBANTO?'banto':rank===WSHAND?'clerk':rank),max=RANKS.indexOf(G.recruit?G.recruit.rank:'apprentice');
   if(!SPECIAL.includes(rank)&&ri>max)return {ok:false,msg:MSG('hireCandidate.1',{rank:rankName(G.recruit.rank)})};
   const {wage,fee,ship}=hireFee(cid,rank);
   if(G.silver<fee+ship)return {ok:false,msg:ship?MSG('hireCandidate.shipShort',{c:fmt(fee+ship),ship:fmt(ship)}):shortMsg('hireMonths',wage)};
@@ -7924,9 +7953,9 @@ function hireApprentice(){
 /** 升遷（需任職滿 24 旬；專職不可升遷）。 */
 function promoteEmp(id){
   const e=G.emps.find(x=>x.id===id);if(!e)return {ok:false};
-  if(SPECIAL.includes(e.rank)||TBANTO.includes(e.rank)||e.rank===WSHAND)return {ok:false,msg:MSG('promote.special',{rank:rankName(e.rank)})};
+  if(SPECIAL.includes(e.rank)||TBANTO.includes(e.rank)||e.rank===WSBANTO)return {ok:false,msg:MSG('promote.special',{rank:rankName(e.rank)})};
   const i=RANKS.indexOf(e.rank);if(i>=3)return {ok:false,msg:MSG('promoteEmp.1')};
-  const nr=RANKS[i+1];
+  const nr=e.rank===WSHAND?WSBANTO:RANKS[i+1];   // 工房手代晉升為工房番頭（條件比照手代晉升番頭）
   if(G.turn-(e.promotedAt!==undefined?e.promotedAt:e.since)<24)return {ok:false,msg:MSG('promoteEmp.2')};   // 年資（e.since）不因升遷重算，升遷間隔看上次升遷
   if(!slotFree(nr))return {ok:false,msg:MSG('slotFull',{rank:rankName(nr)})};
   e.rank=nr;e.wage=Math.round(RANK_WAGE[nr]*(e.cid?(0.8+CH(e.cid).derived_stats.commerce_skill/150):1));e.promotedAt=G.turn;
@@ -8220,7 +8249,8 @@ const RANK_LOOK={
   banto:{cloth:'#274b7a',cloth2:'#e8dcc4'},
   landBanto:{cloth:'#2f5a3a',cloth2:'#e8dcc4',hat:'#8a6a3a'},   // 陸運番頭、海運番頭（第三百六十七節）
   seaBanto:{cloth:'#1f4f68',cloth2:'#e8dcc4',hat:'#20232a'},
-  shopHand:{cloth:'#8a5a3a',cloth2:'#efe3c8',bundle:'#b58a55'},   // 工房店頭（第四百二十三節）
+  shopHand:{cloth:'#8a5a3a',cloth2:'#efe3c8',bundle:'#b58a55'},   // 工房手代（第四百二十三節）
+  wsBanto:{cloth:'#5a3a2a',cloth2:'#e8dcc4',hat:'#20232a'},      // 工房番頭
   chief:{cloth:'#53306f',cloth2:'#e5a93b',abacus:true},
   captain:{cloth:'#1f6070',cloth2:'#e8dcc4',hat:'#20232a',sword:true},
   courier:{cloth:'#4f7a3a',cloth2:'#e8dcc4',hat:'#8a6a3a',bundle:'#9b6b3f'},
@@ -8403,7 +8433,7 @@ function sceneSync(force){
   const old={};SCENE.ents.forEach(e=>old[e.id]=e);
   const out=[];const keep=(kind,id,extra)=>{const e=old[id]||newEnt(kind,id,extra);Object.assign(e,extra||{});out.push(e);return e};
   /* 每種職位、每類家人只畫一人（不畫主角）；點選時才從同類中隨機挑一名（見 sceneMember） */
-  [...RANKS,...SPECIAL,...TBANTO,WSHAND].forEach((rk,i)=>{if(!G.emps.some(e=>e.rank===rk))return;const x={rank:rk,label:UT('scene.rankTag',{r:rankName(rk)}),patrol:i,group:'emp'};if(rk==='guard')x.spd=16;keep('emp','rank_'+rk,x)});
+  [...RANKS,...SPECIAL,...TBANTO,...WSRANKS].forEach((rk,i)=>{if(!G.emps.some(e=>e.rank===rk))return;const x={rank:rk,label:UT('scene.rankTag',{r:rankName(rk)}),patrol:i,group:'emp'};if(rk==='guard')x.spd=16;keep('emp','rank_'+rk,x)});
   if(G.family.spouse)keep('wife','wife',{label:UT('scene.wife',{n:G.family.spouse.name}),spd:6,group:'wife'});
   if((G.family.conc||[]).length)keep('wife','conc',{label:roleName('concubine'),spd:6,group:'conc'});
   if(G.family.kids.length){const k=G.family.kids[0],a=kidAge(k);keep('kid','kids',{label:UT('scene.kid',{n:k.name,s:kidStage(a)}),spd:14,age:a,girl:k.gender==='f',group:'kid'})}
@@ -8425,7 +8455,7 @@ function pickTarget(e){
   if(e.kind==='proto'&&!(typeof wsOn==='function'&&wsOn()&&G.ws.stand===G.turn)){const r=Math.random();if(r<0.5){e.tx=SPOTS.proto.x;e.ty=SPOTS.proto.y}else{e.tx=140+Math.random()*130;e.ty=118+Math.random()*10}return}
   const wsHere=typeof wsOn==='function'&&wsOn()&&!G.ws.halt;   // 有工房：夫人、孩子、店頭待在工房附近；站店頭那旬主角也在門口
   if(wsHere&&e.kind==='proto'&&G.ws.stand===G.turn){e.tx=240+Math.random()*12;e.ty=112+Math.random()*3;return}
-  if(wsHere&&(e.id==='wife'||e.kind==='kid'||e.rank===WSHAND)){e.tx=e.id==='wife'?236+Math.random()*20:214+Math.random()*80;e.ty=e.id==='wife'?111+Math.random()*4:113+Math.random()*24;return}
+  if(wsHere&&(e.id==='wife'||e.kind==='kid'||WSRANKS.includes(e.rank))){e.tx=e.id==='wife'?236+Math.random()*20:214+Math.random()*80;e.ty=e.id==='wife'?111+Math.random()*4:113+Math.random()*24;return}
   if(e.kind==='wife'||e.kind==='kid'){e.tx=14+Math.random()*130;e.ty=120+Math.random()*42;return}
   if(e.rank==='chief'){e.tx=40+Math.random()*60;e.ty=116+Math.random()*10;return}
   e.tx=14+Math.random()*290;e.ty=118+Math.random()*44;
@@ -8797,7 +8827,7 @@ const PT_COURT={administration:'#304f72',finance:'#8b6729',judiciary:'#5c496f'};
 const PT_CLOTH={
   rival:'#70452f',manager:'#36576b',official:'#343f58',smuggler:'#405544',guard:'#34363b',
   broker:'#665c50',guest:'#78604a',oiran:'#9e3f43',captain:'#315b68',courier:'#4d683d',
-  apprentice:'#566c45',clerk:'#3f6172',banto:'#674b38',chief:'#253f58',landBanto:'#4d5a3a',seaBanto:'#34566b',shopHand:'#7a5236'
+  apprentice:'#566c45',clerk:'#3f6172',banto:'#674b38',chief:'#253f58',landBanto:'#4d5a3a',seaBanto:'#34566b',shopHand:'#7a5236',wsBanto:'#5a3a2a'
 };
 /** 夫人（高雅打扮）的淡白粉膚色。 */
 const PT_SKIN_POWDER={hi:'#f8ead9',mid:'#eed6bd',lo:'#d2ab8d'};
@@ -9637,7 +9667,7 @@ function wsScenePeople(now,dt){
 {const _s=sceneSync;sceneSync=function(force){
   const k=typeof wsOn==='function'&&G&&wsOn()?G.ws.lv+(G.ws.halt?'h':''):'';
   const r=_s.apply(this,arguments);
-  if(SCENE.wsK!==k){SCENE.wsK=k;SCENE.ents.forEach(e=>{if(e.id==='wife'||e.kind==='kid'||e.rank===WSHAND||e.kind==='proto'){e.tx=0;e.ty=0;e.wait=Math.min(e.wait||0,300)}})}
+  if(SCENE.wsK!==k){SCENE.wsK=k;SCENE.ents.forEach(e=>{if(e.id==='wife'||e.kind==='kid'||WSRANKS.includes(e.rank)||e.kind==='proto'){e.tx=0;e.ty=0;e.wait=Math.min(e.wait||0,300)}})}
   return r}}
 
 'use strict';
@@ -10455,6 +10485,11 @@ function ratingStars(src){
   const n=clamp(Math.round(v/20),1,5);return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>';
 }
 /** 私宅畫面：介紹人、員工、物色人才、家族、退隱。 */
+/** 私宅店員卡（工房視窗也用；第四百三十一節）。 */
+function empCardHtml(e){
+      if(e.flag&&!e.caught)e.caught=e.flag;                                  // 舊存檔：已查出的私吞改為待處置
+      return '<div class="card '+(e.caught?'warn':'')+'" style="display:flow-root">'+UT('ppl.renderEstate.17',{a:portraitEmp(e,56),b:rankName(e.rank),c:esc(e.name)})+'</b> '+staffTags(e)+(typeof wsStaffTag==='function'?wsStaffTag(e):'')+'<div class="tiny muted">'+UT('ppl.renderEstate.18',{a:e.cid?'':UT('ppl.renderEstate.16'),b:e.wage,c:staffTenure(e),d:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e)+'<div class="row" style="margin-top:3px;justify-content:flex-start;gap:4px;flex-wrap:wrap">'+auditBtns(e)+(e.rank!=='chief'&&!SPECIAL.includes(e.rank)&&!TBANTO.includes(e.rank)&&e.rank!==WSBANTO?'<button class="pixel-btn btn-sm btn-green" data-act="promote" data-id="'+e.id+'">'+UT('btn.promote')+'</button>':'')+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fire" data-id="'+e.id+'">'+UT('btn.fire')+'</button></div></div>';
+}
 function renderEstate(){
   const sp=G.family.spouse,kids=G.family.kids;
   let h=UT('ppl.h.15',{a:esc(G.me.name)})+'</span></div>';
@@ -10469,14 +10504,11 @@ function renderEstate(){
   h+=UT('ppl.renderEstate.13');
   // 夥計
   h+=UT('ppl.renderEstate.14');
-  const tbShow=TBANTO.concat([WSHAND]).filter(k=>slotCap(k)>0||G.emps.some(e=>e.rank===k));   // 運輸番頭：人別帳五級起才列（第三百六十七節）；店頭：有工房才列
+  const tbShow=TBANTO.filter(k=>slotCap(k)>0||G.emps.some(e=>e.rank===k));   // 運輸番頭：人別帳五級起才列（第三百六十七節）
   h+='<div class="notice tiny">'+RANKS.concat(tbShow,['guard']).map(k=>'• <b>'+UT('ppl.renderEstate.15',{a:rankName(k),b:DUTY_DESC[k]})).join('<br>')+'</div>';
-  h+=['guard','chief','banto'].concat(TBANTO,['clerk',WSHAND,'apprentice']).map(rk=>{
+  h+=['guard','chief','banto'].concat(TBANTO,['clerk','apprentice']).map(rk=>{   // 工房手代、工房番頭改列在工房視窗（35_late_game.js〔workshop〕）
     const ls=G.emps.filter(e=>e.rank===rk);
-    return ls.map(e=>{
-      if(e.flag&&!e.caught)e.caught=e.flag;                                  // 舊存檔：已查出的私吞改為待處置
-      return '<div class="card '+(e.caught?'warn':'')+'" style="display:flow-root">'+UT('ppl.renderEstate.17',{a:portraitEmp(e,56),b:rankName(e.rank),c:esc(e.name)})+'</b> '+staffTags(e)+'<div class="tiny muted">'+UT('ppl.renderEstate.18',{a:e.cid?'':UT('ppl.renderEstate.16'),b:e.wage,c:staffTenure(e),d:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e)+'<div class="row" style="margin-top:3px;justify-content:flex-start;gap:4px;flex-wrap:wrap">'+auditBtns(e)+(e.rank!=='chief'&&!SPECIAL.includes(e.rank)&&!TBANTO.includes(e.rank)?'<button class="pixel-btn btn-sm btn-green" data-act="promote" data-id="'+e.id+'">'+UT('btn.promote')+'</button>':'')+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fire" data-id="'+e.id+'">'+UT('btn.fire')+'</button></div></div>';
-    }).join('');
+    return ls.map(e=>empCardHtml(e)).join('');
   }).join('');
   const apBtn=' '+UT('ppl.apprenticeBtn',{a:UT('btn.apprentice',{c:costBtn('apprentice')})});   // 招丁稚放在物色右邊
   h+=hasVacancy()?UT('ppl.renderEstate.19',{a:costTxt('recruitIntro'),b:UT('btn.recruit')})+'</button>'+apBtn+'</div></div>':UT('ppl.renderEstate.19full',{a:costTxt('recruitIntro'),b:UT('btn.recruitFull')})+'</button>'+apBtn+'</div></div>';
@@ -10491,6 +10523,7 @@ function renderEstate(){
     const a=kidAge(k);
     return '<div class="card '+(k.prodigal?'warn':'')+'"><div class="row"><div><b>'+UT('ppl.renderEstate.30',{a:k.gender==='m'?'👦':'👧',b:esc(k.name),c:kidStage(a),d:k.prodigal?UT('ppl.renderEstate.25'):''})+'<div class="tiny muted">'+(k.revealed?UT('ppl.renderEstate.26',{a:statName(top3Of(k.stats)[0])})+'</b>':UT('ppl.renderEstate.27'))+(k.path?UT('ppl.renderEstate.28',{a:PATHS[k.path].name}):'')+'</div></div></div>'+(a>=8&&!k.prodigal?'<div style="margin-top:3px">'+Object.entries(PATHS).filter(([p])=>p!=='home'||wsOn()).map(([p,P])=>'<span class="pill '+(k.path===p?'on':'')+'" data-act="kidPath" data-id="'+k.id+'" data-p="'+p+'">'+UT('ppl.renderEstate.29',{a:P.name,b:P.cost})).join('')+'</div>':'')+(k.prodigal?'<div style="margin-top:3px"><button class="pixel-btn btn-sm" data-act="kidPay" data-id="'+k.id+'" data-m="pay">'+UT('btn.kidDebt',{c:costBtn('kidDebt')})+'</button> <button class="pixel-btn btn-sm btn-red" data-act="kidPay" data-id="'+k.id+'" data-m="out">'+UT('btn.kidPay')+'</button></div>':'')+'</div>';
   }).join('');
+  h+=kidStaffHtml();   // 成年子女：可改派到店裡（35_late_game.js〔kidstaff〕）
   // 隱居
   h+=UT('ppl.renderEstate.31',{a:UT('btn.retire')})+'</button></div>';
   h+='</div>';
@@ -11308,7 +11341,7 @@ const confessP=loyal=>clamp(ODDS.confess.base-loyal/ODDS.confess.loyalDiv,ODDS.c
  * - 點畫面中的人：閒聊／店員流言／外人流言（免費探聽性向），同一人一旬最多兩種內容。 */
 /* ======================= duties 店員職能 ======================= */
 /** 各職位的職能一句話。 */
-const DUTY_DESC={};RANKS.concat(SPECIAL,TBANTO,[WSHAND]).forEach(k=>DUTY_DESC[k]=UT('duty.'+k));   // 說明文字在 04_ui_text.js（duty.*）
+const DUTY_DESC={};RANKS.concat(SPECIAL,TBANTO,WSRANKS).forEach(k=>DUTY_DESC[k]=UT('duty.'+k));   // 說明文字在 04_ui_text.js（duty.*）
 const nEmp=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn).length;   // 關押中的店員不算（27_staff.js〔staffevents〕）；派去工房趕工的手代這一旬不算（第四百二十三節）
 const empsOf=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn);
 const avgSt=(rk,k)=>{const l=empsOf(rk);return l.length?l.reduce((a,e)=>a+statsOfEmp(e)[k],0)/l.length:50};
@@ -13425,7 +13458,7 @@ function slotCap(rank){
   if(rank==='courier')return LIC.horse.caps[licLv('horse')];
   if(rank==='guard')return LIC.guard.caps[licLv('guard')];
   if(TBANTO.includes(rank))return LIC.staff.caps[licLv('staff')][rank]||0;   // 運輸番頭：五級起才有
-  if(rank===WSHAND)return wsShopCap();                    // 店頭：照工房等級（35_late_game.js〔workshop〕）
+  if(rank===WSHAND||rank===WSBANTO)return wsStaffCap(rank);   // 工房手代、工房番頭：照工房等級（35_late_game.js〔workshop〕）
   return LIC.staff.caps[licLv('staff')][rank]||1;
 }
 /** 人別帳的運輸番頭名額文字（沒有就空字串）；key＝lic.tbGrant 或 lic.tbCard。 */
@@ -13803,7 +13836,7 @@ ACT.reqAsk=el=>{
  *    不足時以交情最高的熟人補到 2～3 人）。坐不滿的坐墊留空。
  *  - 效果：宴席費每人 5 兩（現款）；出席友人好感 +2、出席店員好感 +3。主角遠島中則停辦。 */
 const PARTY_SEATS=30,PARTY_FEE=5,PARTY_FRIEND_AFF=80,PARTY_GAIN={friend:2,staff:3};
-const PARTY_EMP_SEAT={chief:8800,banto:8400,landBanto:8300,seaBanto:8300,captain:8000,courier:7900,guard:7800,clerk:7600,shopHand:7500,apprentice:7200};
+const PARTY_EMP_SEAT={chief:8800,banto:8400,landBanto:8300,seaBanto:8300,wsBanto:8200,captain:8000,courier:7900,guard:7800,clerk:7600,shopHand:7500,apprentice:7200};
 /** 忘年會座次：家人居前，其次是高位官員與核心員工，其他熟人依好感排列。 */
 function partySeatImportance(a){
   if(a.kind==='wife')return 10000;
@@ -13835,7 +13868,7 @@ function yearEndParty(log){
   if(G.family.spouse){const W=wifeLook(G.family.spouse);att.push({kind:'wife',label:UT('party.yearEndParty',{a:G.family.spouse.name}),look:{cloth:W.cloth,cloth2:W.cloth2,woman:true}})}
   if((G.family.conc||[]).length){const x=pick(G.family.conc);att.push({kind:'conc',cid:x.cid,label:UT('party.yearEndParty.2',{a:x.name}),look:{cloth:'#d46a9a',cloth2:'#f0c040',woman:true}})}
   if(G.family.kids.length){const k=pick(G.family.kids);att.push({kind:'kid',label:UT('party.yearEndParty.3',{a:k.name}),look:{cloth:k.gender==='f'?'#e07a9a':'#5a9bd0',cloth2:'#f4ece1',small:true,noKnot:true}})}
-  const staff=[];[...RANKS,...SPECIAL,...TBANTO,WSHAND].forEach(rk=>{const l=G.emps.filter(e=>e.rank===rk);if(l.length){const e=pick(l);staff.push(e);att.push({kind:'emp',rank:rk,empId:e.id,cid:e.cid||null,label:UT('party.yearEndParty.4',{a:rankName(rk),b:e.name}),look:RANK_LOOK[rk]||RANK_LOOK['clerk']})}});
+  const staff=[];[...RANKS,...SPECIAL,...TBANTO,...WSRANKS].forEach(rk=>{const l=G.emps.filter(e=>e.rank===rk);if(l.length){const e=pick(l);staff.push(e);att.push({kind:'emp',rank:rk,empId:e.id,cid:e.cid||null,label:UT('party.yearEndParty.4',{a:rankName(rk),b:e.name}),look:RANK_LOOK[rk]||RANK_LOOK['clerk']})}});
   const room=PARTY_SEATS-att.length;
   const ok=cid=>{const n=npc(cid),r=G.rel[cid];return n&&r&&r.bond&&alive(cid)&&n.cityId===G.cityId&&!(touring(n)&&!tourHere(n,12))&&!isEnemy(cid)&&!G.emps.some(e=>e.cid===cid)&&n.role!=='oiran'};
   let friends=shuffle(Object.keys(G.rel).filter(cid=>ok(cid)&&G.rel[cid].aff>=PARTY_FRIEND_AFF)).filter(()=>chance(0.85)).slice(0,room);
@@ -14217,7 +14250,8 @@ const VO_WORDS={
 const VO_THX={apprentice:'aiao',clerk:'ooie',banto:'aiao',chief:'uo',captain:'oaa',courier:'aiai',guard:'uo',wife:'aiao',conc:'ooie',kidS:'aaa',kidL:'aiao'};
 const VO_STERN=['chief','guard'];
 TBANTO.forEach(k=>{VO_SPK[k]=VO_SPK.banto;VO_WORDS[k]=VO_WORDS.banto;VO_THX[k]=VO_THX.banto});
-VO_SPK[WSHAND]=VO_SPK.clerk;VO_WORDS[WSHAND]=VO_WORDS.clerk;VO_THX[WSHAND]=VO_THX.clerk;   // 店頭的嗓子比照手代   // 運輸番頭的嗓子比照番頭
+VO_SPK[WSHAND]=VO_SPK.clerk;VO_WORDS[WSHAND]=VO_WORDS.clerk;VO_THX[WSHAND]=VO_THX.clerk;   // 工房手代的嗓子比照手代
+VO_SPK[WSBANTO]=VO_SPK.banto;VO_WORDS[WSBANTO]=VO_WORDS.banto;VO_THX[WSBANTO]=VO_THX.banto;   // 工房番頭比照番頭   // 運輸番頭的嗓子比照番頭
 function voSeedR(seed){let x=0;for(const c of String(seed))x=(x*31+c.charCodeAt(0))>>>0;return()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 /** 某人的嗓子：role 決定類別，seed 決定個人差異；female 時音高與口腔改用女聲。 */
 function voVoice(role,seed,female){
@@ -16095,8 +16129,10 @@ const reTargets=e=>{
   if(e.rank==='captain')L.push('seaBanto');
   if(e.rank==='courier')L.push('landBanto');
   if(TBANTO.includes(e.rank))L=['banto'];
-  if(e.rank==='clerk'&&wsShopCap()>0)L.push(WSHAND);   // 手代可改派去工房當店頭（第四百二十三節）
+  if(e.rank==='clerk'&&slotCap(WSHAND)>0)L.push(WSHAND);   // 手代 ↔ 工房手代、番頭 ↔ 工房番頭可互相改派（第四百三十一節）
+  if(e.rank==='banto'&&slotCap(WSBANTO)>0)L.push(WSBANTO);
   if(e.rank===WSHAND)L=['clerk'];
+  if(e.rank===WSBANTO)L=['banto'];
   return L;
 };
 /** 有沒有自己的船。 */
@@ -16189,7 +16225,7 @@ function enlistFitRanks(cid){
   return RECRUIT_RANKS.filter(rk=>T[rk]&&Object.entries(T[rk]).every(([k,v])=>(s[k]||0)>=v));
 }
 /** 私宅的延攬區塊：說明＋各有空缺職位的按鈕（大番頭、番頭、手代、船長、飛腳、保鏢）。 */
-const ENLIST_ORDER=['chief','banto','landBanto','seaBanto','clerk','shopHand','captain','courier','guard'];
+const ENLIST_ORDER=['chief','banto','wsBanto','landBanto','seaBanto','clerk','shopHand','captain','courier','guard'];
 function enlistBlockHtml(){
   const ks=ENLIST_ORDER.filter(slotFree);
   const btn=ks.map(rk=>'<button class="pixel-btn btn-sm" data-act="enlistOpen" data-rk="'+rk+'">'+UT('btn.enlistOpen',{r:rankName(rk)})+'</button>').join(' ');
@@ -19752,7 +19788,7 @@ function yamiDeliver(log){
  * - 狀態：G.move、G.moveLast（上次抵達的旬，冷卻 108 旬＝三年，第三百二十五節）。數值 ODDS.move；文字 mv.*（04_ui_text）、新聞 mv.*（06_news）。 */
 const MVO=()=>ODDS.move;
 const moving=()=>!!(G&&G.move);
-const MV_RANKS=['chief','banto','landBanto','seaBanto','clerk','shopHand','apprentice','captain','courier','guard'];
+const MV_RANKS=['chief','banto','wsBanto','landBanto','seaBanto','clerk','shopHand','apprentice','captain','courier','guard'];
 /** 這座城可以開哪些行業（不產該行業的本業貨）。 */
 const moveSysOK=(ct,k)=>!commsOfSys(k).some(c=>cityRaw(ct).includes(c.name));
 const moveSysList=ct=>SYS.filter(s=>s.key!==absentSys()&&moveSysOK(ct,s.key)).map(s=>s.key);   // 魚屋與醬漬問屋不能互轉（第三百零二節）
@@ -22363,7 +22399,23 @@ const wsPrice=r=>Math.max(1,Math.round(wsBatchVal(r)*WSO().markup/wsRec(r).y));
 const wsTierPrice=(r,t)=>Math.max(1,Math.round(wsPrice(r)*WSO().tier[t||'mid'].p));
 const wsLineN=lv=>WSO().lines[Math.max(0,(lv||1)-1)];
 /** 店頭名額：一、二、三級各 1、2、3 人（沒工房 0）。 */
-const wsShopCap=()=>wsOn()?G.ws.lv:0;
+/** 工房手代、工房番頭的名額（ODDS.ws.staffCap，照工房等級；工房人手最多三人）。 */
+const wsStaffCap=rk=>wsOn()?((WSO().staffCap[rk]||[])[G.ws.lv-1]||0):0;
+const wsShopCap=()=>wsStaffCap(WSHAND);
+/** 在名額內、這旬在場的工房手代或番頭（能力高的先算）。 */
+function wsStaffOn(rk,stat){return G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&!sevAway(e)).sort((a,b)=>statsOfEmp(b)[stat]-statsOfEmp(a)[stat]).slice(0,wsStaffCap(rk))}
+/** 一位工房手代或番頭的加成（每人 base＋能力×per）。 */
+const wsOneBonus=(e,k,stat)=>{const C=WSO()[k];return C.base+C.per*statsOfEmp(e)[stat]/100};
+/** 工房手代：店頭賣價提高（合計上限 hand.cap）。 */
+const wsHandBonus=()=>wsOn()?Math.min(WSO().hand.cap,wsStaffOn(WSHAND,'diplomacy_charm').reduce((a,e)=>a+wsOneBonus(e,'hand','diplomacy_charm'),0)):0;
+/** 工房番頭：省料、加工費與求批單價壓低（合計上限 banto.cap）。 */
+const wsBantoBonus=()=>wsOn()?Math.min(WSO().banto.cap,wsStaffOn(WSBANTO,'commerce_skill').reduce((a,e)=>a+wsOneBonus(e,'banto','commerce_skill'),0)):0;
+/** 店員卡上的加成標籤（名額外的不算）。 */
+function wsStaffTag(e){
+  if(e.rank===WSHAND){const on=wsStaffOn(WSHAND,'diplomacy_charm').includes(e);return ' <span class="tag '+(on?'gold':'gray')+'">'+(on?UT('ws.tagHand',{a:Math.round(wsOneBonus(e,'hand','diplomacy_charm')*100)}):UT('ws.tagOver'))+'</span>'}
+  if(e.rank===WSBANTO){const on=wsStaffOn(WSBANTO,'commerce_skill').includes(e);return ' <span class="tag '+(on?'gold':'gray')+'">'+(on?UT('ws.tagBanto',{a:Math.round(wsOneBonus(e,'banto','commerce_skill')*100)}):UT('ws.tagOver'))+'</span>'}
+  return '';
+}
 const wsCapacity=()=>wsOn()?WSO().cellCap*G.ws.lines.length:0;
 const wsUsed=()=>wsOn()?Object.values(G.ws.raw||{}).reduce((a,b)=>a+b,0)+G.ws.lines.reduce((a,l)=>a+(l.st||0),0):0;
 /** 工房倉的貨值（番付身代用）：成品照牌價、原料照基準價。 */
@@ -22431,7 +22483,7 @@ function wsUpgrade(){
 function wsKids(){
   const O=WSO(),out={make:[],sell:[]};
   (G.family.kids||[]).forEach(k=>{const a=kidAge(k);
-    if(a>=16){if(!k.prodigal)out.sell.push(k);return}
+    if(a>=16)return;   // 成年子女要改派成工房手代才幫忙（第四百三十二節）
     if(a>=8){if(k.path!=='sea'&&k.path!=='court')out.make.push({k,h:O.kidTeen});return}
     if(a>=O.kidYoungAge)out.make.push({k,h:O.kidYoung});
   });
@@ -22480,8 +22532,7 @@ function wsFlowMul(l){
   const O=WSO(),sp=G.family.spouse,T=wsTalent(sp);
   const pop=clamp(Math.sqrt((G.cityPopulation||O.popRef)/O.popRef),O.popMin,O.popMax);
   const ch=O.charm[0]+(O.charm[1]-O.charm[0])*clamp((T.charm-30)/60,0,1);
-  const shops=G.emps.filter(e=>e.rank===WSHAND&&!jailedEmp(e)&&!sevAway(e)).map(e=>statsOfEmp(e).diplomacy_charm).concat(wsKids().sell.map(k=>k.stats.diplomacy_charm));
-  const shop=1+shops.reduce((a,v)=>a+O.shopPer*v/100,0);
+  const shop=1;   // 工房手代改為加賣價；成年子女改派成工房手代才算（第四百三十二節）
   const fest=festActive()?(wsRec(l.r).hot?O.festHot:O.fest):1;
   const stand=G.ws.stand===G.turn?O.stand:1;
   return pop*ch*shop*fest*stand*O.fameMul[wsFameTier(l)];
@@ -22506,14 +22557,14 @@ function wsTurn(log){
   }
   // 生產
   const H=wsHands(),T=wsTalent(sp),rough=H.extra>H.fixed*0.5,q=(T.craft/100)*(rough?O.rough:1),lines=W.lines.length,share=(H.fam+H.extra)/lines;
-  let free=Math.max(0,wsCapacity()-wsUsed()),idle=0;
+  let free=Math.max(0,wsCapacity()-wsUsed()),idle=0;const bb=wsBantoBonus(),hb=wsHandBonus();
   W.lines.forEach(l=>{
-    const R=wsRec(l.r),bv=wsBatchVal(l.r),capVal=((l.nb||0)+share)*O.perHand;   // 這條線自己的街坊，加上平分的家人與派來的手代
+    const R=wsRec(l.r),sv=1-bb,qa=R.qa*sv,qb=R.qb*sv,bv=wsBatchVal(l.r)*sv,capVal=((l.nb||0)+share)*O.perHand;   // 這條線自己的街坊，加上平分的家人與派來的手代；工房番頭省料（每批用料少一點）
     let want=capVal/bv+(l.cf||0),nb=Math.floor(want);l.cf=want-nb;
-    const ra=wsAvail(R.a),rb=wsAvail(R.b),byMat=Math.min(Math.floor(ra/R.qa),Math.floor(rb/R.qb)),grow=R.y-((W.raw[R.a]?R.qa:0)+(W.raw[R.b]?R.qb:0)),bySpace=grow>0?Math.floor(free/grow):1e9;   // 用掉工房倉裡的原料會空出位子
+    const ra=wsAvail(R.a),rb=wsAvail(R.b),byMat=Math.min(Math.floor(ra/qa),Math.floor(rb/qb)),grow=R.y-((W.raw[R.a]?qa:0)+(W.raw[R.b]?qb:0)),bySpace=grow>0?Math.floor(free/grow):1e9;   // 用掉工房倉裡的原料會空出位子
     const n=Math.max(0,Math.min(nb,byMat,bySpace));
-    const nb1=Math.max(1,nb);l.need=byMat<nb1?(Math.floor(ra/R.qa)<nb1?R.a:R.b):'';   // 連一批都湊不出也算缺料（沒人的線不會先找人）
-    if(n>0){wsTake(R.a,n*R.qa);wsTake(R.b,n*R.qb);l.st+=n*R.y;free=Math.max(0,wsCapacity()-wsUsed());raw+=n*bv;made+=n*R.y}
+    const nb1=Math.max(1,nb);l.need=byMat<nb1?(Math.floor(ra/qa)<nb1?R.a:R.b):'';   // 連一批都湊不出也算缺料（沒人的線不會先找人）
+    if(n>0){wsTake(R.a,Math.round(n*qa));wsTake(R.b,Math.round(n*qb));l.st+=n*R.y;free=Math.max(0,wsCapacity()-wsUsed());raw+=n*bv;made+=n*R.y}
     l.made=n*R.y;
     if(l.need&&n<nb1*0.5){l.short=(l.short||0)+1;idle+=1}else l.short=0;
   });
@@ -22526,13 +22577,13 @@ function wsTurn(log){
   W.nb=wsNb();
   // 店頭零售
   W.lines.forEach(l=>{
-    const p=wsTierPrice(l.r,l.tier),flow=O.lineDemand*wsFlowMul(l)*O.tier[l.tier||'mid'].f/wsPrice(l.r);
+    const p=wsTierPrice(l.r,l.tier)*(1+hb),flow=O.lineDemand*wsFlowMul(l)*O.tier[l.tier||'mid'].f/wsPrice(l.r);
     let d=Math.floor(flow);if(rnd()<flow-d)d++;
     const s=Math.min(l.st,d);l.st-=s;l.sold=s;sold+=s;rev+=s*p;l.fame+=s*p*q;
   });
   // 開銷
   const wage=W.lines.reduce((a,l)=>a+(l.nb||0)*(l.short?1-O.idleWage:1),0)*(sp.kind==='commoner'?O.wageCommoner:O.wage);   // 缺料那條線的街坊閒著，工錢付一半
-  run=Math.round(raw*O.fee+wage+H.disp*O.overtime);
+  run=Math.round(raw*O.fee*(1-bb)+wage+H.disp*O.overtime);   // 工房番頭也壓低加工費
   // 敗家子從店頭拿錢
   (G.family.kids||[]).filter(k=>kidAge(k)>=16&&k.prodigal).forEach(k=>{if(rev>0&&chance(O.prodigalP)){const a=Math.round(rev*(O.prodigalCut[0]+rnd()*(O.prodigalCut[1]-O.prodigalCut[0])));rev-=a;const t=NEWS('ws.prodigal',{n:k.name,a:fmt(a)});pushNews(t);log.push(t)}});
   rev=Math.round(rev);G.silver+=rev;if(run>0)payPublic('cost:wsRun',run);
@@ -22605,12 +22656,13 @@ SHEETS.workshop=()=>{
   h+='</div>';
   // 販售
   h+='<div class="card"><b class="small">'+UT('ws.sec.sell')+'</b>';
+  if(wsHandBonus()>0)h+='<div class="tiny muted">'+UT('ws.handNow',{a:Math.round(wsHandBonus()*100)})+'</div>';
   W.lines.forEach((l,i)=>{
     h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><b>'+esc(wsName(l.r))+'</b><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
-      +'<div class="tiny muted">'+NM('wsFame',wsFameTier(l))+'</div><div>'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
+      +'<div class="tiny muted">'+NM('wsFame',wsFameTier(l))+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
   });
   const stood=W.stand===G.turn;
-  h+='<div style="margin-top:6px"><button class="pixel-btn btn-sm'+(stood||W.halt?'':' btn-gold')+'" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+(stood?UT('btn.wsStood'):UT('btn.wsStand'))+'</button><span class="tiny muted"> '+UT('ws.standNote')+'</span></div></div>';
+  h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+UT('btn.wsStand')+'</button></div>';   // 幫忙看店：按過就變暗
   // 產線與原料
   h+='<div class="card"><b class="small">'+UT('ws.sec.line')+'</b>';
   W.lines.forEach(l=>{const R=wsRec(l.r);
@@ -22627,20 +22679,27 @@ SHEETS.workshop=()=>{
   h+='<div class="tiny" style="margin-top:3px">'+UT('ws.make',{n:wsNb(),m:O.nbPer*W.lines.length})+(H.famN?UT('ws.kidsMake',{n:H.famN}):'')+'</div>';
   const dm=wsDispMax();
   h+='<div class="tiny" style="margin-top:3px">'+UT('ws.disp',{m:dm})+'</div>';
-  if(dm>0)h+='<div>'+Array.from({length:dm+1},(_,i)=>'<span class="pill '+((W.disp||0)===i?'on':'')+'" data-act="wsDisp" data-n="'+i+'">'+i+'</span>').join('')+'</div><div class="tiny muted">'+UT('ws.dispNote',{o:O.overtime})+'</div>';
-  const shops=G.emps.filter(e=>e.rank===WSHAND),ks=wsKids().sell;
-  h+='<div class="tiny" style="margin-top:6px">'+UT('ws.sellStaff',{n:shops.length,m:wsShopCap()})+(shops.length?'：'+shops.map(e=>esc(e.name)).join(NAMES_SEP):'')+(ks.length?UT('ws.kidsSell',{n:ks.map(k=>esc(k.name)).join(NAMES_SEP)}):'')+'</div>';
-  h+='<div class="tiny muted">'+UT('ws.sellHow')+'</div></div>';
+  if(dm>0)h+='<div class="row" style="gap:8px;margin-top:2px"><input type="range" min="0" max="'+dm+'" step="1" value="'+Math.min(W.disp||0,dm)+'" data-chg="wsDisp" style="flex:1"><b class="small" id="ws-disp-v">'+UT('ws.dispN',{n:Math.min(W.disp||0,dm)})+'</b></div><div class="tiny muted">'+UT('ws.dispNote',{o:O.overtime})+'</div>';   // 派手代人數：拉桿
+  h+='</div>';
+  // 工房手代、工房番頭：跟私宅店員一樣的卡片（私宅不列這兩個職位）
+  const hands=G.emps.filter(e=>e.rank===WSHAND),bantos=G.emps.filter(e=>e.rank===WSBANTO);
+  h+='<div class="card"><b class="small">'+UT('ws.sec.hand',{n:hands.length,m:wsStaffCap(WSHAND)})+'</b><div class="tiny muted">'+UT('ws.handHow')+'</div>'+'</div>';
+  h+=hands.map(e=>empCardHtml(e)).join('');
+  if(wsStaffCap(WSBANTO)>0||bantos.length){h+='<div class="card"><b class="small">'+UT('ws.sec.banto',{n:bantos.length,m:wsStaffCap(WSBANTO)})+'</b><div class="tiny muted">'+UT('ws.bantoHow')+(wsBantoBonus()>0?UT('ws.bantoNow',{a:Math.round(wsBantoBonus()*100)}):'')+'</div></div>';h+=bantos.map(e=>empCardHtml(e)).join('')}
+  else h+='<div class="tiny muted" style="margin:4px 2px">'+UT('ws.bantoLater')+'</div>';
+  const vac=WSRANKS.some(rk=>slotFree(rk));
+  h+='<button class="pixel-btn'+(vac?' btn-gold':'')+'" style="width:100%;margin-top:4px" data-act="wsRecruit"'+(vac?'':' disabled')+'>'+UT('btn.wsRecruit',{a:costTxt('recruitIntro')})+'</button><div class="tiny muted" style="margin:3px 2px 6px">'+UT('ws.recruitHow')+'</div>';
   return {title:UT('ws.title'),html:h};
 };
 ACT.wsTier=el=>{const l=G.ws&&G.ws.lines[+el.dataset.i];if(!l)return;l.tier=el.dataset.t;sfx.tap();refreshSheet()};
-ACT.wsDisp=el=>{if(!wsOn())return;G.ws.disp=Math.min(+el.dataset.n||0,wsDispMax());sfx.tap();refreshSheet()};
+CHG.wsDisp=el=>{if(!wsOn())return;G.ws.disp=Math.min(+el.value||0,wsDispMax());const v=$('#ws-disp-v');if(v)v.textContent=UT('ws.dispN',{n:G.ws.disp});save()};   // 拉的時候只改數字，不重畫視窗
 ACT.wsStand=()=>{
   if(!wsOn()||G.ws.halt)return;
   if(G.ws.stand===G.turn){toast(MSG('ws.stoodAlready'));return}
   const sp=G.family.spouse;
   if(!spendAP())return;
-  G.ws.stand=G.turn;sfx.tap();toast(MSG(sp&&sp.kind==='official'?'ws.standOfficial':'ws.stand'),3600);   // 官家之女嫌站店頭有失身分，由你自己站UI.render();refreshSheet();
+  G.ws.stand=G.turn;sfx.tap();toast(MSG(sp&&sp.kind==='official'?'ws.standOfficial':'ws.stand'),3600);   // 官家之女嫌站店頭有失身分，由你自己站
+  UI.render();refreshSheet();
 };
 ACT.wsUp=()=>{const r=wsUpgrade();toast(r.msg,4600);if(r.ok)sfx.coin();UI.render();refreshSheet()};
 ACT.wsMove=el=>{
@@ -22743,7 +22802,7 @@ ACT.wsqTake=el=>{
 /** 每旬交貨（生產之前）。 */
 function wsqTick(log){
   if(!wsOn())return;
-  const O=WSO(),W=G.ws;let pay=0;
+  const O=WSO(),W=G.ws,bb=wsBantoBonus();let pay=0;
   W.orders=wsqList().filter(o=>{
     const n=npc(o.cid),ok=n&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
     if(!ok){const t=NEWS('wsq.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
@@ -22752,7 +22811,7 @@ function wsqTick(log){
     o.goods.forEach(g=>{
       let q=g.q;if(n.bzTrip==='rob'&&chance(O.qRobP))q=Math.ceil(q/2);
       const room=Math.max(0,wsCapacity()-wsUsed()),take=Math.min(q,room);back+=g.q-take;
-      if(take>0){W.raw[g.k]=(W.raw[g.k]||0)+take;pay+=take*g.u}
+      if(take>0){W.raw[g.k]=(W.raw[g.k]||0)+take;pay+=take*g.u*(1-bb)}   // 工房番頭壓低求批單價
     });
     if(back>0){const t=NEWS('wsq.back',{n:nameOf(o.cid),q:back});pushNews(t);log.push(t)}
     o.left--;
@@ -22772,6 +22831,75 @@ function wsqHtml(){
   return h+'</div>';
 }
 {const _s=SHEETS.workshop;SHEETS.workshop=function(){const d=_s.apply(this,arguments);if(wsOn()&&G.ws.lv>1){const i=d.html.indexOf('<div class="card"><b class="small">'+UT('ws.sec.staff'));if(i>=0)d.html=d.html.slice(0,i)+wsqHtml()+d.html.slice(i)}return d}}
+
+/* ---------- 工房手代、工房番頭（第四百三十一節） ---------- */
+/** 從工房物色：只看工房的兩個職位（12_people.js candidateHireRanks 看 G.recruit.ws）。 */
+ACT.wsRecruit=()=>{if(!WSRANKS.some(rk=>slotFree(rk))){toast(MSG('recruit.full'));return}UI.s.wsRecruit=true;ACT.recruit()};
+{const _r=recruitVia;recruitVia=function(){const out=_r.apply(this,arguments);if(G.recruit)G.recruit.ws=!!UI.s.wsRecruit;UI.s.wsRecruit=false;return out}}
+{const _a=ACT.recruit;ACT.recruit=function(){const ws=UI.s.wsRecruit;const r=_a.apply(this,arguments);if(!ws)UI.s.wsRecruit=false;return r}}
+/** 工房視窗開著時，店員卡上的按鈕（零用錢、閒聊、改派、解僱等）按完也重畫工房視窗。 */
+{const _r=UI.render;UI.render=function(){const out=_r.apply(this,arguments);if(UI.s.sheet&&UI.s.sheet.type==='workshop'&&!UI.s.wsRefreshing){UI.s.wsRefreshing=true;try{refreshSheet()}finally{UI.s.wsRefreshing=false}}return out}}
+
+/* ═════ [kidstaff] ═════ */
+'use strict';
+/* =====================================================================
+ * 35_late_game.js〔kidstaff〕 — 成年子女進店做事（DESIGN_NOTES 第四百三十二節）
+ *  - 私宅最下方「成年子女」：16 歲以上的孩子各一張卡，可「改派」為手代或工房手代（要有空缺，不另開名額）。
+ *  - 派任後是店員 e.kidId，標「自家子女」，照一般規則晉升（手代→番頭→大番頭；工房手代→工房番頭）。
+ *  - 不同於一般店員：工錢照職位減半；不會捲款潛逃、不會被挖角；私吞機率減半（查帳照常）；好感固定 100，沒有零用錢；
+ *    「辭退」改為「讓他回家」：回到成年子女欄，沒有遣散、不扣好感。敗家子不能改派。
+ * ===================================================================== */
+const KS_RANKS=['clerk',WSHAND];
+const kidById=id=>(G.family.kids||[]).find(k=>k.id===id);
+const kidEmp=k=>G.emps.find(e=>e.kidId===k.id);
+const kidWage=rk=>Math.max(1,Math.round((RANK_WAGE[rk]||RANK_WAGE.clerk)*ODDS.kidStaff.wage));
+/** 改派成年子女進店；回傳 {ok,msg}。 */
+function kidAssign(kidId,rank){
+  const k=kidById(kidId);if(!k||kidAge(k)<16)return {ok:false,msg:MSG('kidStaff.notAdult')};
+  if(k.prodigal)return {ok:false,msg:MSG('kidStaff.prodigal',{n:k.name})};
+  if(kidEmp(k))return {ok:false,msg:MSG('kidStaff.already',{n:k.name})};
+  if(!KS_RANKS.includes(rank)||slotCap(rank)<=0||!slotFree(rank))return {ok:false,msg:MSG('slotFull',{rank:rankName(rank)})};
+  const e={id:'k'+G.turn+'_'+Math.floor(rnd()*1e6),cid:null,kidId:k.id,name:k.name,rank,rank0:rank,since:G.turn,skim:0,audited:G.turn,wage:kidWage(rank),aff:100,stats:Object.assign({},k.stats)};
+  G.emps.push(e);
+  return {ok:true,msg:MSG('kidStaff.assigned',{n:k.name,r:rankName(rank)})};
+}
+ACT.kidAssign=el=>{const r=kidAssign(el.dataset.k,el.dataset.r);toast(r.msg,3600);if(r.ok)sfx.coin();UI.render()};
+/** 私宅最下方的成年子女欄。 */
+function kidStaffHtml(){
+  const L=(G.family.kids||[]).filter(k=>kidAge(k)>=16);if(!L.length)return '';
+  let h='<h3 class="sec-h">'+UT('kidStaff.h')+'</h3><div class="notice tiny">'+UT('kidStaff.lead')+'</div>';
+  L.forEach(k=>{
+    const e=kidEmp(k),s=k.stats,pt=kidPortrait(k,56);
+    h+='<div class="card" style="display:flow-root">'+pt+'<div><b>'+esc(k.name)+'</b> <span class="tag green">'+UT('kidStaff.tag')+'</span>'+(k.path?' <span class="tag gray">'+esc(NM('path',k.path))+'</span>':'')+'</div>'
+      +'<div class="tiny muted">'+UT('kidStaff.info',{a:kidAge(k),c:Math.round(s.commerce_skill),d:Math.round(s.diplomacy_charm),i:Math.round(s.integrity_loyalty)})+'</div>';
+    if(e)h+='<div class="small" style="margin-top:4px">'+UT('kidStaff.working',{r:rankName(e.rank)})+'</div>';
+    else if(k.prodigal)h+='<div class="small" style="margin-top:4px;color:#b3261e">'+UT('kidStaff.idle')+'</div>';
+    else h+='<div class="row" style="margin-top:4px;justify-content:flex-start;gap:4px;flex-wrap:wrap">'+KS_RANKS.filter(rk=>slotCap(rk)>0).map(rk=>{const ok=slotFree(rk);return '<button class="pixel-btn btn-sm'+(ok?' btn-gold':'')+'" data-act="kidAssign" data-k="'+k.id+'" data-r="'+rk+'"'+(ok?'':' disabled')+'>'+UT('btn.kidAssign',{r:rankName(rk)})+(ok?'':UT('kidStaff.full'))+'</button>'}).join('')+'</div>';
+    h+='</div>';
+  });
+  return h;
+}
+/** 子女頭像（跟店員卡同一種畫法；同一個孩子外貌固定）。 */
+function kidPortrait(k,px){
+  const age=kidAge(k),key='edo3|kid|'+k.id+'|'+Math.floor(age/8),o={seed:'kid'+k.id,gender:k.gender==='f'?'f':'m',age,role:'guest',st:k.stats,cloth:k.gender==='f'?'#8a5a6a':'#5a6a7a'};
+  const size=px||48;
+  return '<img class="pt" src="'+(PT_CACHE[key]||(PT_CACHE[key]=ptDraw(o)))+'" width="'+size+'" height="'+size+'" alt="" aria-hidden="true">';
+}
+/** 店員資料接上子女：能力看孩子本人、頭像用孩子的。 */
+{const _s=statsOfEmp;statsOfEmp=function(e){if(e&&e.kidId){const k=kidById(e.kidId);if(k){const b=k.stats;if(!e.grow)return b;const o=Object.assign({},b);Object.entries(e.grow).forEach(([kk,v])=>{o[kk]=(o[kk]||0)+v});return o}}return _s.apply(this,arguments)}}
+{const _p=portraitEmp;portraitEmp=function(e,px){const k=e&&e.kidId&&kidById(e.kidId);return k?kidPortrait(k,px):_p.apply(this,arguments)}}
+/** 私吞減半；不被挖角。 */
+{const _m=skimMul;skimMul=function(e){const v=_m.apply(this,arguments);return e&&e.kidId?v*ODDS.kidStaff.skim:v}}
+{const _w=sevWeights;sevWeights=function(e){const W=_w.apply(this,arguments);if(e&&e.kidId)W.poach=0;return W}}
+/** 卡片：「自家子女」標籤、沒有零用錢、辭退改為讓他回家。 */
+{const _t=staffTags;staffTags=function(e){return (e&&e.kidId?UT('kidStaff.tagHtml'):'')+_t.apply(this,arguments)}}
+{const _a=empAffHtml;empAffHtml=function(e){const h=_a.apply(this,arguments);return e&&e.kidId?h.replace(/<button class="pixel-btn btn-sm" data-act="allow"[^>]*>[\s\S]*?<\/button>/,''):h}}
+{const _c=empCardHtml;empCardHtml=function(e){const h=_c.apply(this,arguments);return e&&e.kidId?h.replace('data-act="fire" data-id="'+e.id+'">'+UT('btn.fire')+'</button>','data-act="kidHome" data-id="'+e.id+'">'+UT('btn.kidHome')+'</button>'):h}}
+ACT.kidHome=el=>{const e=G.emps.find(x=>x.id===el.dataset.id);if(!e||!e.kidId)return;G.emps=G.emps.filter(x=>x!==e);toast(MSG('kidStaff.home',{n:e.name}),3600);UI.render()};
+/** 每旬：工錢照職位減半（升遷、改派後也跟著調）；好感固定。 */
+function kidStaffSync(){G.emps.forEach(e=>{if(e.kidId){e.aff=100;e.wage=kidWage(e.rank);if(!kidById(e.kidId))e.kidGone=true}});G.emps=G.emps.filter(e=>!e.kidGone)}
+{const _t=advanceTurn;advanceTurn=function(){if(G&&!G.ended)kidStaffSync();const r=_t.apply(this,arguments);if(G&&!G.ended)kidStaffSync();return r}}
+{const _p=promoteEmp;promoteEmp=function(id){const r=_p.apply(this,arguments);if(r&&r.ok)kidStaffSync();return r}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
