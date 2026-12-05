@@ -374,6 +374,7 @@ input.qslider{position:relative}
         <div class="pixel-box loc" data-go="residences"><div><div class="row"><h4 data-t="body.res">🏯 大店屋敷</h4><span class="tag gray" data-t="body.resTag">人脈</span></div><p data-t="body.resDesc">投名帖拜會同行大手與名士，結交、送禮、結為介紹人。</p></div><div class="row tiny" style="margin-top:4px"><b id="n-res" class="muted"></b><span data-t="body.resGo">投名帖 ▶</span></div></div>
         <div class="pixel-box loc" data-go="regional"><div><div class="row"><h4 data-t="body.regional">🏯 遠國奉行所</h4><span class="tag red" data-t="body.regionalTag">許可</span></div><p data-t="body.regionalDesc">海路、陸路的運入許可，由地區官員核發。</p></div><div class="row tiny" style="margin-top:4px"><b class="muted"></b><span data-t="body.regionalGo">遞名帖 ▶</span></div></div>
         <div class="pixel-box loc wide" data-go="warehouse"><div class="row"><div><h4 data-t="body.dock">⛵ 河岸藏</h4><p id="wh-line"></p></div><div style="text-align:right"><span class="tag green" id="wh-state"></span><div class="tiny muted" id="wh-guard"></div></div></div></div>
+        <div class="pixel-box loc wide hidden" id="home-ws" data-go="workshop"><div class="row"><div><h4 data-t="body.ws">🏺 工房</h4><p id="ws-line"></p></div><div style="text-align:right"><span class="tag gold" id="ws-state"></span></div></div></div>
         <div class="pixel-box loc wide" data-act="tripOpen"><div class="row"><div><h4 data-t="body.trip">🧳 外城出遊</h4><p data-t="body.trip.d">寺社參拜、溫泉、外城友人</p></div><div style="text-align:right"><span class="tag green" data-t="body.trip.tag">紓解</span></div></div></div>
         <button type="button" class="pixel-box loc wide home-stall hidden" id="home-stall" data-act="stall"><h4 data-t="body.stall">🧺 去市場擺攤</h4><span id="home-stall-d" class="small"></span></button>
         <button type="button" class="pixel-box loc wide home-next" data-act="nextTurn"><h4 data-t="nav.next">推進一旬 ▶</h4><span id="home-next-ap" class="small"></span></button>
@@ -423,7 +424,7 @@ const IMG_KOMON="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAAQABAAD/2wBDACgcHiMe
  * ===================================================================== */
 const NAMES={
   /* 店員職位（晉升階梯＋專職） */
-  rank:{apprentice:'丁稚',clerk:'手代',banto:'番頭',chief:'大番頭',captain:'船長',courier:'飛腳',guard:'保鏢',landBanto:'陸運番頭',seaBanto:'海運番頭'},
+  rank:{apprentice:'丁稚',clerk:'手代',banto:'番頭',chief:'大番頭',captain:'船長',courier:'飛腳',guard:'保鏢',landBanto:'陸運番頭',seaBanto:'海運番頭',shopHand:'店頭'},
   /* 季節、旬 */
   season:{spring:'春',summer:'夏',autumn:'秋',winter:'冬'},
   cycle:['上旬','中旬','下旬'],
@@ -439,6 +440,20 @@ const NAMES={
   weak:{gambling:'賭性深重難以自拔',faith:'篤信神佛與方術',courtesan:'沉迷吉原風月名妓',children:'溺愛幼子幼女',seafear:'天生畏懼水路遠航',pity:'憐憫落魄流民乞丐',henpecked:'懼內且聽信枕邊風',grudge:'心胸狹隘睚眥必報',art:'喜好收受罕見字畫',wine:'好美酒佳釀',vanity:'貪圖聲名愛好虛榮',antique:'癡迷古代珍奇異寶'},
   /* 人物身分（chars.json 的 roles；本局角色 npc.role） */
   role:{rival:'同業大手',manager:'差配人',official:'役人',smuggler:'闇商人',guard:'浪人頭',broker:'仲買人',guest:'旅商人',oiran:'花魁',concubine:'側室',branch:'分號東家'},
+  /* 工房（35_late_game.js〔workshop〕，第四百二十三節）：種類、加工品、名聲、售價檔 */
+  wsType:{food:'食品工房',ware:'器物工房',med:'藥房',dye:'染織工房'},
+  wsProd:{amazake:'甘酒',mizuame:'麥芽飴',aburaage:'油豆腐',shiokonbu:'鹽昆布',ichiyaboshi:'一夜干',konbumaki:'昆布卷',
+    tsuge:'黃楊木梳',sugioke:'杉木桶',hinokibako:'檜木盒',tetsunabe:'鐵鍋',shokudai:'銅鐵燭台',dobin:'銅壺',
+    tenugui:'藍染手巾',kinuhanka:'紫染絹帕',wataire:'棉袍',noren:'藍染暖簾',moxa:'藥艾條',meimoxa:'明目艾灸包',kyukyu:'救急藥箱',
+    urushibako:'漆繪紙盒',jitou:'和紙瓷燈',chadogu:'茶道具組',ryogo:'兩合酒',tsukemono:'醬油漬菜',umejam:'梅醬',dengaku:'田樂味噌',
+    dango:'醬油糰子',onigiri:'昆布飯糰',sabamiso:'味噌鯖',tempura:'天婦羅',irimame:'醬油炒豆',shiokoji:'鹽麴',sakamanju:'酒饅頭',umeshu:'梅酒',sakamushi:'酒蒸魚',kanroni:'甘露煮',yanagikage:'柳蔭',
+    yokuzai:'藥浴包',koukou:'樟腦衣香袋',kyuza:'艾絨灸墊',nankou:'樟腦軟膏',yakuzen:'藥膳粥料',bainiku:'梅肉丸',yunohana:'湯花',touki:'當歸藥酒',
+    senko:'線香花火',uchiwa:'和紙團扇',kiseru:'黃銅煙管',chochin:'紙燈籠',tetsubin:'鐵壺',hibachi:'炭火盆',urushizara:'檜木漆盤',geiyu:'鯨油燈',
+    kinuuchiwa:'絹面團扇',kinukou:'樟腦香絹袋',zori:'布緒草履',aiwashi:'藍染和紙',tetsuzome:'鐵媒黑布',kinubako:'絹包木盒',murasakishi:'紫根染紙',yufu:'油布雨衣'},
+  wsFame:{normal:'還沒什麼名氣',talk:'街坊有口碑',famous:'本城名物'},
+  wsTier:{hi:'高',mid:'中',lo:'低'},
+  /* 旅商行當（10_world.js〔world〕，第四百二十六節）：每種管兩個行業 */
+  gtrade:{rice:'米酒',food:'食藥',wood:'金木',silk:'絹瓷'},
   /* 三系官署與地區官府 */
   court:{administration:'普請方',finance:'勘定方',judiciary:'吟味方',region:'地區'},
   courtShort:{administration:'普',finance:'勘',judiciary:'吟',region:'域'},
@@ -490,7 +505,7 @@ const NAMES={
   debtKind:{smallLoan:'小口拜借',loan:'御用金拜借'},
   promiseBy:{official:'官方'},
   /* 子女歷練 */
-  path:{shop:'跟老掌櫃學商',sea:'上海運船歷練',court:'入官邸當侍童'},
+  path:{shop:'跟老掌櫃學商',sea:'上海運船歷練',court:'入官邸當侍童',home:'跟娘學手藝'},
   /* 結親對象 */
   marryFam:{rival:'同行',official:'官家',commoner:'町人'},
   marryKind:{rival:'同行聯姻',official:'政商聯姻',commoner:'町人家庭'}
@@ -525,9 +540,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 let G=null;                       // 遊戲狀態（可序列化）
 /** 遊戲版本。存檔版本與此不同就不相容（0.7 起改為許可制，舊存檔不相容）。 */
-const GAME_VER='0.8';
+const GAME_VER='0.9';
 /** 讀檔與匯入時接受的存檔版本（讀進來後由 migrateSave 補欄位、改標為 GAME_VER）。'0.7'＝中文鍵的舊存檔，由 migrateKeys 轉成代號。 */
-const SAVE_VERS=[GAME_VER,'0.7.9','0.7.5','0.7.3','0.7.2','0.7.1','0.7'];
+const SAVE_VERS=[GAME_VER,'0.8','0.7.9','0.7.5','0.7.3','0.7.2','0.7.1','0.7'];
 const saveVerOK=v=>SAVE_VERS.includes(String(v));
 const SAVE_KEY='tonya_jijou_save2';
 /** 0.7 中文鍵存檔用的存檔鍵：0.7.1 起改存到 SAVE_KEY，舊版網頁（快取）就讀不到新格式，不會讀壞或清掉它；
@@ -785,6 +800,9 @@ const COSTS={
   inspectBribe:{name:'查貨賄賂',cur:'silver',amt:30,per:'官階'},
   /* —— 商號·人事 —— */
   apprentice:{name:'招丁稚身價銀',cur:'silver',amt:20},
+  wsBuild:{name:'工房建造與擴建',cur:'silver',amt:3000},   // 金額照等級（ODDS.ws.buildCost）
+  wsRun:{name:'工房開銷（加工費、街坊工錢、加班錢）',cur:'silver',amt:0},
+  wsBuy:{name:'工房求批進料（向旅商批的原料）',cur:'silver',amt:0},
   recruitIntro:{name:'請介紹人物色人才禮金',cur:'silver',amt:40},
   enlistTalk:{name:'延攬說合禮金',cur:'silver',amt:20},
   hireMonths:{name:'聘金（月例的倍數）',cur:'silver',amt:4,per:'月例'},
@@ -898,7 +916,7 @@ const ODDS={
   rivalShip:{name:'同業每旬實際出貨（隨機波動與超賣）／相場進貨係數（參加協議者享聯合採購價；未參加者照市價）',base:0.58,otherShare:0.005,lo:0.7,hi:1.1,normalPow:4,overP:0.1,overRival:0.05,mulMin:1.8,mulMax:2.6,news:0.4,buyMult:0.93},
   priceWin:{name:'收市價計算視窗（旬數）：必需品快漲快跌，奢侈品最慢',staple:3,normal:6,luxury:9},
   fest:{name:'節慶當旬需求倍率（一般貨／節慶搶手貨）',all:2,hot:2.5},
-  enlist:{name:'延攬熟人：各職階所需好感、各職能力下限、介紹人交情扣減、婉拒扣好感（28_relations.js〔enlist〕）',aff:{clerk:50,captain:50,courier:50,guard:50,banto:65,landBanto:65,seaBanto:65,chief:80},stat:{clerk:{commerce_skill:40},banto:{commerce_skill:50},landBanto:{commerce_skill:50},seaBanto:{commerce_skill:50},chief:{commerce_skill:50,integrity_loyalty:40},courier:{diplomacy_charm:50},captain:{audacity_courage:50},guard:{audacity_courage:50,integrity_loyalty:45}},   // stat：延攬各職的能力下限（比物色寬）
+  enlist:{name:'延攬熟人：各職階所需好感、各職能力下限、介紹人交情扣減、婉拒扣好感（28_relations.js〔enlist〕）',aff:{clerk:50,shopHand:50,captain:50,courier:50,guard:50,banto:65,landBanto:65,seaBanto:65,chief:80},stat:{clerk:{commerce_skill:40},shopHand:{diplomacy_charm:40},banto:{commerce_skill:50},landBanto:{commerce_skill:50},seaBanto:{commerce_skill:50},chief:{commerce_skill:50,integrity_loyalty:40},courier:{diplomacy_charm:50},captain:{audacity_courage:50},guard:{audacity_courage:50,integrity_loyalty:45}},   // stat：延攬各職的能力下限（比物色寬）
   introMin:1,introMax:2,refuse:2},
   drift:{name:'另謀高就：本城沒見過面的人才多於保留數時，每旬一人搬到別的城的機率',p:0.35,keep:12},
   roleShift:{name:'職業調整：每季第一旬，本城低於基本數的身分從多出的身分轉入一人（只轉沒見過面、手帳沒有的人）',base:{broker:2,guest:6,manager:4}},
@@ -1011,7 +1029,7 @@ const ODDS={
   ,lend:{name:'朋友來借東西（28_relations.js〔friends〕）：閒置連續旬數、冷卻、婉拒扣好感、違禁品機率（一般／闇商人）、借倉旬數與佔倉比例、寄放費率、借人旬數與酬勞、答應加好感',idleTurns:3,cd:12,refuseAff:10,contra:0.05,contraSmug:0.3,lodgeMin:3,lodgeMax:5,lodgeShareMin:0.3,lodgeShareMax:0.5,lodgeFeeRate:0.08,lodgeFeeMin:50,crewMin:2,crewMax:4,feeSea:[150,300],feeLand:[100,200],okAff:5,crewAff:5,hurtMin:2,hurtMax:4,bustInspect:0.6,betrayAff:40}
   ,stash:{name:'向朋友借倉庫（28_relations.js〔friends〕）：放不下時發生的機率、冷卻、保管費率、寄放旬數、過期代賣價、朋友家出事的損失比例',p:0.5,cd:12,feeRate:0.1,turns:3,sellRate:0.7,fireLoss:0.5,theftLoss:0.3}
   ,friendTip:{name:'好感 100 的商人朋友在閒聊中講出官員軟肋',p:0.2}
-  ,swap:{name:'旅商換貨（28_relations.js〔friends〕）：每旬機率、換來本業貨的機率、比價浮動、次貨機率與折損、夾帶違禁品機率、寄夾旬數',p:0.03,own:0.5,ratioMin:0.7,ratioMax:1.3,poor:0.15,poorMin:0.2,poorMax:0.4,contra:0.05,contraTurns:6}
+  ,swap:{trade:0.75,name:'旅商換貨（28_relations.js〔friends〕）：trade＝換來的他行貨出自他行當的機率；每旬機率、換來本業貨的機率、比價浮動、次貨機率與折損、夾帶違禁品機率、寄夾旬數',p:0.03,own:0.5,ratioMin:0.7,ratioMax:1.3,poor:0.15,poorMin:0.2,poorMax:0.4,contra:0.05,contraTurns:6}
   ,tally:{name:'唐船割符（28_relations.js〔regfavor4〕）'}
   ,unload:{name:'國中物卸留（28_relations.js〔regfavor4〕）：公款（第四百一十九節起 0）、審理旬數、卸留持續旬數',pay:0,review:3,dur:9}
   ,unloadJob:{name:'卸留請負（28_relations.js〔regfavor4〕）：需求倍數（旬數）、期限、報酬倍率、遇險損失、失約扣好感、失約扣不扣知名度（第四百一十九節起不扣）',turns:9,limit:6,payRate:1.5,lossRate:0.7,failAff:15,failFame:false,minQty:5}
@@ -1043,6 +1061,57 @@ const ODDS={
   ,charity:{name:'開倉施粥壓打毀（第三百一十六節）：米鹽價超過打毀門檻時，打毀的連續旬數減幾旬、幾旬一次',riotCut:1,cd:3}
   ,relief:{name:'災情救濟',soupFame:6,soupHeat:3,soupStaple:0.75,soupAff:10,importTurns:2,importMult:2,importFame:2,buildTurns:2,buildMul:1.4,buildFame:3}
 };
+/* ═════ 工房（35_late_game.js〔workshop〕，第四百二十三節） ═════
+ *  配方：a、b＝原料代號，qa、qb＝一批用量，y＝一批出幾件；t＝工房種類；hot＝祭典搶手；fast＝變質快。
+ *  成品牌價＝一批原料基準價合計 × markup ÷ y（照遊戲單位，必需品已含倍數）。 */
+const WS_RECIPES={
+  amazake:{t:'food',a:'prod_0101',qa:2,b:'prod_0105',qb:1,y:8,hot:1},mizuame:{t:'food',a:'prod_0102',qa:3,b:'prod_0105',qb:1,y:6},aburaage:{t:'food',a:'prod_0103',qa:2,b:'prod_0104',qb:1,y:4},
+  shiokonbu:{t:'food',a:'prod_0204',qa:2,b:'prod_0202',qb:1,y:4},ichiyaboshi:{t:'food',a:'prod_0205',qa:3,b:'prod_0201',qb:1,y:3,fast:1},konbumaki:{t:'food',a:'prod_0205',qa:2,b:'prod_0204',qb:1,y:3,fast:1},
+  tsuge:{t:'ware',a:'prod_0304',qa:1,b:'prod_0307',qb:1,y:6},sugioke:{t:'ware',a:'prod_0303',qa:2,b:'prod_0305',qb:1,y:6},hinokibako:{t:'ware',a:'prod_0301',qa:1,b:'prod_0307',qb:1,y:5},
+  tetsunabe:{t:'ware',a:'prod_0402',qa:2,b:'prod_0406',qb:1,y:2},shokudai:{t:'ware',a:'prod_0401',qa:1,b:'prod_0402',qb:1,y:2},dobin:{t:'ware',a:'prod_0401',qa:2,b:'prod_0406',qb:1,y:3},
+  tenugui:{t:'dye',a:'prod_0502',qa:2,b:'prod_0503',qb:1,y:8,hot:1},kinuhanka:{t:'dye',a:'prod_0504',qa:1,b:'prod_0505',qb:1,y:10},wataire:{t:'dye',a:'prod_0501',qa:2,b:'prod_0502',qb:2,y:3},noren:{t:'dye',a:'prod_0502',qa:2,b:'prod_0503',qb:2,y:4},
+  moxa:{t:'med',a:'prod_0602',qa:2,b:'prod_0601',qb:1,y:6},meimoxa:{t:'med',a:'prod_0602',qa:2,b:'prod_0603',qb:1,y:4},kyukyu:{t:'med',a:'prod_0604',qa:1,b:'prod_0603',qb:2,y:5},
+  urushibako:{t:'ware',a:'prod_0701',qa:1,b:'prod_0704',qb:1,y:4},jitou:{t:'ware',a:'prod_0702',qa:1,b:'prod_0704',qb:1,y:4},chadogu:{t:'ware',a:'prod_0702',qa:1,b:'prod_0701',qb:1,y:3},
+  ryogo:{t:'food',a:'prod_0801',qa:1,b:'prod_0802',qb:1,y:6},
+  tsukemono:{t:'food',a:'prod_0902',qa:3,b:'prod_0903',qb:1,y:4},umejam:{t:'food',a:'prod_0904',qa:2,b:'prod_0903',qb:1,y:4},dengaku:{t:'food',a:'prod_0901',qa:3,b:'prod_0905',qb:1,y:6},
+  dango:{t:'food',a:'prod_0101',qa:2,b:'prod_0903',qb:1,y:8,fast:1},onigiri:{t:'food',a:'prod_0101',qa:2,b:'prod_0204',qb:1,y:8,fast:1},sabamiso:{t:'food',a:'prod_0205',qa:2,b:'prod_0901',qb:1,y:4,fast:1},
+  tempura:{t:'food',a:'prod_0206',qa:1,b:'prod_0102',qb:3,y:8,fast:1},irimame:{t:'food',a:'prod_0103',qa:3,b:'prod_0903',qb:1,y:4},shiokoji:{t:'food',a:'prod_0105',qa:1,b:'prod_0202',qb:1,y:6},
+  sakamanju:{t:'food',a:'prod_0102',qa:3,b:'prod_0801',qb:1,y:8,hot:1,fast:1},umeshu:{t:'food',a:'prod_0802',qa:1,b:'prod_0904',qb:2,y:6,hot:1},sakamushi:{t:'food',a:'prod_0205',qa:3,b:'prod_0801',qb:1,y:6,fast:1},
+  kanroni:{t:'food',a:'prod_0205',qa:2,b:'prod_0905',qb:1,y:4,fast:1},yanagikage:{t:'food',a:'prod_0802',qa:1,b:'prod_0905',qb:1,y:6,hot:1},
+  yokuzai:{t:'med',a:'prod_0602',qa:2,b:'prod_0201',qb:2,y:4},koukou:{t:'med',a:'prod_0307',qa:1,b:'prod_0502',qb:1,y:6},kyuza:{t:'med',a:'prod_0602',qa:2,b:'prod_0502',qb:1,y:4},
+  nankou:{t:'med',a:'prod_0307',qa:1,b:'prod_0104',qb:1,y:6},yakuzen:{t:'med',a:'prod_0101',qa:2,b:'prod_0601',qb:1,y:6},bainiku:{t:'med',a:'prod_0904',qa:2,b:'prod_0601',qb:1,y:6},
+  yunohana:{t:'med',a:'prod_0405',qa:1,b:'prod_0202',qb:1,y:4},touki:{t:'med',a:'prod_0801',qa:1,b:'prod_0601',qb:1,y:6},
+  senko:{t:'ware',a:'prod_0405',qa:1,b:'prod_0704',qb:1,y:8,hot:1},uchiwa:{t:'ware',a:'prod_0704',qa:1,b:'prod_0303',qb:1,y:6,hot:1},kiseru:{t:'ware',a:'prod_0401',qa:1,b:'prod_0304',qb:1,y:4},
+  chochin:{t:'ware',a:'prod_0704',qa:1,b:'prod_0303',qb:1,y:4,hot:1},tetsubin:{t:'ware',a:'prod_0402',qa:2,b:'prod_0304',qb:1,y:3},hibachi:{t:'ware',a:'prod_0302',qa:2,b:'prod_0401',qb:1,y:2},
+  urushizara:{t:'ware',a:'prod_0701',qa:1,b:'prod_0301',qb:1,y:4},geiyu:{t:'ware',a:'prod_0206',qa:1,b:'prod_0702',qb:1,y:4},
+  kinuuchiwa:{t:'dye',a:'prod_0504',qa:1,b:'prod_0303',qb:1,y:8},kinukou:{t:'dye',a:'prod_0504',qa:1,b:'prod_0307',qb:1,y:10},zori:{t:'dye',a:'prod_0502',qa:1,b:'prod_0305',qb:1,y:6},
+  aiwashi:{t:'dye',a:'prod_0503',qa:1,b:'prod_0704',qb:1,y:6},tetsuzome:{t:'dye',a:'prod_0502',qa:2,b:'prod_0402',qb:1,y:4},kinubako:{t:'dye',a:'prod_0504',qa:1,b:'prod_0304',qb:1,y:8},
+  murasakishi:{t:'dye',a:'prod_0505',qa:1,b:'prod_0704',qb:1,y:8},yufu:{t:'dye',a:'prod_0502',qa:2,b:'prod_0104',qb:1,y:3}
+};
+/** 一級的本業配方（夫人從自己行業的幾樣裡挑一樣）。 */
+const WS_BASE={grain:['amazake','mizuame','aburaage'],marine:['shiokonbu','ichiyaboshi','konbumaki'],timber:['tsuge','sugioke','hinokibako'],mining:['tetsunabe','shokudai','dobin'],
+  textile:['tenugui','kinuhanka','wataire','noren'],medicine:['moxa','meimoxa','kyukyu'],luxury:['urushibako','jitou','chadogu'],sake:['ryogo'],pickle:['tsukemono','umejam','dengaku']};
+/** 二、三級的跨行業配方池（同種類工房共用）。 */
+const WS_POOL={food:['dango','onigiri','sabamiso','tempura','irimame','shiokoji','sakamanju','umeshu','sakamushi','kanroni','yanagikage'],
+  med:['yokuzai','koukou','kyuza','nankou','yakuzen','bainiku','yunohana','touki'],
+  ware:['senko','uchiwa','kiseru','chochin','tetsubin','hibachi','urushizara','geiyu'],
+  dye:['kinuuchiwa','kinukou','zori','aiwashi','tetsuzome','kinubako','murasakishi','yufu']};
+ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）',
+  propose:9,remarry:9,buildCost:[3000,8000,20000],lines:[1,3,5],nbPer:2,fieldPer:2,cellCap:200,   // 成親滿幾旬提議；建造／升級費；產線數；每條產線街坊、場地上限、倉位
+  perHand:85,markup:1.75,fee:0.05,wage:2,wageCommoner:1.5,idleWage:0.5,shortFire:2,overtime:4,   // 一份人手一旬處理的原料基準價值；加工費；街坊工錢；缺料連續幾旬請走街坊；加班錢
+  dispHand:0.6,kidYoung:0.3,kidTeen:0.6,kidYoungAge:5,                                         // 派來的手代、年幼與少年子女各算幾份
+  lineDemand:300,popRef:150000,popMin:0.8,popMax:1.25,                                         // 每條產線平常旬（中檔、還沒名氣）的客流貨值；城市大小（人口平方根，夾在範圍內）
+  tier:{hi:{p:1.3,f:0.6},mid:{p:1,f:1},lo:{p:0.8,f:1.4}},                                       // 售價三檔：價格倍數、客流倍數
+  fameAt:{talk:8000,famous:25000},fameMul:{normal:1,talk:1.5,famous:2.25},                       // 名物名聲門檻（賣出貨值乘品質）與客流倍數
+  stand:1.2,fest:2,festHot:2.5,charm:[0.85,1.15],shopPer:0.12,                                  // 站店頭；祭典；夫人人緣客流範圍；販售員工每人依如才加的客流
+  talent:{commoner:{craft:[30,60],charm:[60,90]},rival:{craft:[55,85],charm:[40,70]},official:{craft:[45,75],charm:[30,60]}},
+  decay:{fast:0.06,food:0.03,med:0.01,dye:0.01,ware:0},rough:0.5,fameKeep:0.5,
+  fire:0.006,fireMul:{food:1.3,ware:1.3,med:1,dye:1},fireLoss:[0.35,0.6],
+  hire:{max:2,charmFast:60},prodigalP:0.03,prodigalCut:[0.05,0.1],
+  good:{flavor:0.25,bulk:[0.3,0.5]},pick:{commoner:-1,official:1},
+  qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）；挑產品偏好：負＝偏便宜、正＝偏貴
+};
+
 /** 擲骰：以 ODDS[k].p（或自訂 p）判定是否發生。 */
 const roll=(k,p)=>chance(p===undefined?ODDS[k].p:p);
 
@@ -1867,6 +1936,8 @@ const UI_TXT={
   'opt.nf_oiran':'花魁',
   'opt.nf_other':'其他',
   'opt.nf_guest':'旅商',
+  'opt.ngt_all':'全部行當',
+  'role.guestTrade':'旅商 {a}相關',
   'opt.nf_broker':'仲買',
   'opt.nf_smuggler':'闇商',
   'opt.nf_rival':'同業',
@@ -2428,7 +2499,7 @@ const UI_TXT={
   'ppl.renderEstate.20':'<div class="notice tiny">上次物色結果仍有 {a} 位人選。<button class="pixel-btn btn-sm" data-act="recruitView">{b}',
   'ppl.renderEstate.21':'<hr class="sep"><b class="small">👪 家族</b>',
   'ppl.renderEstate.22':'<div class="card"><b>尚未成家</b><div class="tiny muted">政商聯姻換身分，同行聯姻化敵為友，町人家庭安穩和睦。須請介紹人說媒。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-sm btn-gold" data-act="marryOpen">{a}',
-  'ppl.renderEstate.23':'<div class="card"><b>夫人：{a}',
+  'ppl.renderEstate.23':'<div class="card" style="display:flow-root">{p}<b>夫人：{a}',
   'ppl.renderEstate.24':'{a}<b>側室：{b}</b><div class="tiny muted">吉原贖身而來·與家人無異，不能生育。每旬家用 8 兩。</div></div>',
   'ppl.renderEstate.25':'<span class="tag red">敗家子</span>',
   'ppl.renderEstate.26':'天賦偏重：<b>{a}',
@@ -3166,7 +3237,7 @@ const UI_TXT={
   'bz.new':'新',
   'bz.col.w':'身代番付',
   'bz.col.f':'名望番付',
-  'bz.guest':'·旅商',
+  'bz.guest':'·{a}',
   'bz.me.top':'本號居首',
   'bz.me.in':'本號：距上一位{g}',
   'bz.me.out':'本號榜外：距榜尾{g}',
@@ -4570,7 +4641,7 @@ const UI_TXT={
   'mty.win':'決議：{a}',
   'mty.winTie':'票數相同，抽籤決定：{a}',
   'mty.seatsHead':'年行司',
-  'mty.seatTag':'旅商人·好感 {a}',
+  'mty.seatTag':'{b}·好感 {a}',
   'mty.noSeats':'城裡沒有旅商人入席，由你一人議定。',
   'mty.offTag':'{r}·{p}',
   'mty.noFar':'這次沒有外地的大人列席。',
@@ -4612,6 +4683,84 @@ const UI_TXT={
   'av.why.noOwn':'【{c}】已不出產本業貨'
 };
 /** 取按鈕／選項文字，並代入 {變數}。 */
+/* —— 工房（35_late_game.js〔workshop〕，第四百二十三節） —— */
+Object.assign(UI_TXT,{
+  'body.ws':'🏺 工房',
+  'home.ws':'{t} {lv} 級，{n} 樣貨在店頭賣。',
+  'home.ws.open':'開門中','home.ws.halt':'停擺中',
+  'ws.go':'往工房去','ws.go.2':'街角傳來敲打與吆喝聲……',
+  'ws.title':'🏺 工房',
+  'ws.none':'還沒有工房。',
+  'ws.boss':'老闆娘',
+  'ws.craft.0':'夫人手藝普通，做得規規矩矩。','ws.craft.1':'夫人手巧，做出來的東西街坊都說好。','ws.craft.2':'夫人一雙巧手，做什麼都比別人細。',
+  'ws.charm.0':'她不大會招呼客人。','ws.charm.1':'客人跟她說得上話。','ws.charm.2':'街坊都愛來找她聊天，順手帶點東西走。',
+  'ws.noWifeHalt':'夫人不在，工房沒人主持。',
+  'ws.scale':'{t} {lv} 級；街坊 {n} 人；工房倉 {u} / {c}',
+  'ws.lastNet':'上旬盈虧 ',
+  'ws.lastDetail':'<span class="tiny muted">（賣得 {r}，原料 {m}，開銷 {o}）</span>',
+  'ws.noLast':'<span class="tiny muted">還沒開張過</span>',
+  'ws.haltShort':'<span class="tiny muted">停擺</span>',
+  'ws.haltNote':'工房停擺：不做貨也不開店，存貨照樣會壞。',
+  'btn.wsUp':'擴建成 {lv} 級（{a} 兩）',
+  'ws.sec.sell':'🧺 店頭販售',
+  'ws.lineStock':'存貨 {s}，上旬賣出 {sold} 件',
+  'ws.tierPill':'{t}價 {p} 兩',
+  'btn.wsStand':'站店頭（1 行動）','btn.wsStood':'這旬已站過店頭',
+  'ws.standNote':'你親自招呼，這旬客人多一些。',
+  'ws.sec.line':'🔨 產線與原料',
+  'ws.recipe':'{a} × {qa} ＋ {b} × {qb} → {y} 件',
+  'ws.lack':'缺{g}','ws.enough':'原料夠','ws.made':'上旬做了 {n} 件',
+  'ws.rawStock':'工房倉的原料：','ws.rawItem':'{g} × {q}','ws.rawNone':'沒有',
+  'btn.wsMove':'把{g} × {q} 搬進工房',
+  'ws.feedNote':'本業原料從河岸藏搬，在相場「工房備料」可以停供；他行原料要先搬進工房倉。',
+  'ws.sec.staff':'👥 人手',
+  'ws.make':'製作：夫人找來的街坊 {n} 人（滿了是 {m} 人）。',
+  'ws.kidsMake':'孩子 {n} 個在旁邊幫忙。',
+  'ws.disp':'這旬派手代去幫忙（最多 {m} 人）：',
+  'ws.dispNote':'手藝粗些，人多撐數量；派去的人這旬不算店裡的手代，每人另付加班錢 {o} 兩。推進一旬後自動回來。',
+  'ws.sellStaff':'販售：店頭 {n} / {m} 人',
+  'ws.kidsSell':'；成年的孩子{n}也在店頭幫忙',
+  'ws.sellHow':'店頭在私宅延攬或物色，手代也可以改派過去。',
+  'ws.feed.t':'🏺 工房備料',
+  'ws.feed.lead':'夫人會從河岸藏搬這旬要用的量；要留給本業的貨就停供。',
+  'ws.feed.inv':'河岸藏 {q}',
+  'ws.feed.on':'填貨','ws.feed.off':'停供',
+  'ws.estateOn':'夫人主持的{t}（{lv} 級），在主畫面可以前往。',
+  'btn.wsBuild':'跟夫人商量開工房（{a} 兩）',
+  'ws.estateHow':'夫人想把店裡的貨做成別的東西在店頭賣。',
+  'ws.propose.title':'🏺 夫人的主意',
+  'ws.propose.line':'店裡的貨堆著也是堆著，不如湊兩樣做成別的東西，在門口擺著賣？街坊我都熟。',
+  'ws.propose.eff':'開工房要 {a} 兩。{c}',
+  'btn.wsAgree':'就照妳說的','btn.wsDecline':'再等等吧',
+  'wife.good.wsFlavor':'我試了個新做法，街坊吃了都說好。',
+  'wife.good.wsFlavor.eff':'「{p}」名聲漲了一截。',
+  'wife.good.wsBulk':'娘家那邊的街坊要辦事，託我整批包一些。',
+  'wife.good.wsBulk.eff':'「{p}」包走 {q} 件，進帳 {a} 兩。',
+  'rep.ws':'工房店頭',
+  'rec.tWs':'🏺 工房營業額',
+  'btn.wsBack':'{g}搬回河岸藏',
+  'wiki.g.ws':'🏺 工房',
+  'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙，成年後能顧店頭；店頭職位可以延攬，手代也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨。夫人離家，工房就停擺；搬到別城，工房也得重來。',
+  'wsq.req':'🏺 工房求批',
+  'wsq.req.d':'請他替工房批原料：{g}。',
+  'wsq.none':'他眼下批不出工房要的料。',
+  'wsq.pick.t':'🏺 工房求批：{a}',
+  'wsq.pitch':'工房要的料我那條路上都有，量多量少都好談。',
+  'wsq.lead':'連送 {t} 旬，每旬送一次，貨到才付款；工房倉放不下的退回不收錢。',
+  'wsq.plan.lo':'低價·量多','wsq.plan.mid':'中間','wsq.plan.hi':'高價·量少',
+  'wsq.per':'每旬約 {a} 兩',
+  'wsq.item':'{g} × {q}／旬，每件 {u} 兩',
+  'wsq.item.short':'{g} × {q}',
+  'btn.wsqTake':'就這樣批','btn.wsqPass':'先不用',
+  'wsq.signed':'{n}答應了：每旬送來{g}，連送 {t} 旬。',
+  'wsq.log':'工房求批：每旬{g}，{t} 旬。',
+  'wsq.sec':'📦 旅商求批',
+  'wsq.row':'{n}（{r}）：每旬{g}，還有 {t} 旬',
+  'wsq.noneYet':'還沒有向旅商求批。',
+  'wsq.who':'他行原料找這些旅商：',
+  'wsq.whoItem':'{r}（{g}）',
+  'duty.shopHand':'工房店頭：在夫人的工房招呼客人，如才越高客人越多。不在晉升階梯，名額照工房等級。'
+});
 function UT(key,vars){
   let v=UI_TXT[key];if(v===undefined)return key;
   return vars?v.replace(/\{(\w+)\}/g,(m,k)=>vars[k]===undefined?m:vars[k]):v;
@@ -5202,6 +5351,16 @@ const MSG_TXT={
   'dl.stopped':'直達線停了，船長、飛腳回到店裡。'
 };
 /** 取訊息並代入 {變數}。 */
+Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
+  'ws.noWife':'沒有夫人，開不了工房。','ws.already':'已經有工房了。','ws.short':'現款不夠，開工房要 {a} 兩。',
+  'ws.noRecipe':'夫人想不出能做什麼。','ws.builtMsg':'工房開張了！夫人先做「{p}」。',
+  'ws.noWs':'還沒有工房。','ws.maxLv':'工房已經是最大了。','ws.halted':'工房停擺中。',
+  'ws.upNeedTalk':'等「{p}」在街坊有口碑再說。','ws.upNeedFamous':'要有一樣成了本城名物才擴建。',
+  'ws.upMsg':'工房擴建成 {lv} 級，夫人添做「{p}」。',
+  'ws.laterEstate':'之後可以到私宅跟夫人說。','ws.declined':'夫人沒再多說。想開時到私宅跟她說。',
+  'ws.stoodAlready':'這旬已經站過店頭了。','ws.stand':'你在店頭招呼了一整天。','ws.standOfficial':'夫人嫌站店頭不體面，你自己站了一整天。',
+  'ws.full':'工房倉滿了。','ws.whFull':'河岸藏放不下了。','ws.backed':'{g} × {q} 搬回河岸藏。','ws.moved':'{g} × {q} 搬進工房。'
+});
 function MSG(key,vars){
   const v=MSG_TXT[key];if(v===undefined)return key;
   return vars?v.replace(/\{(\w+)\}/g,(m,k)=>vars[k]===undefined?m:vars[k]):v;
@@ -5767,6 +5926,20 @@ const NEWS_CAT={
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
+Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
+  'ws.built':'🏺【工房】{w}的{t}開張，先做「{p}」在店頭賣。',
+  'ws.up':'🏺【工房】擴建成 {lv} 級，添做「{p}」。',
+  'ws.halt':'🏺【工房】夫人不在，工房停擺，店門也關了。',
+  'ws.takeover':'🏺【工房】新夫人{w}說要把工房接過來，熟客認的是老闆娘，名聲淡了些。',
+  'ws.nbGone':'🏺【工房】「{p}」的原料斷了，街坊閒了好幾旬，夫人只好請她們先回家。',
+  'ws.prodigal':'🏺【工房】{n}從店頭拿走 {a} 兩。',
+  'ws.rough':'🏺【工房】店裡夥計幫忙趕工，手藝粗了些。',
+  'ws.fire':'🔥【工房】工房起火，存貨燒掉約 {a}%。',
+  'wsq.sign':'🏺【工房】{n}答應替工房批料：每旬{g}。',
+  'wsq.end':'🏺【工房】{n}的求批送完了。',
+  'wsq.broken':'🏺【工房】{n}不在本城了，工房的求批就此停了。',
+  'wsq.back':'🏺【工房】工房倉放不下，{n}送來的料退回 {q} 件。'
+});
 const NEWS_MOVE=["peopleMove.official","peopleMove.residence","drift.leave"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
 const NEWS_LAND=["regionHeld.1"];
@@ -5780,6 +5953,14 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月5日',items:[
+    '新增工房：成親一段時間後，夫人會提議把店裡的貨做成別的東西在店頭賣。開了工房後主畫面多一個「工房」，可調售價、站店頭、派手代幫忙；孩子也會幫忙，還多了「跟娘學手藝」的歷練。',
+    '新增「店頭」職位：工房的販售員工，可延攬、物色，手代也能改派過去。',
+    '工房可以向旅商求批他行原料：拜訪交情夠的旅商，請託裡有「工房求批」，連送九旬、貨到才付款。工房倉的原料也能搬回河岸藏。',
+    '院子裡看得到工房了：等級、工房種類、客人上門、停擺都會畫出來，點工房也能前往。百科新增「工房」說明。',
+    '修改背景資料',
+    '旅商分成米酒、食藥、金木、絹瓷四種行當，名冊可依行當篩選；旅商上門換貨多半拿自己那一行的貨。',
+  ]},
   {date:'2026年12月4日',items:[
     '協議配額設定更新：配額只有一兩件的冷門貨，多出一件不算違約；被查獲時旬報會說是哪項貨。',
     '御藏納改為只要還在協議裡就有機會接到；沒被查獲的超量官府不知道，不再影響。',
@@ -6142,6 +6323,27 @@ function rankLabel(n){return RANK_INFO[n.pos.rank].title}
 /** 【每局抽樣】從開局在世的名冊中抽 600～700 人（不足 700 時以合格名冊數為上限）：先排好駐節地三系官署（每一系統一～六階各一人，五、六階巡迴）、花街、經理、同行等，其餘依出身地區隨機散布到各城。 */
 /** 開局本城的各身分人數（官署另計）：[身分, 人數, 最低年齡, 最高年齡]；旅商人數另抽（ODDS.bz.guests）。遷居到新城補人也照這張表（32_works.js〔move〕）。 */
 const HOME_ROLES=[['oiran',8],['manager',4,22,62],['rival',4,28],['smuggler',2],['broker',2,25],['guest',0,28],['guard',2]];
+/** 旅商行當（第四百二十六節）：四種，每種管兩個行業；魚屋與醬漬問屋本局只會有一個，都算食藥。
+ *  本城的旅商保證四種都有人（開局、每季第一旬、遷居、讀舊檔時檢查）；外城的旅商第一次用到時才隨機補上。 */
+const GTRADES=['rice','food','wood','silk'];
+const GTRADE_SYS={rice:['grain','sake'],food:['medicine','marine','pickle'],wood:['timber','mining'],silk:['textile','luxury']};
+function guestTrade(n){if(!n||n.role!=='guest')return null;if(!GTRADE_SYS[n.gtr])n.gtr=pick(GTRADES);return n.gtr}
+/** 畫面上顯示的身分：旅商寫「旅商 某某相關」，其他身分照名稱表。 */
+function npcRoleLabel(n){if(!n)return '';return n.role==='guest'?UT('role.guestTrade',{a:NM('gtrade',guestTrade(n))}):(ROLE_LABEL[n.role]||'')}
+/** 檢查本城旅商的行當：沒分的補上（補人數最少的行當），某種沒人時把人最多那種裡、你沒見過的一位改行。 */
+function ensureGuestTrades(cityId){
+  if(!G||!G.world)return;
+  const known=new Set(G.known||[]),L=Object.values(G.world.npcs).filter(n=>n.cityId===cityId&&n.role==='guest'&&!n.hired&&alive(n.cid));
+  const cnt={};GTRADES.forEach(k=>cnt[k]=0);L.forEach(n=>{if(GTRADE_SYS[n.gtr])cnt[n.gtr]++});
+  const least=()=>{const m=Math.min(...GTRADES.map(k=>cnt[k]));return pick(GTRADES.filter(k=>cnt[k]===m))};
+  shuffle(L.filter(n=>!GTRADE_SYS[n.gtr])).forEach(n=>{n.gtr=least();cnt[n.gtr]++});
+  for(let guard=0;guard<4;guard++){
+    const gap=GTRADES.find(k=>cnt[k]===0);if(!gap)break;
+    const rich=GTRADES.filter(k=>cnt[k]>=2).sort((a,b)=>cnt[b]-cnt[a]);
+    const mv=rich.length?L.filter(n=>n.gtr===rich[0]&&!known.has(n.cid)):[];if(!mv.length)break;
+    const n=pick(mv);cnt[n.gtr]--;n.gtr=gap;cnt[gap]++;
+  }
+}
 const homeRoleN=role=>role==='guest'?rint(ODDS.bz.guests[0],ODDS.bz.guests[1]):((HOME_ROLES.find(x=>x[0]===role)||[])[1]||0);
 function genWorld(homeId){
   const home=CITY(homeId);
@@ -6320,7 +6522,7 @@ function newGame(sysKey,regionPref,startTier=0,diff='normal'){
   G.cityPopulation=parseInt(CITY(G.cityId).population,10)||0;
   G.supplyQuarter={stable:0,unstable:0,turns:0};
   G.activeIds=pickActiveCities(G.cityId,own);applyActiveCities(G.activeIds);
-  G.world=genWorld(G.cityId);
+  G.world=genWorld(G.cityId);ensureGuestTrades(G.cityId);
   G.trade=startTrade(sysKey,tier);                // 第六、七等級開局送第二貴貨物的交易許可
   G.guide={s:1};                                  // 開業指引（33_orders.js〔guide〕）
   if(sysKey==='mining')G.kakeOn=true;             // 礦產開局就能談掛賣（第二百七十八節）
@@ -7506,7 +7708,7 @@ function peopleMoveTick(log){
       addKnown(incoming.cid);
       logRel(out.cid,MSG('log.moveOut',{c:CITY(foreignId).name}));
       logRel(incoming.cid,MSG('log.moveIn',{c:CITY(foreignId).name}));
-      const t=NEWS('peopleMove.residence',{kind:ROLE_LABEL[out.role]||UT('role.notable'),out:nameOf(out.cid),dest:CITY(foreignId).name,in:nameOf(incoming.cid),from:CITY(foreignId).name});
+      const t=NEWS('peopleMove.residence',{kind:npcRoleLabel(out)||UT('role.notable'),out:nameOf(out.cid),dest:CITY(foreignId).name,in:nameOf(incoming.cid),from:CITY(foreignId).name});
       pushNews(t);log.push(t);
     }
   }
@@ -7575,6 +7777,8 @@ const TBANTO=['landBanto','seaBanto'];
 /** 運輸番頭管的運輸方式，與反查。 */
 const TB_MODE={landBanto:'land',seaBanto:'sea'},MODE_TB={land:'landBanto',sea:'seaBanto'};
 TBANTO.forEach(k=>{RANK_WAGE[k]=RANK_WAGE.banto;RANK_SKIM[k]=RANK_SKIM.banto;RANK_SKIM_BASE[k]=RANK_SKIM_BASE.banto});
+/** 工房的販售員工「店頭」（第四百二十三節）：不在晉升階梯，名額照工房等級（slotCap）；工錢、私吞比照手代，物色、延攬時比照手代。 */
+const WSHAND='shopHand';RANK_WAGE[WSHAND]=RANK_WAGE.clerk;RANK_SKIM[WSHAND]=RANK_SKIM.clerk;RANK_SKIM_BASE[WSHAND]=RANK_SKIM_BASE.clerk;
 /** 專職說明（表格檔 duty.<職位>）。 */
 const SPECIAL_DESC={};SPECIAL.forEach(k=>SPECIAL_DESC[k]=UT('duty.'+k));
 /** 運輸方式對應的專職：sea→captain、land→courier。 */
@@ -7631,14 +7835,14 @@ function fireEmp(id){
 function slotFree(rank){return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}
 /** 名冊的角色代號 → 可聘職位；丁稚只由 hireApprentice 另行招收。 */
 const EMP_SUITABLE=[
-  ['manager',['clerk','banto','chief','landBanto','seaBanto']],
+  ['manager',['clerk','shopHand','banto','chief','landBanto','seaBanto']],
   ['rival',['clerk','banto','landBanto','seaBanto']],
-  ['guest',['clerk']],
-  ['broker',['clerk','courier']],
+  ['guest',['clerk','shopHand']],
+  ['broker',['clerk','shopHand','courier']],
   ['smuggler',['captain']],
   ['guard',['guard']]
 ];
-const RECRUIT_RANKS=['clerk','banto','chief','landBanto','seaBanto','captain','courier','guard'];
+const RECRUIT_RANKS=['clerk','shopHand','banto','chief','landBanto','seaBanto','captain','courier','guard'];
 /** 人物依名冊角色可擔任的所有職位（固定依介面順序回傳）。 */
 function suitableEmpRanks(cid){
   const c=CH(cid);if(!c)return [];
@@ -7649,7 +7853,7 @@ function suitableEmpRanks(cid){
 /** 套用介紹人可引薦的店內最高職階；專職不受店內職階上下限影響。 */
 function candidateHireRanks(cid,maxRank){
   const maxI=Math.max(1,RANKS.indexOf(maxRank));
-  const ix=r=>TBANTO.includes(r)?RANKS.indexOf('banto'):RANKS.indexOf(r);   // 運輸番頭比照番頭
+  const ix=r=>TBANTO.includes(r)?RANKS.indexOf('banto'):r===WSHAND?RANKS.indexOf('clerk'):RANKS.indexOf(r);   // 運輸番頭比照番頭、店頭比照手代
   return suitableEmpRanks(cid).filter(r=>SPECIAL.includes(r)||(ix(r)>=1&&ix(r)<=maxI));
 }
 /** 依引薦分數決定可聘到的最高職階；具名成人最低從手代起聘。 */
@@ -7700,7 +7904,7 @@ function hireCandidate(cid,rank){
   if(!G.recruit||!G.recruit.cands.includes(cid))return {ok:false,msg:MSG('hireCandidate.4')};
   if(!candidateHireRanks(cid,G.recruit.rank).includes(rank))return {ok:false,msg:MSG('hireCandidate.3',{rank:rankName(rank)})};
   if(!slotFree(rank))return {ok:false,msg:MSG('slotFull',{rank:rankName(rank)})};
-  const ri=RANKS.indexOf(TBANTO.includes(rank)?'banto':rank),max=RANKS.indexOf(G.recruit?G.recruit.rank:'apprentice');
+  const ri=RANKS.indexOf(TBANTO.includes(rank)?'banto':rank===WSHAND?'clerk':rank),max=RANKS.indexOf(G.recruit?G.recruit.rank:'apprentice');
   if(!SPECIAL.includes(rank)&&ri>max)return {ok:false,msg:MSG('hireCandidate.1',{rank:rankName(G.recruit.rank)})};
   const {wage,fee,ship}=hireFee(cid,rank);
   if(G.silver<fee+ship)return {ok:false,msg:ship?MSG('hireCandidate.shipShort',{c:fmt(fee+ship),ship:fmt(ship)}):shortMsg('hireMonths',wage)};
@@ -7720,7 +7924,7 @@ function hireApprentice(){
 /** 升遷（需任職滿 24 旬；專職不可升遷）。 */
 function promoteEmp(id){
   const e=G.emps.find(x=>x.id===id);if(!e)return {ok:false};
-  if(SPECIAL.includes(e.rank)||TBANTO.includes(e.rank))return {ok:false,msg:MSG('promote.special',{rank:rankName(e.rank)})};
+  if(SPECIAL.includes(e.rank)||TBANTO.includes(e.rank)||e.rank===WSHAND)return {ok:false,msg:MSG('promote.special',{rank:rankName(e.rank)})};
   const i=RANKS.indexOf(e.rank);if(i>=3)return {ok:false,msg:MSG('promoteEmp.1')};
   const nr=RANKS[i+1];
   if(G.turn-(e.promotedAt!==undefined?e.promotedAt:e.since)<24)return {ok:false,msg:MSG('promoteEmp.2')};   // 年資（e.since）不因升遷重算，升遷間隔看上次升遷
@@ -8016,6 +8220,7 @@ const RANK_LOOK={
   banto:{cloth:'#274b7a',cloth2:'#e8dcc4'},
   landBanto:{cloth:'#2f5a3a',cloth2:'#e8dcc4',hat:'#8a6a3a'},   // 陸運番頭、海運番頭（第三百六十七節）
   seaBanto:{cloth:'#1f4f68',cloth2:'#e8dcc4',hat:'#20232a'},
+  shopHand:{cloth:'#8a5a3a',cloth2:'#efe3c8',bundle:'#b58a55'},   // 工房店頭（第四百二十三節）
   chief:{cloth:'#53306f',cloth2:'#e5a93b',abacus:true},
   captain:{cloth:'#1f6070',cloth2:'#e8dcc4',hat:'#20232a',sword:true},
   courier:{cloth:'#4f7a3a',cloth2:'#e8dcc4',hat:'#8a6a3a',bundle:'#9b6b3f'},
@@ -8198,7 +8403,7 @@ function sceneSync(force){
   const old={};SCENE.ents.forEach(e=>old[e.id]=e);
   const out=[];const keep=(kind,id,extra)=>{const e=old[id]||newEnt(kind,id,extra);Object.assign(e,extra||{});out.push(e);return e};
   /* 每種職位、每類家人只畫一人（不畫主角）；點選時才從同類中隨機挑一名（見 sceneMember） */
-  [...RANKS,...SPECIAL,...TBANTO].forEach((rk,i)=>{if(!G.emps.some(e=>e.rank===rk))return;const x={rank:rk,label:UT('scene.rankTag',{r:rankName(rk)}),patrol:i,group:'emp'};if(rk==='guard')x.spd=16;keep('emp','rank_'+rk,x)});
+  [...RANKS,...SPECIAL,...TBANTO,WSHAND].forEach((rk,i)=>{if(!G.emps.some(e=>e.rank===rk))return;const x={rank:rk,label:UT('scene.rankTag',{r:rankName(rk)}),patrol:i,group:'emp'};if(rk==='guard')x.spd=16;keep('emp','rank_'+rk,x)});
   if(G.family.spouse)keep('wife','wife',{label:UT('scene.wife',{n:G.family.spouse.name}),spd:6,group:'wife'});
   if((G.family.conc||[]).length)keep('wife','conc',{label:roleName('concubine'),spd:6,group:'conc'});
   if(G.family.kids.length){const k=G.family.kids[0],a=kidAge(k);keep('kid','kids',{label:UT('scene.kid',{n:k.name,s:kidStage(a)}),spd:14,age:a,girl:k.gender==='f',group:'kid'})}
@@ -8217,7 +8422,10 @@ function pickIdlePose(e){
 /** 為角色挑下一個漫步目標。 */
 function pickTarget(e){
   if(e.kind==='guard'||e.rank==='guard'){e.tx=e.tx>160?24:296;e.ty=e.patrol%2?158:126;return}
-  if(e.kind==='proto'){const r=Math.random();if(r<0.5){e.tx=SPOTS.proto.x;e.ty=SPOTS.proto.y}else{e.tx=140+Math.random()*130;e.ty=118+Math.random()*10}return}
+  if(e.kind==='proto'&&!(typeof wsOn==='function'&&wsOn()&&G.ws.stand===G.turn)){const r=Math.random();if(r<0.5){e.tx=SPOTS.proto.x;e.ty=SPOTS.proto.y}else{e.tx=140+Math.random()*130;e.ty=118+Math.random()*10}return}
+  const wsHere=typeof wsOn==='function'&&wsOn()&&!G.ws.halt;   // 有工房：夫人、孩子、店頭待在工房附近；站店頭那旬主角也在門口
+  if(wsHere&&e.kind==='proto'&&G.ws.stand===G.turn){e.tx=240+Math.random()*12;e.ty=112+Math.random()*3;return}
+  if(wsHere&&(e.id==='wife'||e.kind==='kid'||e.rank===WSHAND)){e.tx=e.id==='wife'?236+Math.random()*20:214+Math.random()*80;e.ty=e.id==='wife'?111+Math.random()*4:113+Math.random()*24;return}
   if(e.kind==='wife'||e.kind==='kid'){e.tx=14+Math.random()*130;e.ty=120+Math.random()*42;return}
   if(e.rank==='chief'){e.tx=40+Math.random()*60;e.ty=116+Math.random()*10;return}
   e.tx=14+Math.random()*290;e.ty=118+Math.random()*44;
@@ -8261,7 +8469,7 @@ function entLook(e){
   switch(e.kind){
     case 'proto':return Object.assign(base,{cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,abacus:true,hair:(G&&myAge()>=55)?'#c8c8c8':'#1a1612'});
     case 'guard':return Object.assign(base,{cloth:'#3a3a44',cloth2:'#8a8a98',sword:true,hat:'#1a1612',pants:'#222'});
-    case 'wife':return Object.assign(base,{cloth:'#c46a8a',cloth2:'#e0b030',woman:true});
+    case 'wife':{if(e.id==='wife'&&G&&G.family.spouse){const W=wifeLook(G.family.spouse);return Object.assign(base,{cloth:W.cloth,cloth2:W.cloth2,woman:true})}return Object.assign(base,{cloth:'#c46a8a',cloth2:'#e0b030',woman:true})}   // 夫人依出身打扮（30_life.js〔wife〕）
     case 'kid':return Object.assign(base,{cloth:e.girl?'#d9678c':'#4f8fc2',cloth2:'#f4ece1',small:true,woman:false,noKnot:true});
     default:return Object.assign({},RANK_LOOK[e.rank]||RANK_LOOK.clerk,base);
   }
@@ -8294,8 +8502,9 @@ function drawScene(now){
   drawTree(c,12,58,season(),now);drawTree(c,308,62,season(),now);
   drawHouse(c,102,40,now,season());
   villaDraw(c,now);                                                                    // 別邸、店面翻修、竹架、撒年糕（13_scene.js〔villa_scene〕）
-  const slots=[[34,75],[226,75],[274,75]];
+  const slots=yardKura();
   for(let i=0;i<Math.min(G.wh.n,slots.length);i++){const [x,y]=slots[i];drawKura(c,x,y,i===0);}
+  if(typeof wsOn==='function'&&wsOn())wsSceneDraw(c,now,dt);                         // 工房（13_scene.js〔ws_scene〕）
   yardBack(c,now,dt);                                                                  // 焦痕與煙、烏鴉、貓（13_scene.js〔yard〕）
   if(season()==='winter')R_(c,0,108,320,3,'#fff8');
   if(fest){drawNobori(c,now);drawLanterns(c,now)}
@@ -8306,6 +8515,7 @@ function drawScene(now){
     if(e.pose==='sweep')yardBroom(c,e);                                               // 冬天掃雪（13_scene.js〔yard〕）
   }}));
   if(!quiet)yardPeople(now,dt).forEach(x=>list.push(x));                             // 荷車、馬隊、飛腳（13_scene.js〔yard〕）
+  if(!quiet&&typeof wsOn==='function'&&wsOn())wsScenePeople(now,dt).forEach(x=>list.push(x));   // 工房的客人與趕工的手代（13_scene.js〔ws_scene〕）
   if(!quiet)villaPeople(now).forEach(x=>list.push(x));                               // 落成撒年糕的街坊（13_scene.js〔villa_scene〕）
   if(fest&&!quiet){festPeople().forEach(x=>list.push(x));const m=festMikoshi(now,dt);if(m)list.push(m)}
   if(dmy&&!quiet)dmyPeople(now,dt).forEach(x=>list.push(x));
@@ -8329,7 +8539,8 @@ function sceneStart(){
     let best=null,bd=18;SCENE.ents.forEach(e=>{const d=Math.hypot(e.x-x,(e.y-11)-y);if(d<bd){bd=d;best=e}});
     if(best){const m=sceneMember(best);if(!(m&&typeof voScene==='function'&&voScene(m)))sfx.tap();if(m)openChat(m)}
     else if(x>=93&&x<=219&&y>=20&&y<=106){sfx.tap();UI.go('estate')}
-    else if(y>=54&&y<=106&&((x>=28&&x<=80)||(G.wh.n>=2&&x>=220&&x<=272)||(G.wh.n>=3&&x>=268&&x<=320))){sfx.tap();UI.openSheet('warehouse')}
+    else if(y>=48&&y<=106&&x>=220&&x<=268&&typeof wsOn==='function'&&wsOn()){sfx.tap();ACT.go({dataset:{go:'workshop'}})}   // 點工房：照出門處理（有過場與判定）
+    else if(y>=54&&y<=106&&((x>=28&&x<=80)||(G.wh.n>=2&&x>=220&&x<=272)||(G.wh.n>=(typeof wsOn==='function'&&wsOn()?2:3)&&x>=268&&x<=320))){sfx.tap();UI.openSheet('warehouse')}   // 有工房時第二棟倉畫在最右邊
   });
 }
 /** 點到場景中的代表人物：從同一類（同職位的員工、側室、子女）隨機挑一名，回傳聊天用的角色資料。 */
@@ -8586,8 +8797,10 @@ const PT_COURT={administration:'#304f72',finance:'#8b6729',judiciary:'#5c496f'};
 const PT_CLOTH={
   rival:'#70452f',manager:'#36576b',official:'#343f58',smuggler:'#405544',guard:'#34363b',
   broker:'#665c50',guest:'#78604a',oiran:'#9e3f43',captain:'#315b68',courier:'#4d683d',
-  apprentice:'#566c45',clerk:'#3f6172',banto:'#674b38',chief:'#253f58',landBanto:'#4d5a3a',seaBanto:'#34566b'
+  apprentice:'#566c45',clerk:'#3f6172',banto:'#674b38',chief:'#253f58',landBanto:'#4d5a3a',seaBanto:'#34566b',shopHand:'#7a5236'
 };
+/** 夫人（高雅打扮）的淡白粉膚色。 */
+const PT_SKIN_POWDER={hi:'#f8ead9',mid:'#eed6bd',lo:'#d2ab8d'};
 const PT_BG=['#d9cfb9','#d2c7ae','#ddd3bf','#cfc5b1'];
 const PT_SKIN=[
   {hi:'#f2d2ad',mid:'#dfb486',lo:'#bd8765'},
@@ -8626,6 +8839,19 @@ function ptExpression(o,rg,st){
   return pool[Math.floor(rg()*pool.length)];
 }
 
+/** 夫人的髮飾（第四百二十五節）：plain 樸素＝一把木櫛；rich 華麗＝描金櫛加左右兩支紅簪；elegant 高雅＝鼈甲櫛加一支玉簪。 */
+function ptWifeDeco(R,H,k){
+  if(k==='rich'){
+    H(18,29,6,'#c9a24a');H(19,28,7,'#e3c873');
+    R(30,5,3,1,'#b3322b');R(33,4,3,1,'#b3322b');R(36,3,2,2,'#d64a4a');R(37,5,1,3,'#e3c873');
+    R(15,5,3,1,'#b3322b');R(12,4,3,1,'#b3322b');R(10,3,2,2,'#d64a4a');R(10,5,1,3,'#e3c873');
+  }else if(k==='elegant'){
+    H(18,29,6,'#6b3f1e');H(19,28,7,'#9a6334');R(21,6,2,1,'#c08a4a');R(25,7,2,1,'#c08a4a');
+    R(30,5,3,1,'#cfd8c8');R(33,4,3,1,'#cfd8c8');R(36,2,3,3,'#5f9a7a');R(37,3,1,1,'#9ccab0');
+  }else{
+    H(19,28,6,'#8a6440');H(20,27,7,'#a07a50');
+  }
+}
 /** 畫一張 48×48 原生像素頭像並回傳 data URL。 */
 function ptDraw(o){
   const cv=document.createElement('canvas');cv.width=48;cv.height=48;
@@ -8637,7 +8863,7 @@ function ptDraw(o){
   const stat=k=>st[k]===undefined?50:st[k];
   const courage=stat('audacity_courage'),loyal=stat('integrity_loyalty'),betray=stat('betrayal_risk'),charm=stat('diplomacy_charm'),comm=stat('commerce_skill');
   const expression=ptExpression(o,rg,st);
-  const sk=PT_SKIN[o.oiran?3:Math.floor(rg()*PT_SKIN.length)];
+  const sk0=PT_SKIN[o.oiran?3:Math.floor(rg()*PT_SKIN.length)],sk=o.wife==='elegant'?PT_SKIN_POWDER:sk0;   // 官家出身的夫人上淡白粉（第四百二十五節）
   const outline='#241d19',ink='#30251f',hair=age>=67?'#b9b6ad':age>=52?'#615d58':'#211c1a';
   const hairHi=age>=67?'#d2cec4':age>=52?'#817c75':'#3b302b';
   const cloth=o.cloth||PT_CLOTH[o.role]||(woman?'#8c5657':'#68513e');
@@ -8698,6 +8924,8 @@ function ptDraw(o){
   H(17,22,36,collar);H(25,30,36,collar);H(18,23,37,collar);H(24,29,37,collar);
   H(19,24,38,clothDark);H(24,28,38,clothDark);V(23,38,47,clothDark,2);
   if(comm>=72&&!woman){R(17,36,1,8,'#a9863e');R(30,36,1,8,'#a9863e')}
+  if(o.wife==='rich'){R(8,41,2,2,'#e0b030');R(37,42,2,2,'#e0b030');R(12,44,1,1,'#f0d070');R(33,40,1,1,'#f0d070');R(6,45,1,1,'#f0d070');R(40,46,1,1,'#f0d070')}   // 華麗：衣上金點花紋
+  else if(o.wife==='elegant'){R(9,40,3,3,'#e9e1d0');R(10,41,1,1,cloth);R(36,40,3,3,'#e9e1d0');R(37,41,1,1,cloth)}   // 高雅：紋付的白色家紋
 
   // 耳、臉部輪廓與下頷；每個人有少量寬窄變化。
   const broad=rg()>.55?1:0;
@@ -8711,13 +8939,17 @@ function ptDraw(o){
   // 髮型：男性是月代／町人髷；女性是島田髷。高官仍用裃，不戴近代官帽。
   if(woman){
     H(17,30,5,hair);H(14,33,7,hair,3);H(12,35,10,hair,4);V(11,13,24,hair,3);V(34,13,25,hair,3);
-    H(19,28,3,hair,3);H(21,30,1,hair,2);R(13,10,4,5,hairHi);R(31,10,4,6,hairHi);
+    if(o.marumage){   // 丸髷（已婚婦女）：頭頂圓髻，中間穿一條手絡
+      H(20,27,1,hair);H(18,29,2,hair);H(17,30,3,hair,2);R(20,2,3,1,hairHi);R(18,3,2,1,hairHi);H(17,30,4,o.tegara||'#b3322b');
+    }else{H(19,28,3,hair,3);H(21,30,1,hair,2)}
+    R(13,10,4,5,hairHi);R(31,10,4,6,hairHi);
     V(13,19,27,hair);V(34,18,27,hair);
     const pin=['#a5453d','#b48a36','#315f70'][Math.floor(rg()*3)];
     if(dress==='miko'){
       // 垂髮在背後以檀紙束起，額前平分；不插簪。
       V(10,22,40,hair,3);V(35,22,40,hair,3);R(9,30,5,3,'#f1ede2');R(34,30,5,3,'#f1ede2');R(20,2,8,3,'#f1ede2');R(22,1,4,1,'#b3322b');
-    }else if(age<58){H(29,37,6,pin,2);R(36,5,2,5,pin)}
+    }else if(o.wife)ptWifeDeco(R,H,o.wife);   // 夫人依出身的髮飾（第四百二十五節）
+    else if(age<58){H(29,37,6,pin,2);R(36,5,2,5,pin)}
     if(o.oiran){
       H(8,18,7,'#c49a3f',2);H(30,40,9,'#c49a3f',2);V(9,5,14,'#d7b85f',2);V(38,6,16,'#d7b85f',2);
       R(7,4,4,3,'#a63f38');R(38,7,4,3,'#a63f38');H(20,29,2,'#b99038');
@@ -8767,7 +8999,7 @@ function ptDraw(o){
 
   // 鼻、嘴、皺紋與鬍鬚。
   V(24,22,26,sk.lo);H(23,26,27,sk.lo);R(22,26,2,1,sk.hi);
-  const mouthY=30,lip=o.oiran?'#9d3c43':'#835447';
+  const mouthY=30,lip=o.lip||(o.oiran?'#9d3c43':'#835447');
   if(expression==='gentle'){
     H(21,26,mouthY,lip);R(20,mouthY-1,1,1,lip);R(27,mouthY-1,1,1,lip);
   }else if(expression==='cheerful'){
@@ -9028,6 +9260,8 @@ function dmyUnit(c,k,cx,y,f,fl){
  *  - 大名行列當旬不推車、不出馬隊與飛腳；節慶當旬推車的間隔加倍。都不能點，沒有畫面文字。 */
 const YARD={planT:-1e9,plan:null,carts:[],horses:[],runner:null,nextCart:0,nextHorse:0,nextRunner:0,turn:-1,flow:0,crows:null,smoke:[],catT:0};
 const YARD_KURA=[[34,75],[226,75],[274,75]];
+/** 院子裡畫倉的位置：有工房時第二座倉的位置改放工房，倉往右挪、最多畫兩棟（第四百二十三節）。 */
+const yardKura=()=>typeof wsOn==='function'&&wsOn()?[YARD_KURA[0],YARD_KURA[2]]:YARD_KURA;
 const YARD_LANE=150,YARD_DOOR=112;
 /** 價值分三級：決定一趟幾台車。 */
 const yardTier=v=>v<=0?0:v<1500?1:v<6000?2:3;
@@ -9048,7 +9282,7 @@ function yardPlan(){
 const YARD_LOOK={cloth:'#3e5f7c',cloth2:'#e8dcc4',pants:'#2b2a2a',obi:'#c8b48a',variant:3};
 /** 一趟荷車：從邊上沿走道到倉門前，停一下裝卸，再原路回去。 */
 function yardCart(flow,idx,delay){
-  const n=Math.max(1,Math.min(G.wh.n,YARD_KURA.length)),ki=idx%n,[kx]=YARD_KURA[ki],door=kx+20,left=ki===0,edge=left?-34:354;
+  const K=yardKura(),n=Math.max(1,Math.min(G.wh.n,K.length)),ki=idx%n,[kx]=K[ki],door=kx+20,left=ki===0,edge=left?-34:354;
   const pts=[[edge,YARD_LANE],[door,YARD_LANE],[door,YARD_DOOR],[door,YARD_LANE],[edge,YARD_LANE]];
   return {flow,pts,seg:0,x:edge,y:YARD_LANE,dir:left?1:-1,wait:delay,stop:0,load:flow==='in',frame:0,ft:0,dist:0};
 }
@@ -9138,9 +9372,9 @@ function yardBroom(c,e){
 /** 背景層：失火的焦痕與煙、屋頂的烏鴉、打盹的貓（畫在倉與主屋之後、人物之前）。 */
 function yardBack(c,now,dt){
   if(now-YARD.planT>1000){YARD.plan=yardPlan();YARD.planT=now}
-  const P=YARD.plan||{},n=Math.min(G.wh.n,YARD_KURA.length);
+  const P=YARD.plan||{},K=yardKura(),n=Math.min(G.wh.n,K.length);
   if(P.fire){
-    for(let i=0;i<n;i++){const [x,y]=YARD_KURA[i];c.fillStyle='#2a201899';c.fillRect(x+4,y+11,9,7);c.fillRect(x+27,y+4,8,10);c.fillRect(x+16,y-6,10,3);c.fillStyle='#1a141066';c.fillRect(x+3,y+18,14,4)}
+    for(let i=0;i<n;i++){const [x,y]=K[i];c.fillStyle='#2a201899';c.fillRect(x+4,y+11,9,7);c.fillRect(x+27,y+4,8,10);c.fillRect(x+16,y-6,10,3);c.fillStyle='#1a141066';c.fillRect(x+3,y+18,14,4)}
     if(Math.random()<dt/260){const [x,y]=YARD_KURA[0];YARD.smoke.push({x:x+16+Math.random()*10,y:y-14,r:2,a:0.55})}
   }
   YARD.smoke.forEach(s=>{s.y-=7*dt/1000;s.x+=Math.sin((now/700)+s.r)*0.15+0.05;s.r+=1.6*dt/1000;s.a-=0.12*dt/1000;c.fillStyle='rgba(90,86,82,'+Math.max(0,s.a).toFixed(2)+')';c.fillRect(Math.round(s.x-s.r),Math.round(s.y-s.r),Math.round(s.r*2),Math.round(s.r*2))});
@@ -9320,6 +9554,91 @@ function hanabiDraw(c,now,lv){
     c.globalAlpha=1;
   });
 }
+
+/* ═════ [ws_scene] ═════ */
+'use strict';
+/* ★院子裡的工房（DESIGN_NOTES 第四百二十三、四百二十九節）：畫在主屋右邊、原本第二座倉的位置（座標 226,75）。
+ *  - 外觀照等級：一級小屋掛暖簾；二級加立看板；三級兩層樓、掛紅燈籠。
+ *  - 照工房種類：食品冒蒸氣、器物冒窯煙、藥房簷下吊曬藥草、染織屋頂晾藍布。
+ *  - 停擺（夫人不在）：拉下雨戶、沒有煙、沒有暖簾。失火後兩旬內畫焦痕與煙。
+ *  - 客人：上一旬有賣出就有街坊上門買，人數照賣出件數（最多三位）；祭典當旬門口排隊。派手代趕工那一旬多一位手代搬貨。
+ *  都只是畫面，沒有文字。 */
+const WS_X=226,WS_Y=75;
+const WS_NOREN={food:'#2f4f7f',ware:'#7a4a2a',med:'#3a4a2a',dye:'#1f3f6f'};
+function wsSceneDraw(c,now,dt){
+  const W=G.ws,x=WS_X-3,y=WS_Y,lv=W.lv,halt=W.halt,ink='#25211f',wood='#8a6440',woodD='#6e4e32',tile='#3a3633',tileHi='#4d4845';
+  const B=(dx,dy,w,h,col)=>R_(c,x+dx,y+dy,w,h,col);
+  if(W.type==='dye'&&!halt){   // 染織：屋頂上方的晾布竿
+    const top=lv>=3?-22:-12;B(0,top,1,10,'#5a3a22');B(44,top,1,10,'#5a3a22');B(0,top,45,1,'#6b4a2a');
+    ['#2f4f7f','#e8e2d2','#1f3f6f','#6a7fa8'].forEach((col,i)=>{const sw=Math.round(Math.sin(now/600+i)*1.2);B(4+i*10+sw,top+1,6,9,col);B(4+i*10+sw,top+1,6,1,'#0002')});
+  }
+  if(lv>=3){   // 二樓與上層屋簷
+    B(4,-8,36,10,ink);B(5,-7,34,9,wood);for(let i=0;i<7;i++)B(6+i*5,-7,1,9,woodD);
+    B(10,-6,22,5,'#e9dcb4');for(let i=0;i<6;i++)B(11+i*4,-6,1,5,'#8a6a44');
+    B(0,-11,45,3,tile);B(3,-13,39,2,tileHi);B(7,-15,31,2,tile);
+  }
+  // 地基、牆、屋簷
+  B(1,24,42,3,'#716c65');B(3,27,38,2,'#514d49');
+  B(1,5,42,19,ink);B(2,6,40,18,wood);for(let i=0;i<8;i++)B(3+i*5,6,1,18,woodD);
+  B(-2,2,48,4,tile);B(0,-1,44,3,tileHi);B(3,-3,38,2,tile);for(let i=0;i<8;i++)B(-1+i*6,2,1,4,'#55504c');
+  // 店口
+  if(halt){B(8,9,28,15,woodD);for(let i=0;i<6;i++)B(9+i*5,9,1,15,'#5a3e28');B(8,16,28,1,'#5a3e28')}
+  else{
+    B(8,11,28,13,'#2a2018');B(8,20,28,4,'#a07a50');B(8,20,28,1,'#c9a46a');
+    const goods={food:['#e9dcb4','#c9a46a','#f4ece1'],ware:['#5a5d63','#b08a52','#e9e1d0'],med:['#2a2622','#a8323a','#c9a46a'],dye:['#2f4f7f','#e8e2d2','#6a7fa8']}[W.type]||['#c9a46a'];
+    if(W.lines.some(l=>l.st>0))for(let i=0;i<5;i++)B(10+i*5,18,3,2,goods[i%goods.length]);
+    const nc=WS_NOREN[W.type]||'#2f4f7f';B(8,8,28,5,nc);for(let i=1;i<4;i++)B(8+i*7,9,1,4,'#0004');B(20,9,4,3,'#f4ece1');   // 暖簾
+  }
+  if(lv>=2){B(41,10,1,14,'#5a3a22');B(38,8,6,11,'#e9dcb4');B(38,8,6,1,ink);for(let i=0;i<3;i++)B(39,10+i*3,4,1,'#5a4a3a')}   // 立看板
+  if(lv>=3&&!halt){B(1,6,4,6,'#c0392b');B(1,6,4,1,ink);B(1,11,4,1,ink);B(2,8,2,1,'#f0a060')}   // 紅燈籠
+  if(W.type==='med'&&!halt)for(let i=0;i<5;i++){B(6+i*7,6,1,2,'#6b4a2a');B(5+i*7,8,3,4,i%2?'#5a7a3a':'#7a8a4a')}   // 簷下曬藥草
+  // 煙囪與煙
+  if(W.type==='food'||W.type==='ware'){
+    const cy=lv>=3?-17:-7;B(32,cy,4,6,'#5a5550');B(31,cy,6,1,'#3a3633');
+    if(!halt&&Math.random()<dt/(W.type==='food'?220:300)){YARD.wsSmoke=YARD.wsSmoke||[];YARD.wsSmoke.push({x:x+34,y:y+cy-1,r:1.5,a:W.type==='food'?0.7:0.55,w:W.type==='food'})}
+  }
+  // 失火後兩旬內：焦痕與煙
+  if(W.fireT!=null&&G.turn-W.fireT<=1){c.fillStyle='#2a201899';c.fillRect(x+5,y+10,9,8);c.fillRect(x+28,y+4,9,10);c.fillRect(x+16,y-2,12,3);
+    if(Math.random()<dt/260){YARD.wsSmoke=YARD.wsSmoke||[];YARD.wsSmoke.push({x:x+20+Math.random()*8,y:y-4,r:2,a:0.55,w:false})}}
+  YARD.wsSmoke=(YARD.wsSmoke||[]).filter(s=>s.a>0&&s.y>-10);
+  YARD.wsSmoke.forEach(s=>{s.y-=8*dt/1000;s.x+=Math.sin(now/600+s.r)*0.12+0.04;s.r+=1.4*dt/1000;s.a-=(s.w?0.2:0.12)*dt/1000;
+    c.fillStyle=(s.w?'rgba(250,248,240,':'rgba(96,92,88,')+Math.max(0,s.a).toFixed(2)+')';c.fillRect(Math.round(s.x-s.r),Math.round(s.y-s.r),Math.round(s.r*2),Math.round(s.r*2))});
+}
+/** 客人：上一旬賣出幾件決定多常有人上門（最多三位在院子裡）；祭典當旬門口排三四位。 */
+const WS_CUST=[{cloth:'#7a6a5a',cloth2:'#e8dcc4'},{cloth:'#5a6b7a',cloth2:'#efe3c8'},{cloth:'#8a5a5a',cloth2:'#e8dcc4',woman:true},{cloth:'#6a7a5a',cloth2:'#efe3c8',woman:true},{cloth:'#4a4a5a',cloth2:'#d8cfb8'}];
+function wsScenePeople(now,dt){
+  const W=G.ws,out=[],L=W.last||{},door=WS_X+18;
+  YARD.wsc=YARD.wsc||[];
+  if(W.halt){YARD.wsc=[];return out}
+  const fest=typeof festScene==='function'&&festScene();
+  if(fest){if(YARD.wscT!==G.turn){YARD.wscT=G.turn;YARD.wsq=[0,1,2,3].map(i=>({x:door+4+i*9,y:113+(i%2),v:i}))}
+    YARD.wsq.forEach(q=>out.push({y:q.y,draw:c=>drawPerson(c,q.x,q.y,Object.assign({frame:0,moving:false,faceLeft:true,pose:'look',pt:now,variant:q.v},WS_CUST[q.v%WS_CUST.length]))}));}
+  else{
+    const sold=L.sold||0,want=sold<=0?0:sold<=10?1:sold<=30?2:3;
+    if(want>0&&YARD.wsc.length<want&&now>=(YARD.wscNext||0)){
+      const v=Math.floor(Math.random()*WS_CUST.length),lane=132+Math.random()*16;
+      YARD.wsc.push({pts:[[336,lane],[door+Math.random()*8-4,lane],[door+Math.random()*6-3,114],[door,lane],[336,lane]],seg:0,x:336,y:lane,dir:-1,wait:0,frame:0,ft:0,v,carry:false});
+      YARD.wscNext=now+(9000+Math.random()*7000)/Math.max(1,want);
+    }
+    YARD.wsc.forEach(s=>{
+      if(s.wait>0){s.wait-=dt;if(s.wait<=0)s.carry=true;return}
+      const [tx,ty]=s.pts[s.seg+1]||s.pts[s.seg],dx=tx-s.x,dy=ty-s.y,d=Math.hypot(dx,dy),v=20*dt/1000;
+      if(d<=v){s.x=tx;s.y=ty;s.seg++;if(s.seg===2)s.wait=1600;if(s.seg>=s.pts.length-1)s.done=true;return}
+      s.x+=dx/d*v;s.y+=dy/d*v;if(Math.abs(dx)>0.5)s.dir=dx>0?1:-1;s.ft+=dt;if(s.ft>160){s.ft=0;s.frame++}
+    });
+    YARD.wsc=YARD.wsc.filter(s=>!s.done);
+    YARD.wsc.forEach(s=>out.push({y:s.y,draw:c=>{const mv=!(s.wait>0);drawPerson(c,s.x,s.y,Object.assign({frame:mv?s.frame:0,moving:mv,faceLeft:s.dir<0,pose:mv?'':'look',pt:now,variant:s.v},WS_CUST[s.v%WS_CUST.length]));
+      if(s.carry){const bx=Math.round(s.x)+(s.dir<0?-4:2),by=Math.round(s.y)-9;R_(c,bx,by,4,3,'#c9a46a');R_(c,bx+1,by,2,1,'#9b2c3a')}}}));   // 買到的小包
+  }
+  if((W.disp||0)>0){const t=(now/2200)%2,xx=WS_X-10+(t<1?t:2-t)*14;out.push({y:116,draw:c=>{drawPerson(c,xx,116,Object.assign({frame:Math.floor(now/160),moving:true,faceLeft:t>=1,pt:now},RANK_LOOK.clerk));R_(c,Math.round(xx)-3,105,6,4,'#b08a52');R_(c,Math.round(xx)-3,106,6,1,'#7a5a32')}})}   // 派來趕工的手代搬貨
+  return out;
+}
+/** 工房開張、擴建或停擺時，夫人、孩子、店頭重新找位置（不必等走完原本的路）。 */
+{const _s=sceneSync;sceneSync=function(force){
+  const k=typeof wsOn==='function'&&G&&wsOn()?G.ws.lv+(G.ws.halt?'h':''):'';
+  const r=_s.apply(this,arguments);
+  if(SCENE.wsK!==k){SCENE.wsK=k;SCENE.ents.forEach(e=>{if(e.id==='wife'||e.kind==='kid'||e.rank===WSHAND||e.kind==='proto'){e.tx=0;e.ty=0;e.wait=Math.min(e.wait||0,300)}})}
+  return r}}
 
 'use strict';
 /* ★檔案總覽：主介面（首頁、大盤、商路）
@@ -9810,7 +10129,7 @@ function personBlock(cid,ctx){
   const c=CH(cid),n=npc(cid),r=R(cid),isOff=n&&n.pos,out=ctx==='out';if(!out)autoIntro(cid);   // out：外城出遊面板的外城友人卡（31_trips.js〔outfriend〕）
   /* 知名度不足（含介紹人 +1 階）而見不到的人：半透明、不可點選 */
   const gm=ctx==='gm',away=!gm&&awayNow(n),lockNeed=meetTierNeed(cid),snub=!gm&&snubbed(cid),locked=!gm&&(away||snub||!r.bond&&lockNeed>fameTier()+((G.introId&&introOf(G.introId))?1:0));   // gm：公會長選舉的拉票名單（例會上同業都在座，不看門檻）
-  let h='<div class="card'+(locked?' locked':'')+'" data-cid="'+cid+'">'+portraitBtn(cid,56)+(away?UT('ppl.h',{a:tourNext(n)}):snub?UT('ppl.h.2'):locked?'<div class="tiny" style="color:#b3261e">🔒 '+(isOff?UT('ppl.h.3'):UT('ppl.h.4'))+'</div>':'')+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+(ROLE_LABEL[n?n.role:roleOf(c)]||'')+'</span>'+kakeTag(cid)+(empRole(cid)?'<span class="tag red">'+rankName(empRole(cid))+'</span>':'');
+  let h='<div class="card'+(locked?' locked':'')+'" data-cid="'+cid+'">'+portraitBtn(cid,56)+(away?UT('ppl.h',{a:tourNext(n)}):snub?UT('ppl.h.2'):locked?'<div class="tiny" style="color:#b3261e">🔒 '+(isOff?UT('ppl.h.3'):UT('ppl.h.4'))+'</div>':'')+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+((n?npcRoleLabel(n):(ROLE_LABEL[roleOf(c)]||'')))+'</span>'+kakeTag(cid)+(empRole(cid)?'<span class="tag red">'+rankName(empRole(cid))+'</span>':'');
   if(isOff)h+='<span class="tag '+COURTS[n.pos.court].cls+'">'+COURTS[n.pos.court].name+'</span><span class="tag clk" data-act="posInfo" data-id="'+n.pos.posId+'">'+esc(posTitle(n))+' ⓘ</span><span class="tag gold">'+esc(rankLabel(n).split(/[\u30FB\u00B7]/)[0])+'</span>';
   h+='</div></div>';
   if(out)h+=outWhereLine(cid);                       // 外城友人：住在哪個地區、哪座城
@@ -10052,15 +10371,18 @@ function renderNotes(){
   if(f==='emp')list=G.emps.filter(e=>e.cid&&CH(e.cid)).map(e=>({id:e.cid,c:CH(e.cid),n:npc(e.cid),r:R(e.cid)}));
   list=list.filter(x=>{
     if(f==='emp')return !q||x.c.name.includes(q)||(empRole(x.id)?rankName(empRole(x.id)):'').includes(q);
-    if(q&&!(x.c.name.includes(q)||(x.n&&(ROLE_LABEL[x.n.role]||'').includes(q))))return false;
+    if(q&&!(x.c.name.includes(q)||(x.n&&npcRoleLabel(x.n).includes(q))))return false;
     const role=x.n?x.n.role:roleOf(x.c);
     if(f==='out')return isOutFriend(x.id);            // 外城友人（31_trips.js〔outfriend〕）
-    if(f==='all')return true;if(f==='other')return !['official','rival','manager','guest','broker','smuggler','oiran'].includes(role);return role===f;
+    if(f==='all')return true;if(f==='other')return !['official','rival','manager','guest','broker','smuggler','oiran'].includes(role);
+    if(f==='guest'&&UI.s.notesG&&x.n&&guestTrade(x.n)!==UI.s.notesG)return false;   // 旅商再依行當篩（第四百二十六節）
+    return role===f;
   }).sort((a,b)=>b.r.aff-a.r.aff);
   const overdue=G.known.filter(noteSeen).some(id=>R(id).promises.some(p=>!p.done&&G.turn>p.due));
   let h='<div class="pixel-box" style="padding:8px">'+UT('ppl.h.13',{a:notesTabsHtml(),b:G.known.filter(id=>CH(id)&&noteSeen(id)).length,c:G.world.sampleSize})+'</span></div>';
   h+=UT('ppl.renderNotes',{a:esc(UI.s.notesQ)})+'"></div>';
   h+='<div>'+NOTE_FILTERS.map(([k,n])=>'<span class="pill '+(f===k?'on':'')+'" data-act="nf" data-k="'+k+'">'+n+'</span>').join('')+'</div>';
+  if(f==='guest')h+='<div>'+[''].concat(GTRADES).map(k=>'<span class="pill '+((UI.s.notesG||'')===k?'on':'')+'" data-act="ngt" data-k="'+k+'">'+(k?NM('gtrade',k):UT('opt.ngt_all'))+'</span>').join('')+'</div>';
   if(overdue)h+=UT('ppl.renderNotes.2');
   const apps=f==='emp'?G.emps.filter(e=>!e.cid&&(!q||e.name.includes(q)||rankName(e.rank).includes(q))):[];
   const appH=apps.map(e=>'<div class="card emp-card"><div class="row"><div><b>'+esc(e.name)+'</b> <span class="tag red">'+UT('ppl.appH',{a:rankName(e.rank),b:e.wage,c:G.turn-e.since,d:ratingStars(e.stats)})+'</div></div>').join('');
@@ -10071,7 +10393,7 @@ function renderNotes(){
 function noteCard({id,c,n,r},pop){
   const open=pop||UI.s.openNote===id,dead=c.death_year<G.year,role=n?n.role:roleOf(c);
   const od=r.promises.some(p=>!p.done&&G.turn>p.due);
-  let h='<div class="card '+(od?'warn':'')+'"'+(pop?'':' data-act="noteOpen" style="cursor:pointer"')+' data-cid="'+id+'">'+portraitHtml(id,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+(ROLE_LABEL[role]||'')+'</span>'+(empRole(id)?'<span class="tag red">'+rankName(empRole(id))+'</span>':'')+(n&&n.pos?'<span class="tag navy clk" data-act="posInfo" data-id="'+n.pos.posId+'">'+esc(posTitle(n))+' ⓘ</span>':'')+(dead?UT('ppl.h.14'):'')+'</div></div>';
+  let h='<div class="card '+(od?'warn':'')+'"'+(pop?'':' data-act="noteOpen" style="cursor:pointer"')+' data-cid="'+id+'">'+portraitHtml(id,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+(n?npcRoleLabel(n):(ROLE_LABEL[role]||''))+'</span>'+(empRole(id)?'<span class="tag red">'+rankName(empRole(id))+'</span>':'')+(n&&n.pos?'<span class="tag navy clk" data-act="posInfo" data-id="'+n.pos.posId+'">'+esc(posTitle(n))+' ⓘ</span>':'')+(dead?UT('ppl.h.14'):'')+'</div></div>';
   h+='<div class="row tiny" style="margin-top:2px"><span>'+(r.bond?UT('ppl.noteCard',{a:affCls(r.aff)})+'">'+affWord(r.aff)+'</span>':UT('ppl.noteCard.2'))+'</span>'+(od?UT('ppl.noteCard.3'):'')+'</div>';
   if(!open)return h+'</div>';
   const lv=noteLevel(r);
@@ -10118,6 +10440,7 @@ ACT.personInfo=el=>{
 ACT.noteOpen=el=>{UI.s.openNote=UI.s.openNote===el.dataset.cid?null:el.dataset.cid;renderNotes();sfx.tap()};
 /** 切換筆記分類。 */
 ACT.nf=el=>{UI.s.notesF=el.dataset.k;renderNotes()};
+ACT.ngt=el=>{UI.s.notesG=el.dataset.k||'';renderNotes()};
 /** 儲存自訂備註。 */
 CHG.noteText=el=>{R(el.dataset.cid).note=el.value.slice(0,200);save()};
 document.addEventListener('input',e=>{if(e.target.id==='notes-q'){UI.s.notesQ=e.target.value;const p=e.target.selectionStart;renderNotes();const n=$('#notes-q');n.focus();n.setSelectionRange(p,p)}});
@@ -10146,9 +10469,9 @@ function renderEstate(){
   h+=UT('ppl.renderEstate.13');
   // 夥計
   h+=UT('ppl.renderEstate.14');
-  const tbShow=TBANTO.filter(k=>slotCap(k)>0||G.emps.some(e=>e.rank===k));   // 運輸番頭：人別帳五級起才列（第三百六十七節）
+  const tbShow=TBANTO.concat([WSHAND]).filter(k=>slotCap(k)>0||G.emps.some(e=>e.rank===k));   // 運輸番頭：人別帳五級起才列（第三百六十七節）；店頭：有工房才列
   h+='<div class="notice tiny">'+RANKS.concat(tbShow,['guard']).map(k=>'• <b>'+UT('ppl.renderEstate.15',{a:rankName(k),b:DUTY_DESC[k]})).join('<br>')+'</div>';
-  h+=['guard','chief','banto'].concat(TBANTO,['clerk','apprentice']).map(rk=>{
+  h+=['guard','chief','banto'].concat(TBANTO,['clerk',WSHAND,'apprentice']).map(rk=>{
     const ls=G.emps.filter(e=>e.rank===rk);
     return ls.map(e=>{
       if(e.flag&&!e.caught)e.caught=e.flag;                                  // 舊存檔：已查出的私吞改為待處置
@@ -10162,11 +10485,11 @@ function renderEstate(){
   // 家族
   h+=UT('ppl.renderEstate.21');
   if(!sp)h+=UT('ppl.renderEstate.22',{a:UT('btn.marryOpen')})+'</button></div></div>';
-  else h+=UT('ppl.renderEstate.23',{a:esc(sp.name)})+'</b><div class="tiny muted">'+NM('marryKind',sp.kind)+'</div></div>';
+  else h+=UT('ppl.renderEstate.23',{a:esc(sp.name),p:portraitWife(sp,48)})+'</b><div class="tiny muted">'+NM('marryKind',sp.kind)+'</div>'+wsEstateHtml()+'</div>';   // 工房（35_late_game.js〔workshop〕）
   h+=(G.family.conc||[]).map(x=>'<div class="card" style="display:flow-root">'+UT('ppl.renderEstate.24',{a:portraitHtml(x.cid,48),b:esc(x.name)})).join('');
   h+=kids.map(k=>{
     const a=kidAge(k);
-    return '<div class="card '+(k.prodigal?'warn':'')+'"><div class="row"><div><b>'+UT('ppl.renderEstate.30',{a:k.gender==='m'?'👦':'👧',b:esc(k.name),c:kidStage(a),d:k.prodigal?UT('ppl.renderEstate.25'):''})+'<div class="tiny muted">'+(k.revealed?UT('ppl.renderEstate.26',{a:statName(top3Of(k.stats)[0])})+'</b>':UT('ppl.renderEstate.27'))+(k.path?UT('ppl.renderEstate.28',{a:PATHS[k.path].name}):'')+'</div></div></div>'+(a>=8&&!k.prodigal?'<div style="margin-top:3px">'+Object.entries(PATHS).map(([p,P])=>'<span class="pill '+(k.path===p?'on':'')+'" data-act="kidPath" data-id="'+k.id+'" data-p="'+p+'">'+UT('ppl.renderEstate.29',{a:P.name,b:P.cost})).join('')+'</div>':'')+(k.prodigal?'<div style="margin-top:3px"><button class="pixel-btn btn-sm" data-act="kidPay" data-id="'+k.id+'" data-m="pay">'+UT('btn.kidDebt',{c:costBtn('kidDebt')})+'</button> <button class="pixel-btn btn-sm btn-red" data-act="kidPay" data-id="'+k.id+'" data-m="out">'+UT('btn.kidPay')+'</button></div>':'')+'</div>';
+    return '<div class="card '+(k.prodigal?'warn':'')+'"><div class="row"><div><b>'+UT('ppl.renderEstate.30',{a:k.gender==='m'?'👦':'👧',b:esc(k.name),c:kidStage(a),d:k.prodigal?UT('ppl.renderEstate.25'):''})+'<div class="tiny muted">'+(k.revealed?UT('ppl.renderEstate.26',{a:statName(top3Of(k.stats)[0])})+'</b>':UT('ppl.renderEstate.27'))+(k.path?UT('ppl.renderEstate.28',{a:PATHS[k.path].name}):'')+'</div></div></div>'+(a>=8&&!k.prodigal?'<div style="margin-top:3px">'+Object.entries(PATHS).filter(([p])=>p!=='home'||wsOn()).map(([p,P])=>'<span class="pill '+(k.path===p?'on':'')+'" data-act="kidPath" data-id="'+k.id+'" data-p="'+p+'">'+UT('ppl.renderEstate.29',{a:P.name,b:P.cost})).join('')+'</div>':'')+(k.prodigal?'<div style="margin-top:3px"><button class="pixel-btn btn-sm" data-act="kidPay" data-id="'+k.id+'" data-m="pay">'+UT('btn.kidDebt',{c:costBtn('kidDebt')})+'</button> <button class="pixel-btn btn-sm btn-red" data-act="kidPay" data-id="'+k.id+'" data-m="out">'+UT('btn.kidPay')+'</button></div>':'')+'</div>';
   }).join('');
   // 隱居
   h+=UT('ppl.renderEstate.31',{a:UT('btn.retire')})+'</button></div>';
@@ -10471,7 +10794,7 @@ function rollAmbush(){
 
 /** 把一或多旬的報告彙整成 {rev, ship[], costs{}, skim, fame, net, other}。 */
 function mergeReports(reps){
-  const T={guildDiv:0,windfall:0,branch:0,honjin:0,kakeDep:0,kakeFin:0,buy:{},voy:[],market:[],goods:[],rev:0,ship:{},cost:{wages:0,guards:0,wh:0,fam:0,interest:0,hold:0},publicSpend:{},skim:0,fame:0,net:0,short:[],squeeze:[]};
+  const T={wsRev:0,guildDiv:0,windfall:0,branch:0,honjin:0,kakeDep:0,kakeFin:0,buy:{},voy:[],market:[],goods:[],rev:0,ship:{},cost:{wages:0,guards:0,wh:0,fam:0,interest:0,hold:0},publicSpend:{},skim:0,fame:0,net:0,short:[],squeeze:[]};
   reps.forEach(r=>{
     if(!r)return;
     (r.voy||[]).forEach(v=>T.voy.push(v));
@@ -10479,7 +10802,7 @@ function mergeReports(reps){
     (r.ship||[]).forEach(x=>{const o=rs[x.n]||(rs[x.n]={q:0,rev:0});o.q+=x.q;o.rev+=x.rev});
     (r.market||[]).forEach(x=>{const m=Object.assign({date},x),s=rs[x.n]||{q:0,rev:0},b=(r.buy&&r.buy[x.n])||{q:0,cost:0};T.market.push(m);T.goods.push(Object.assign({sq:s.q,rev:s.rev,bq:b.q,cost:b.cost},m))});
     Object.keys(rs).concat(Object.keys(r.buy||{})).filter((n,i,a)=>a.indexOf(n)===i&&!(r.market||[]).some(x=>x.n===n)).forEach(n=>{const s=rs[n]||{q:0,rev:0},b=(r.buy&&r.buy[n])||{q:0,cost:0};T.goods.push({date,n,sq:s.q,rev:s.rev,bq:b.q,cost:b.cost})});
-    T.rev+=r.rev||0;T.guildDiv+=r.guildDiv||0;T.windfall+=r.windfall||0;T.branch+=r.branch||0;T.honjin+=r.honjin||0;T.kakeDep+=r.kakeDep||0;T.kakeFin+=r.kakeFin||0;
+    T.rev+=r.rev||0;T.wsRev+=r.wsRev||0;T.guildDiv+=r.guildDiv||0;T.windfall+=r.windfall||0;T.branch+=r.branch||0;T.honjin+=r.honjin||0;T.kakeDep+=r.kakeDep||0;T.kakeFin+=r.kakeFin||0;
     Object.entries(r.buy||{}).forEach(([k,x])=>{const o=T.buy[k]||(T.buy[k]={q:0,cost:0});o.q+=x.q;o.cost+=x.cost});T.skim+=r.skim||0;T.fame+=r.fame||0;if(r.fameGate)T.fameGate=true;T.net+=r.net||0;
     (r.ship||[]).forEach(x=>{const o=T.ship[x.n]||(T.ship[x.n]={q:0,rev:0});o.q+=x.q;o.rev+=x.rev});
     Object.keys(T.cost).forEach(k=>T.cost[k]+=(r.cost&&r.cost[k])||0);
@@ -10521,11 +10844,11 @@ function showTurnReport(reps,logs,n,kind){
   const exp=costs.reduce((a,x)=>a+x[2],0);
   const voyBack=T.voy.reduce((a,v)=>a+(v.back||0),0);         // 委託採買歸來退回的委託金餘額
   const buyTotal=Object.values(T.buy).reduce((a,x)=>a+x.cost,0);                 // 大盤進貨（推進時下單）
-  const other=T.net-(T.rev-exp-publicSpendTotal-T.skim-buyTotal)-voyBack-T.guildDiv-T.windfall-T.branch-T.honjin-T.kakeDep-T.kakeFin;      // 其餘雜項：員工私吞、罰款、事件等
-  const inc=T.rev+voyBack+T.guildDiv+T.windfall+T.branch+T.honjin+T.kakeDep+T.kakeFin+Math.max(0,other),outl=exp+publicSpendTotal+buyTotal+T.skim+Math.max(0,-other);
+  const other=T.net-(T.rev-exp-publicSpendTotal-T.skim-buyTotal)-voyBack-T.guildDiv-T.windfall-T.branch-T.honjin-T.kakeDep-T.kakeFin-T.wsRev;      // 其餘雜項：員工私吞、罰款、事件等
+  const inc=T.rev+T.wsRev+voyBack+T.guildDiv+T.windfall+T.branch+T.honjin+T.kakeDep+T.kakeFin+Math.max(0,other),outl=exp+publicSpendTotal+buyTotal+T.skim+Math.max(0,-other);
   const tot=Math.max(1,inc+outl),pi=Math.round(inc/tot*100);
   if(!kind&&G&&!G.ended)recRep(T.net,inc,outl,n);       // 商號紀錄（30_life.js〔record〕）；重開舊旬報同一旬不重記
-  const max=Math.max(1,voyBack,T.guildDiv,T.windfall,T.branch,T.honjin,T.kakeDep,T.kakeFin,...costs.map(x=>x[2]),...publicSpend.map(x=>x[1]),T.skim,Math.abs(other));
+  const max=Math.max(1,T.wsRev,voyBack,T.guildDiv,T.windfall,T.branch,T.honjin,T.kakeDep,T.kakeFin,...costs.map(x=>x[2]),...publicSpend.map(x=>x[1]),T.skim,Math.abs(other));
   let h='<div class="rp">';
   h+='<div class="rp-hero '+(T.net>=0?'up':'down')+'"><div class="rp-date">'+(n>1?UT('rep.showTurnReport',{a:n}):kind==='open'?UT('rep.showTurnReport.2'):kind==='recent'?UT('rep.showTurnReport.3'):'')+dateStr()+'</div><div class="rp-net">'+UT('rep.showTurnReport.4',{a:T.net>0?'▲ ':T.net<0?'▼ ':'',b:sgn(T.net),c:fmt(G.silver)});
   h+=raidCard();
@@ -10536,6 +10859,7 @@ function showTurnReport(reps,logs,n,kind){
   if(T.windfall>0)h+=repRow('💰',UT('rep.showTurnReport.9'),T.windfall,max,'in');
   if(T.branch>0)h+=repRow('🏮',UT('rep.branch'),T.branch,max,'in');
   if(T.honjin>0)h+=repRow('🏯',UT('rep.honjin'),T.honjin,max,'in');
+  if(T.wsRev>0)h+=repRow('🏺',UT('rep.ws'),T.wsRev,max,'in');   // 工房店頭的營業額（35_late_game.js〔workshop〕）
   if(T.kakeDep>0)h+=repRow('📦',UT('rep.kakeDep'),T.kakeDep,max,'in');
   if(T.kakeFin>0)h+=repRow('📦',UT('rep.kakeFin'),T.kakeFin,max,'in');
   if(other>0)h+=repRow('✨',UT('rep.showTurnReport.10'),other,max,'in');
@@ -10667,7 +10991,7 @@ const ENC_WHY=Ls('enc.why');                                   // 台詞在 03_l
 function showEncounter(enc,cont){
   ENC={cid:enc.cid,cont};
   const n=npc(enc.cid),c=CH(enc.cid),r=R(enc.cid),known=!!r.bond;
-  const role=n.pos?posTitle(n):(ROLE_LABEL[n.role]||'');
+  const role=n.pos?posTitle(n):npcRoleLabel(n);
   const h='<div class="card warn" style="display:flow-root">'+portraitHtml(enc.cid,56)+'<div><b style="font-size:17px">'+esc(c.name)+'</b> <span class="tag gray">'+esc(role)+'</span> '+(known?UT('enc.h'):UT('enc.h.2'))+'</div>'
    +'<div class="small" style="margin:6px 0">'+esc(TX('enc.ask',{why:ENC_WHY[Math.floor(rnd()*ENC_WHY.length)],cost:ENC_COST}))+'</div>'
    +'<div class="grid2"><button class="pixel-btn btn-gold btn-sm" data-act="encGive">'+UT('btn.encGive',{c:costBtn('encounter')})+'</button><button class="pixel-btn btn-sm" data-act="encNo">'+UT('btn.encNo')+'</button></div></div>';
@@ -10984,9 +11308,9 @@ const confessP=loyal=>clamp(ODDS.confess.base-loyal/ODDS.confess.loyalDiv,ODDS.c
  * - 點畫面中的人：閒聊／店員流言／外人流言（免費探聽性向），同一人一旬最多兩種內容。 */
 /* ======================= duties 店員職能 ======================= */
 /** 各職位的職能一句話。 */
-const DUTY_DESC={};RANKS.concat(SPECIAL,TBANTO).forEach(k=>DUTY_DESC[k]=UT('duty.'+k));   // 說明文字在 04_ui_text.js（duty.*）
-const nEmp=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)).length;   // 關押中的店員不算（27_staff.js〔staffevents〕）
-const empsOf=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e));
+const DUTY_DESC={};RANKS.concat(SPECIAL,TBANTO,[WSHAND]).forEach(k=>DUTY_DESC[k]=UT('duty.'+k));   // 說明文字在 04_ui_text.js（duty.*）
+const nEmp=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn).length;   // 關押中的店員不算（27_staff.js〔staffevents〕）；派去工房趕工的手代這一旬不算（第四百二十三節）
+const empsOf=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn);
 const avgSt=(rk,k)=>{const l=empsOf(rk);return l.length?l.reduce((a,e)=>a+statsOfEmp(e)[k],0)/l.length:50};
 /** 經營好手臨時打工（請託）：開口那一旬的結算裡，以他的商才算三名番頭的加成（進貨上限、進貨價；不算手代，第三百六十五節）；回傳商才，不在打工中回傳 null。 */
 const tempHelp=()=>G.tempHelp&&G.tempHelp.turn===G.turn?G.tempHelp.cs:null;
@@ -11157,7 +11481,7 @@ function chatFor(ent){
 function openChat(ent){
   const c=chatFor(ent),e=chatSelf(ent);
   const who=e?UT('duty2.who',{a:rankName(e.rank),b:e.name}):ent.label;
-  let h='<div style="display:flow-root">'+(e?portraitEmp(e,56):'')+'<div class="tiny muted">'+esc(c.kind)+'</div><div style="margin-top:4px">'+esc(c.text)+'</div></div>';
+  let h='<div style="display:flow-root">'+(e?portraitEmp(e,56):ent.id==='wife'&&G.family.spouse?portraitWife(G.family.spouse,56):'')+'<div class="tiny muted">'+esc(c.kind)+'</div><div style="margin-top:4px">'+esc(c.text)+'</div></div>';
   if(c.cid)h+=UT('duty2.openChat',{a:esc(nameOf(c.cid))});
   if(c.rumorEmp){const x=G.emps.find(y=>y.id===c.rumorEmp);if(x){if(G.chat.turn===G.turn&&!hasRumor(x))x.rumorUntil=G.turn+STAFF.rumorTurns;h+='<div class="notice tiny" style="margin-top:6px">'+esc(MSG('audit.heard',{name:x.name,rank:rankName(x.rank)}))+'</div>'}}
   UI.showInfo(who,h);
@@ -12171,7 +12495,7 @@ ACT.feast=()=>{
       if(!r.bond){r.bond={mult:0.8,label:UT('flower.feast'),introId:null};r.met=true;r.seen=true;if(!r.fameGot){r.fameGot=true;addFame(n.pos?0.8:0.4)}}
       addKnown(n.cid);setAff(r,clamp(r.aff+gain,0,100));logRel(n.cid,UT('flower.feast.2',{a:gain}));
       const lk=n.role==='official'?'flower.thanksOfficial':'flower.thanksMerchant';
-      h+='<div class="card" style="display:flow-root">'+portraitHtml(n.cid,40)+'<b>'+esc(nameOf(n.cid))+'</b> <span class="tag gray">'+UT('flower.feast.3',{a:esc(ROLE_LABEL[n.role]||''),b:gain,c:esc(TX(lk))});
+      h+='<div class="card" style="display:flow-root">'+portraitHtml(n.cid,40)+'<b>'+esc(nameOf(n.cid))+'</b> <span class="tag gray">'+UT('flower.feast.3',{a:escnpcRoleLabel(n),b:gain,c:esc(TX(lk))});
     });
     if(note)h+='<div class="tiny" style="color:#b3261e">'+esc(note)+'</div>';
     sfx.gift();UI.showInfo(UT('flower.feast.4',{a:guests.length}),h);UI.render();refreshSheet();
@@ -12459,6 +12783,7 @@ const WIKI_GUIDE=[
   [UT('wiki.WIKI_GUIDE.19'),UT('wiki.WIKI_GUIDE.20')],
   [UT('wiki.WIKI_GUIDE.21'),UT('wiki.WIKI_GUIDE.22')],
   [UT('wiki.g.big'),UT('wiki.g.big.b')],
+  [UT('wiki.g.ws'),UT('wiki.g.ws.b')],   // 工房（第四百二十三節）
   [UT('wiki.g.move'),UT('wiki.g.move.b')],
   [UT('wiki.WIKI_GUIDE.23'),UT('wiki.WIKI_GUIDE.24')],
   [UT('wiki.WIKI_GUIDE.25'),UT('wiki.WIKI_GUIDE.26')]
@@ -13003,7 +13328,7 @@ function faceEventCard(e){
     pt=portraitEmp(b,56);name=b.name;tag=rankName(b.rank);
   }else{
     const n=npc(e.cid),c=CH(e.cid);if(!n||!c)return null;
-    pt=portraitHtml(e.cid,56);name=c.name;tag=n.pos?posTitle(n):(ROLE_LABEL[n.role]||UT('face.faceEventCard'));
+    pt=portraitHtml(e.cid,56);name=c.name;tag=n.pos?posTitle(n):(npcRoleLabel(n)||UT('face.faceEventCard'));
   }
   if(e.type==='windfall'){
     line=UT('face.faceEventCard.2',{a:fmt(e.amt)});effect=UT('face.faceEventCard.3',{a:fmt(e.amt)});
@@ -13100,6 +13425,7 @@ function slotCap(rank){
   if(rank==='courier')return LIC.horse.caps[licLv('horse')];
   if(rank==='guard')return LIC.guard.caps[licLv('guard')];
   if(TBANTO.includes(rank))return LIC.staff.caps[licLv('staff')][rank]||0;   // 運輸番頭：五級起才有
+  if(rank===WSHAND)return wsShopCap();                    // 店頭：照工房等級（35_late_game.js〔workshop〕）
   return LIC.staff.caps[licLv('staff')][rank]||1;
 }
 /** 人別帳的運輸番頭名額文字（沒有就空字串）；key＝lic.tbGrant 或 lic.tbCard。 */
@@ -13477,7 +13803,7 @@ ACT.reqAsk=el=>{
  *    不足時以交情最高的熟人補到 2～3 人）。坐不滿的坐墊留空。
  *  - 效果：宴席費每人 5 兩（現款）；出席友人好感 +2、出席店員好感 +3。主角遠島中則停辦。 */
 const PARTY_SEATS=30,PARTY_FEE=5,PARTY_FRIEND_AFF=80,PARTY_GAIN={friend:2,staff:3};
-const PARTY_EMP_SEAT={chief:8800,banto:8400,landBanto:8300,seaBanto:8300,captain:8000,courier:7900,guard:7800,clerk:7600,apprentice:7200};
+const PARTY_EMP_SEAT={chief:8800,banto:8400,landBanto:8300,seaBanto:8300,captain:8000,courier:7900,guard:7800,clerk:7600,shopHand:7500,apprentice:7200};
 /** 忘年會座次：家人居前，其次是高位官員與核心員工，其他熟人依好感排列。 */
 function partySeatImportance(a){
   if(a.kind==='wife')return 10000;
@@ -13506,10 +13832,10 @@ function yearEndParty(log){
   G.yearLog=[];G.yearSilver0=G.silver;
   if((G.exile||0)>0||G.ended){const t=NEWS('party.skip');pushNews(t);log.push(t);return}
   const att=[];                                                       // {kind,cid?,empId?,label,look}
-  if(G.family.spouse)att.push({kind:'wife',label:UT('party.yearEndParty',{a:G.family.spouse.name}),look:{cloth:'#c46a8a',cloth2:'#e0b030',woman:true}});
+  if(G.family.spouse){const W=wifeLook(G.family.spouse);att.push({kind:'wife',label:UT('party.yearEndParty',{a:G.family.spouse.name}),look:{cloth:W.cloth,cloth2:W.cloth2,woman:true}})}
   if((G.family.conc||[]).length){const x=pick(G.family.conc);att.push({kind:'conc',cid:x.cid,label:UT('party.yearEndParty.2',{a:x.name}),look:{cloth:'#d46a9a',cloth2:'#f0c040',woman:true}})}
   if(G.family.kids.length){const k=pick(G.family.kids);att.push({kind:'kid',label:UT('party.yearEndParty.3',{a:k.name}),look:{cloth:k.gender==='f'?'#e07a9a':'#5a9bd0',cloth2:'#f4ece1',small:true,noKnot:true}})}
-  const staff=[];[...RANKS,...SPECIAL,...TBANTO].forEach(rk=>{const l=G.emps.filter(e=>e.rank===rk);if(l.length){const e=pick(l);staff.push(e);att.push({kind:'emp',rank:rk,empId:e.id,cid:e.cid||null,label:UT('party.yearEndParty.4',{a:rankName(rk),b:e.name}),look:RANK_LOOK[rk]||RANK_LOOK['clerk']})}});
+  const staff=[];[...RANKS,...SPECIAL,...TBANTO,WSHAND].forEach(rk=>{const l=G.emps.filter(e=>e.rank===rk);if(l.length){const e=pick(l);staff.push(e);att.push({kind:'emp',rank:rk,empId:e.id,cid:e.cid||null,label:UT('party.yearEndParty.4',{a:rankName(rk),b:e.name}),look:RANK_LOOK[rk]||RANK_LOOK['clerk']})}});
   const room=PARTY_SEATS-att.length;
   const ok=cid=>{const n=npc(cid),r=G.rel[cid];return n&&r&&r.bond&&alive(cid)&&n.cityId===G.cityId&&!(touring(n)&&!tourHere(n,12))&&!isEnemy(cid)&&!G.emps.some(e=>e.cid===cid)&&n.role!=='oiran'};
   let friends=shuffle(Object.keys(G.rel).filter(cid=>ok(cid)&&G.rel[cid].aff>=PARTY_FRIEND_AFF)).filter(()=>chance(0.85)).slice(0,room);
@@ -13890,7 +14216,8 @@ const VO_WORDS={
 /** 道謝的母音序列（收到零用錢），尾音上揚。 */
 const VO_THX={apprentice:'aiao',clerk:'ooie',banto:'aiao',chief:'uo',captain:'oaa',courier:'aiai',guard:'uo',wife:'aiao',conc:'ooie',kidS:'aaa',kidL:'aiao'};
 const VO_STERN=['chief','guard'];
-TBANTO.forEach(k=>{VO_SPK[k]=VO_SPK.banto;VO_WORDS[k]=VO_WORDS.banto;VO_THX[k]=VO_THX.banto});   // 運輸番頭的嗓子比照番頭
+TBANTO.forEach(k=>{VO_SPK[k]=VO_SPK.banto;VO_WORDS[k]=VO_WORDS.banto;VO_THX[k]=VO_THX.banto});
+VO_SPK[WSHAND]=VO_SPK.clerk;VO_WORDS[WSHAND]=VO_WORDS.clerk;VO_THX[WSHAND]=VO_THX.clerk;   // 店頭的嗓子比照手代   // 運輸番頭的嗓子比照番頭
 function voSeedR(seed){let x=0;for(const c of String(seed))x=(x*31+c.charCodeAt(0))>>>0;return()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 /** 某人的嗓子：role 決定類別，seed 決定個人差異；female 時音高與口腔改用女聲。 */
 function voVoice(role,seed,female){
@@ -15150,6 +15477,7 @@ function migrateSave(){
   if(!G)return;
   migrateKeys();                                    // 0.7 以前：中文鍵換成代號
   migrateStapleUnit();                              // 必需品換成新的遊戲單位（第二百七十四節）
+  if(G.world)ensureGuestTrades(G.cityId);           // 舊檔沒有旅商行當：本城補上（第四百二十六節）
   G.flags=G.flags||{};
   Object.values((G.world&&G.world.npcs)||{}).forEach(n=>{if(n.hiredBy){n.hired=false;delete n.hiredBy}});   // 舊版「另謀高就被同業聘走」的人放回人才池
   sanitizeIntros();                                 // 介紹人名單：去掉已不能當介紹人的人
@@ -15767,6 +16095,8 @@ const reTargets=e=>{
   if(e.rank==='captain')L.push('seaBanto');
   if(e.rank==='courier')L.push('landBanto');
   if(TBANTO.includes(e.rank))L=['banto'];
+  if(e.rank==='clerk'&&wsShopCap()>0)L.push(WSHAND);   // 手代可改派去工房當店頭（第四百二十三節）
+  if(e.rank===WSHAND)L=['clerk'];
   return L;
 };
 /** 有沒有自己的船。 */
@@ -15859,7 +16189,7 @@ function enlistFitRanks(cid){
   return RECRUIT_RANKS.filter(rk=>T[rk]&&Object.entries(T[rk]).every(([k,v])=>(s[k]||0)>=v));
 }
 /** 私宅的延攬區塊：說明＋各有空缺職位的按鈕（大番頭、番頭、手代、船長、飛腳、保鏢）。 */
-const ENLIST_ORDER=['chief','banto','landBanto','seaBanto','clerk','captain','courier','guard'];
+const ENLIST_ORDER=['chief','banto','landBanto','seaBanto','clerk','shopHand','captain','courier','guard'];
 function enlistBlockHtml(){
   const ks=ENLIST_ORDER.filter(slotFree);
   const btn=ks.map(rk=>'<button class="pixel-btn btn-sm" data-act="enlistOpen" data-rk="'+rk+'">'+UT('btn.enlistOpen',{r:rankName(rk)})+'</button>').join(' ');
@@ -15925,6 +16255,7 @@ function roleShiftTick(){
   const from=ENLIST_ROLES.filter(k=>k!==need&&C[k]>B[k]&&pool.some(n=>n.role===k)).sort((a,b)=>(C[b]-B[b])-(C[a]-B[a]))[0];if(!from)return;   // 多出最多的先轉出
   pick(pool.filter(n=>n.role===from)).role=need;
 }
+{const _rs=roleShiftTick;roleShiftTick=function(){const r=_rs.apply(this,arguments);if(isMeetingTurn())ensureGuestTrades(G.cityId);return r}}   // 每季第一旬補人後檢查旅商行當（第四百二十六節）
 /** 另謀高就：本城沒見過面的人才偶爾搬到別的城（不搬會讓該身分低於基本數的人）。 */
 function driftTick(log){
   const D=ODDS.drift,B=ODDS.roleShift.base,cnt=k=>cityNpcs(G.cityId,k).filter(n=>alive(n.cid)&&!n.hired).length;
@@ -16169,7 +16500,8 @@ function swapTick(log){
   const gs=cityNpcs(G.cityId,'guest').filter(n=>alive(n.cid)&&!isEnemy(n.cid));if(!gs.length)return;
   const W=ODDS.swap,n=pick(gs),give=pick(xs),gq=G.xinv[give],gv=gq*COMM_MAP[give].base;
   const own=tradeComms(),useOwn=own.length&&chance(W.own);
-  const pool=useOwn?own:otherComms().filter(c=>!c.luxury&&c.name!==give);if(!pool.length)return;
+  let pool=useOwn?own:otherComms().filter(c=>!c.luxury&&c.name!==give);if(!pool.length)return;
+  if(!useOwn){const ts=GTRADE_SYS[guestTrade(n)]||[],tp=pool.filter(c=>ts.includes(c.sys));if(tp.length&&chance(W.trade))pool=tp}   // 多半拿他行當的貨來換
   const c=pick(pool),getq=Math.max(1,Math.round(gv*(W.ratioMin+rnd()*(W.ratioMax-W.ratioMin))/c.base));
   G.swapOffer={cid:n.cid,give,gq,get:c.name,getq,own:!!useOwn,poor:chance(W.poor),contra:chance(W.contra)?contraLot():null,turn:G.turn};
   queueFaceEvent({type:'swap',cid:n.cid,turn:G.turn});
@@ -16757,7 +17089,7 @@ function escortOffer(k,cont){
   G.escortCD=G.turn+ODDS.escort.cd;                       // 一跳出來就進入冷卻（關掉視窗也不再問）
   ESC_OFFER=Object.assign({k,cont},o);
   const f=o.f,n=npc(f),on=npc(o.o);
-  const h='<div class="card" style="display:flow-root">'+portraitHtml(f,56)+'<div><b style="font-size:17px">'+esc(nameOf(f))+'</b> <span class="tag gray">'+esc(ROLE_LABEL[n.role]||'')+'</span></div>'
+  const h='<div class="card" style="display:flow-root">'+portraitHtml(f,56)+'<div><b style="font-size:17px">'+esc(nameOf(f))+'</b> <span class="tag gray">'+escnpcRoleLabel(n)+'</span></div>'
    +'<div class="small" style="margin:6px 0">'+esc(TX('escort.ask',{o:nameOf(o.o),t:posTitle(on)}))+'</div>'
    +'<div class="grid2"><button class="pixel-btn btn-gold btn-sm" data-act="escortYes">'+UT('btn.escortYes')+'</button><button class="pixel-btn btn-sm" data-act="escortNo">'+UT('btn.escortNo',{a:ODDS.escort.decline})+'</button></div></div>';
   UI.showInfo(UT('escort.title'),h);
@@ -17324,7 +17656,7 @@ function bzColHtml(I,c){
     const me=r.k==='me',fs=BZ_FS[r.i]||'13px';
     h+='<div style="display:flex;align-items:baseline;gap:4px;white-space:nowrap;overflow:hidden;line-height:1.5'+(r.i<3?';margin-bottom:2px':'')+'">'
       +'<span class="tiny muted" style="flex:none">'+UT('bz.tier.'+r.tier)+'</span>'
-      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:'+fs+(r.i<3?';font-weight:bold':'')+(me?';color:#c0281e':'')+'">'+esc(bzWho(r.k))+(r.g?'<span class="tiny muted" style="font-weight:normal">'+UT('bz.guest')+'</span>':'')+'</span>'
+      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:'+fs+(r.i<3?';font-weight:bold':'')+(me?';color:#c0281e':'')+'">'+esc(bzWho(r.k))+(r.g?'<span class="tiny muted" style="font-weight:normal">'+UT('bz.guest',{a:esc(npcRoleLabel(npc(r.k)))})+'</span>':'')+'</span>'
       +'<span class="tiny muted" style="flex:none">'+arrow(r)+'</span></div>';
   });
   const m=I[c==='w'?'meW':'meF'];
@@ -17461,7 +17793,7 @@ function recBzCol(ids,prevIds,c){
     const ar=p===-2?'':p<0?UT('bz.new'):p>i?UT('bz.up',{n:p-i}):p<i?UT('bz.down',{n:i-p}):UT('bz.same');
     h+='<div style="display:flex;gap:3px;white-space:nowrap;overflow:hidden;font-size:'+(['15px','14px','14px'][i]||'12px')+(me?';color:#c0281e':'')+(i<3?';font-weight:bold':'')+'">'
       +'<span class="tiny muted" style="flex:none;font-weight:normal">'+UT('bz.tier.'+bzTier(i))+'</span>'
-      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(bzWho(k))+(v<0?'<span class="tiny muted" style="font-weight:normal">'+UT('bz.guest')+'</span>':'')+'</span>'
+      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(bzWho(k))+(v<0?'<span class="tiny muted" style="font-weight:normal">'+UT('bz.guest',{a:esc(npcRoleLabel(npc(k)))})+'</span>':'')+'</span>'
       +'<span class="tiny muted" style="flex:none;font-weight:normal">'+ar+'</span></div>';
   });
   return h+'</div>';
@@ -17500,7 +17832,8 @@ function recTrendHtml(){
   const R=recOf();if(R.t.length<2)return '<div class="small muted">'+UT('rec.none.trend')+'</div>';
   const P=k=>R.t.map(x=>({y:recDec(x[0]).y,v:x[k]}));
   const big=v=>Math.abs(v)>=10000?UT('silver.short',{a:(v/10000).toFixed(1)}):fmt(v);
-  return recChart(P(1),UT('rec.tWorth'),big,'#b3261e')+recChart(P(2),UT('rec.tFame'),v=>fmt(v),'#27407a')+'<div class="tiny muted" style="margin-top:4px">'+UT('rec.tFoot')+'</div>';
+  const ws=R.t.some(x=>x[3]>0)?recChart(R.t.map(x=>({y:recDec(x[0]).y,v:x[3]||0})),UT('rec.tWs'),big,'#8a5a3a'):'';   // 工房每季營業額（第四百二十三節）
+  return recChart(P(1),UT('rec.tWorth'),big,'#b3261e')+recChart(P(2),UT('rec.tFame'),v=>fmt(v),'#27407a')+ws+'<div class="tiny muted" style="margin-top:4px">'+UT('rec.tFoot')+'</div>';
 }
 function wikiRecord(){
   const t=UI.s.recTab||'rep';
@@ -17529,9 +17862,24 @@ function wikiRecord(){
  * ===================================================================== */
 const WIFE_BAD={commoner:'bully',rival:'quarrel',official:'flame'};
 const wifeKey=sp=>sp?sp.name+'|'+(sp.since||0):'';
-/** 夫人頭像（同一位夫人外貌固定）。 */
+/** 夫人的打扮（第四百二十五節）：依出身分樸素、華麗、高雅；衣色在同一種打扮裡依人固定隨機。
+ *  種子用「名字＋成親的旬」，同名的兩位夫人不會撞臉；開局就有的夫人沒有成親日期，當作 0。 */
+const WIFE_STYLE={commoner:'plain',rival:'rich',official:'elegant'};
+const WIFE_LOOK={
+  plain:{cloth:['#5d6b78','#7a6550','#5a6b5a'],cloth2:'#d8cfb8',tegara:'#6f6a8a',lip:null},
+  rich:{cloth:['#c0392b','#d0612f','#b8325a'],cloth2:'#e0b030',tegara:'#d64a4a',lip:'#b04a52'},
+  elegant:{cloth:['#5b3a6e','#2f3f63','#3d4f4a'],cloth2:'#e9e1d0',tegara:'#4f6f8f',lip:'#a2545a'}
+};
+function wifeLook(sp){
+  const style=WIFE_STYLE[sp&&sp.kind]||'plain',L=WIFE_LOOK[style],seed='wife|'+(sp?sp.name:'')+'|'+((sp&&sp.since)||0);
+  return {style,seed,cloth:L.cloth[Math.floor(seeded(seed)()*L.cloth.length)],cloth2:L.cloth2,tegara:L.tegara,lip:L.lip};
+}
+/** 夫人頭像（同一位夫人外貌固定；丸髷，依出身打扮）。 */
 function portraitWife(sp,px){
-  const key='edo3|wife|'+sp.name,o={seed:'wife'+sp.name,gender:'f',age:Math.max(16,G.year-sp.birthYear),role:'guest',cloth:'#c46a8a',st:{}};
+  const W=wifeLook(sp),age=Math.max(16,G.year-sp.birthYear);
+  const key='edo4|wife|'+W.seed+'|'+W.style+'|'+Math.floor(age/8);
+  const o={seed:W.seed,gender:'f',age,role:'guest',cloth:W.cloth,wife:W.style,marumage:true,tegara:W.tegara,st:{}};
+  if(W.lip)o.lip=W.lip;
   const size=px||48;
   return '<img class="pt" src="'+(PT_CACHE[key]||(PT_CACHE[key]=ptDraw(o)))+'" width="'+size+'" height="'+size+'" alt="" aria-hidden="true">';
 }
@@ -17814,7 +18162,7 @@ function tripCompRoll(k){
 function tripCard(img,name,tag,line,foot){
   return '<div class="card" style="display:flow-root;margin-bottom:6px">'+img+'<div><b>'+esc(name)+'</b> <span class="tag gray">'+esc(tag)+'</span></div><div class="small" style="margin:5px 0">「'+esc(line)+'」</div>'+(foot?'<div class="tiny" style="color:#9b2c3a">'+esc(foot)+'</div>':'')+'</div>';
 }
-const tripTag=cid=>{const n=npc(cid);return n&&n.pos?posTitle(n):(ROLE_LABEL[(n||{}).role]||'')};
+const tripTag=cid=>{const n=npc(cid);return n&&n.pos?posTitle(n):npcRoleLabel(n)};
 function tripCompAsk(k,f){
   const T=ODDS.trip,x=k==='onsen'?UT('trip.comp.pay',{c:fmt(costOf(k))}):'';
   return tripCard(portraitHtml(f,56),nameOf(f),tripTag(f),TX('trip.comp.ask.'+k+'.'+tripWho(f),{n:G.me.given}),x)
@@ -18420,7 +18768,7 @@ function kakePickHtml(cid,src){
   const O=kakeOffer(cid);if(!O)return '<div class="notice">'+UT('kake.none')+'</div>';
   UI.s.kakeOffer=O;
   const c=COMM_MAP[O.name],K=KK(),big=O.plans[0].total>=K.bigTotal;
-  let h='<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div><b>'+esc(nameOf(cid))+'</b> <span class="tag gray">'+esc(ROLE_LABEL.guest||'')+'</span></div><div class="small" style="margin:5px 0">「'+esc(TX('kake.pitch',{shop:kakeShop(cid),g:c.short}))+esc(TX(big?'kake.scale.big':'kake.scale.small'))+'」</div></div>';
+  let h='<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div><b>'+esc(nameOf(cid))+'</b> <span class="tag gray">'+esc(npcRoleLabel(npc(cid))||ROLE_LABEL.guest||'')+'</span></div><div class="small" style="margin:5px 0">「'+esc(TX('kake.pitch',{shop:kakeShop(cid),g:c.short}))+esc(TX(big?'kake.scale.big':'kake.scale.small'))+'」</div></div>';
   h+='<div class="tiny muted" style="margin:4px 0">'+UT('kake.pick.note',{g:esc(c.short),p:fmt1(marketQuote(O.name)),t:K.turns})+'</div>';
   h+='<div class="tiny" style="margin:2px 0;color:#27407a">'+esc(stockRefTxt(O.name))+'</div>';   // 倉裡現有量（第三百四十七節）
   O.plans.forEach(p=>{
@@ -18651,7 +18999,7 @@ function outMake(cid,label,aff,via){
     const L=outCands(s.origId);
     if(L.length){const n=pick(L);outMake(n.cid,UT('of.bond.'+s.mode),O.meetAff,e.id);(e.ofCity=e.ofCity||{})[s.origId]=n.cid;
       logRel(n.cid,UT('of.log.meet',{k:crew,e:e.name}));
-      const t=NEWS('of.meet',{k:crew,e:e.name,c:ct.name,role:ROLE_LABEL[n.role]||'',m:nameOf(n.cid)});E.lines.push(t);pushNews(t)}
+      const t=NEWS('of.meet',{k:crew,e:e.name,c:ct.name,role:npcRoleLabel(n),m:nameOf(n.cid)});E.lines.push(t);pushNews(t)}
   }
   return r;
 }}
@@ -19404,7 +19752,7 @@ function yamiDeliver(log){
  * - 狀態：G.move、G.moveLast（上次抵達的旬，冷卻 108 旬＝三年，第三百二十五節）。數值 ODDS.move；文字 mv.*（04_ui_text）、新聞 mv.*（06_news）。 */
 const MVO=()=>ODDS.move;
 const moving=()=>!!(G&&G.move);
-const MV_RANKS=['chief','banto','landBanto','seaBanto','clerk','apprentice','captain','courier','guard'];
+const MV_RANKS=['chief','banto','landBanto','seaBanto','clerk','shopHand','apprentice','captain','courier','guard'];
 /** 這座城可以開哪些行業（不產該行業的本業貨）。 */
 const moveSysOK=(ct,k)=>!commsOfSys(k).some(c=>cityRaw(ct).includes(c.name));
 const moveSysList=ct=>SYS.filter(s=>s.key!==absentSys()&&moveSysOK(ct,s.key)).map(s=>s.key);   // 魚屋與醬漬問屋不能互轉（第三百零二節）
@@ -19592,7 +19940,7 @@ function moveDepart(sysKey,takeIds){
   G.cityId=dest.id;
   G.supplySeed=hashStr('originSupply|'+G.rs+'|'+G.cityId+'|'+G.turn);
   G.cityPopulation=parseInt(dest.population,10)||0;
-  moveTopUp(dest.id);
+  moveTopUp(dest.id);ensureGuestTrades(dest.id);
   officialMigrate();if(typeof roninFollow==='function')roninFollow(put);officialsOf(G.cityId).forEach(n=>addKnown(n.cid));   // 浪人官員跟著調任（第三百九十一節）
   {const r=R(friend);r.lockAff=true;setAff(r,100);r.out=false;r.met=true;r.seen=true;r.bond=Object.assign({},r.bond||{mult:1},{label:UT('mv.bond'),introId:null});addKnown(friend);G.intros=[{cid:friend}];G.introId=friend;logRel(friend,UT('mv.log.arrive'))}
   G.cartel={state:'pledged',comp:65,sanction:0,cheated:0,bond:costOf('guildBond'),pot:0,policy:chance(ODDS.guildPolicy.normal)?'normal':'restrict'};   // 友人代墊訂約金（同開局）
@@ -19609,7 +19957,7 @@ function moveDepart(sysKey,takeIds){
     G.yearLog=[];G.yearSilver0=G.silver;
     buyoutEnsure();komonPlan();G.daimyo=null;daimyoPlan();
     put(NEWS('mv.yearRoad'));yearTick(log);
-    moveTopUp(G.cityId);officialMigrate();                                            // 新年有人病逝：再補一次
+    moveTopUp(G.cityId);ensureGuestTrades(G.cityId);officialMigrate();                                            // 新年有人病逝：再補一次
   }
   put(NEWS('meet.today'));
   recordSilver();save();
@@ -21807,7 +22155,7 @@ SHEETS.yoriai=()=>{
     if(M.local)h+=mtyPerson(M.local,mtyOffTag(M.local),mtyLine(M,'open','mty.open'));
     M.far.forEach(c=>h+=mtyPerson(c,mtyOffTag(c)));
     h+='<div class="tiny muted bold" style="margin:6px 0 2px;text-align:center">'+UT('mty.seatsHead')+'</div>';
-    h+=M.seats.length?M.seats.map((c,i)=>mtyPerson(c,UT('mty.seatTag',{a:Math.round(R(c).aff)}),mtyLine(M,'seat'+i,'mty.seat'))).join(''):'<div class="notice tiny">'+UT('mty.noSeats')+'</div>';
+    h+=M.seats.length?M.seats.map((c,i)=>mtyPerson(c,UT('mty.seatTag',{a:Math.round(R(c).aff),b:npcRoleLabel(npc(c))}),mtyLine(M,'seat'+i,'mty.seat'))).join(''):'<div class="notice tiny">'+UT('mty.noSeats')+'</div>';
     h+=next('btn.mtyOpen');
   }else if(cur===1||cur===2){
     const k=cur===1?'trans':'sec',opts=k==='trans'?['sea','land']:['pirate','fire'];
@@ -21989,6 +22337,441 @@ CHG.kbBudget=el=>{
 };
 
 
+
+/* ═════ [workshop] ═════ */
+'use strict';
+/* =====================================================================
+ * 35_late_game.js〔workshop〕 — 工房與店頭小賣（DESIGN_NOTES 第四百二十三節，第一部分）
+ *  - 開端：成親滿 ODDS.ws.propose 旬，回府時夫人提議開工房（type wsPropose）；答應就建，婉拒或現款不夠時私宅夫人欄留按鈕。
+ *    遷居後不再提議，私宅直接有按鈕（G.wsOK）。沒娶妻就沒有工房。
+ *  - 工房 G.ws={lv,type,lines:[{r,st,fame,tier,sold,made,short,cf,need}],raw,nb,disp,wk,halt,last,revQ,stand}。
+ *    一級 1 條產線（本業配方），二級多 2 條、三級再多 2 條（跨行業配方池）；產品都由夫人挑，玩家不能指定。
+ *  - 每旬（自動出貨之後，autoShip 外層）：照人手平均分給各產線生產（照原料貨值），缺料的少做；本業原料照相場「工房備料」的填貨／停供
+ *    從河岸藏搬，他行原料只用工房倉裡的；接著店頭零售（客流照人口、人緣、店頭、名聲、祭典、售價檔、站店頭），錢直接進現款。
+ *  - 人手：街坊（夫人找，每條產線 2 人，缺料連兩旬請走）、子女（年幼 0.3、少年 0.6，上船或侍童不在家）、派來的手代（0.6，手代不算店裡）。
+ *  - 夫人離家：工房停擺（不生產、不零售、存貨照樣變質）；再娶滿 ODDS.ws.remarry 旬由新夫人接手，名聲減半。遷居：工房清空。
+ *  數值 ODDS.ws、配方 WS_RECIPES／WS_BASE／WS_POOL（02_numbers.js）；名稱 NAMES.ws*（00_names.js）；文字 04_ui_text（ws.*）、06_news（ws.*）。
+ * ===================================================================== */
+const WSO=()=>ODDS.ws;
+const wsOn=()=>!!(G&&G.ws);
+const wsName=r=>NM('wsProd',r);
+const wsRec=r=>WS_RECIPES[r];
+/** 一批原料的基準價值。 */
+const wsBatchVal=r=>{const R=wsRec(r);return COMM_MAP[R.a].base*R.qa+COMM_MAP[R.b].base*R.qb};
+/** 成品牌價（中檔）。 */
+const wsPrice=r=>Math.max(1,Math.round(wsBatchVal(r)*WSO().markup/wsRec(r).y));
+const wsTierPrice=(r,t)=>Math.max(1,Math.round(wsPrice(r)*WSO().tier[t||'mid'].p));
+const wsLineN=lv=>WSO().lines[Math.max(0,(lv||1)-1)];
+/** 店頭名額：一、二、三級各 1、2、3 人（沒工房 0）。 */
+const wsShopCap=()=>wsOn()?G.ws.lv:0;
+const wsCapacity=()=>wsOn()?WSO().cellCap*G.ws.lines.length:0;
+const wsUsed=()=>wsOn()?Object.values(G.ws.raw||{}).reduce((a,b)=>a+b,0)+G.ws.lines.reduce((a,l)=>a+(l.st||0),0):0;
+/** 工房倉的貨值（番付身代用）：成品照牌價、原料照基準價。 */
+const wsStockVal=()=>wsOn()?G.ws.lines.reduce((a,l)=>a+(l.st||0)*wsPrice(l.r),0)+Object.entries(G.ws.raw||{}).reduce((a,[k,q])=>a+q*((COMM_MAP[k]||{}).base||0),0):0;
+/** 夫人的手藝、人緣（出身決定範圍，範圍內隨機；第一次用到時決定）。 */
+function wsTalent(sp){
+  if(!sp)return {craft:40,charm:50};
+  if(sp.craft===undefined){const T=WSO().talent[sp.kind]||WSO().talent.commoner;sp.craft=rint(T.craft[0],T.craft[1]);sp.charm=rint(T.charm[0],T.charm[1])}
+  return {craft:sp.craft,charm:sp.charm};
+}
+const wsTalentLv=v=>v>=70?2:v>=50?1:0;
+/** 成親滿幾旬（開局就有的夫人當作第 0 旬成親）。 */
+const wsWed=sp=>sp?G.turn-(sp.since||0):-1;
+/** 名聲階：normal／talk／famous。 */
+const wsFameTier=l=>l.fame>=WSO().fameAt.famous?'famous':l.fame>=WSO().fameAt.talk?'talk':'normal';
+/** 某配方原料所屬行業是否本局都有。 */
+const wsSysOK=r=>{const R=wsRec(r),ab=absentSys();return COMM_MAP[R.a].sys!==ab&&COMM_MAP[R.b].sys!==ab};
+const wsIsOwn=k=>COMM_MAP[k]&&COMM_MAP[k].sys===G.sysKey;
+/** 夫人挑產品：照出身偏好加權（町人偏便宜、官家偏貴、同行偏本業貨多）。 */
+function wsPick(list,sp){
+  const L=list.filter(r=>wsRec(r)&&wsSysOK(r));if(!L.length)return null;
+  const bias=(WSO().pick||{})[sp&&sp.kind]||0;
+  const w=L.map(r=>{const p=wsPrice(r),R=wsRec(r);let v=bias<0?1/p:bias>0?p:1;if(sp&&sp.kind==='rival')v*=1+(wsIsOwn(R.a)?1:0)+(wsIsOwn(R.b)?1:0);return v});
+  let t=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){t-=w[i];if(t<=0)return L[i]}return L[L.length-1];
+}
+const wsNewLine=r=>({r,st:0,fame:0,tier:'mid',sold:0,made:0,short:0,cf:0,need:'',nb:0});
+/** 街坊總數（各產線自己的街坊加起來）。 */
+const wsNb=()=>wsOn()?G.ws.lines.reduce((a,l)=>a+(l.nb||0),0):0;
+/** 升級時夫人從配方池挑的候選（至少一樣他行原料、原料行業本局都有、還沒做）。 */
+function wsPoolFor(){
+  const have=new Set(G.ws.lines.map(l=>l.r));
+  return (WS_POOL[G.ws.type]||[]).filter(r=>!have.has(r)&&wsSysOK(r)&&!(wsIsOwn(wsRec(r).a)&&wsIsOwn(wsRec(r).b)));
+}
+/** 開工房（一級）。 */
+function wsBuild(){
+  const sp=G.family.spouse;if(!sp)return {ok:false,msg:MSG('ws.noWife')};
+  if(wsOn())return {ok:false,msg:MSG('ws.already')};
+  const cost=WSO().buildCost[0];if(G.silver<cost)return {ok:false,msg:MSG('ws.short',{a:fmt(cost)})};
+  const r=wsPick(WS_BASE[G.sysKey]||[],sp);if(!r)return {ok:false,msg:MSG('ws.noRecipe')};
+  spendAmt('wsBuild',cost);wsTalent(sp);
+  G.ws={lv:1,type:wsRec(r).t,lines:[wsNewLine(r)],raw:{},nb:0,disp:0,wk:wifeKey(sp),halt:false,last:null,revQ:0,stand:-1,feed:{}};
+  G.wsOK=true;
+  pushNews(NEWS('ws.built',{w:sp.name,p:wsName(r),t:NM('wsType',G.ws.type)}));
+  return {ok:true,msg:MSG('ws.builtMsg',{p:wsName(r)})};
+}
+/** 升級的阻擋理由；可以升回傳 ''。 */
+function wsUpBlock(){
+  if(!wsOn())return MSG('ws.noWs');
+  const W=G.ws,O=WSO();if(W.lv>=3)return MSG('ws.maxLv');
+  if(W.halt)return MSG('ws.halted');
+  if(W.lv===1&&wsFameTier(W.lines[0])==='normal')return MSG('ws.upNeedTalk',{p:wsName(W.lines[0].r)});
+  if(W.lv===2&&!W.lines.some(l=>wsFameTier(l)==='famous'))return MSG('ws.upNeedFamous');
+  if(wsPoolFor().length<2)return MSG('ws.noRecipe');
+  if(G.silver<O.buildCost[W.lv])return MSG('ws.short',{a:fmt(O.buildCost[W.lv])});
+  return '';
+}
+function wsUpgrade(){
+  const why=wsUpBlock();if(why)return {ok:false,msg:why};
+  const W=G.ws,sp=G.family.spouse;spendAmt('wsBuild',WSO().buildCost[W.lv]);W.lv++;
+  const picks=[];for(let i=0;i<2;i++){const r=wsPick(wsPoolFor(),sp);if(r){W.lines.push(wsNewLine(r));picks.push(wsName(r))}}
+  pushNews(NEWS('ws.up',{lv:W.lv,p:picks.join(NAMES_SEP)}));
+  return {ok:true,msg:MSG('ws.upMsg',{lv:W.lv,p:picks.join(NAMES_SEP)})};
+}
+/** 子女人手：年幼（ODDS.ws.kidYoungAge 歲起）與少年在家的算製作人手；成年且不是敗家子的算販售幫手。 */
+function wsKids(){
+  const O=WSO(),out={make:[],sell:[]};
+  (G.family.kids||[]).forEach(k=>{const a=kidAge(k);
+    if(a>=16){if(!k.prodigal)out.sell.push(k);return}
+    if(a>=8){if(k.path!=='sea'&&k.path!=='court')out.make.push({k,h:O.kidTeen});return}
+    if(a>=O.kidYoungAge)out.make.push({k,h:O.kidYoung});
+  });
+  return out;
+}
+/** 場地上限（家人與派來的手代共用）。 */
+const wsField=()=>wsOn()?WSO().fieldPer*G.ws.lines.length:0;
+/** 能派去趕工的手代上限。 */
+function wsDispMax(){
+  if(!wsOn())return 0;
+  const fam=Math.min(wsKids().make.length,wsField());
+  return Math.max(0,Math.min(wsField()-fam,G.emps.filter(e=>e.rank==='clerk'&&!jailedEmp(e)&&!sevAway(e)).length));
+}
+/** 本旬人手：固定（街坊＋家人）與派來的。 */
+function wsHands(){
+  const O=WSO(),W=G.ws,K=wsKids().make.slice(0,wsField()),disp=Math.min(W.disp||0,wsDispMax());
+  const nb=wsNb(),fam=K.reduce((a,x)=>a+x.h,0),fixed=nb+fam,extra=disp*O.dispHand;
+  return {nb,fam,famN:K.length,disp,extra,fixed,total:fixed+extra};
+}
+/** 派手代：挑商才最低的幾位，這一旬不算店裡的手代（21_trade.js 的 nEmp、empsOf）。 */
+function wsMarkDispatch(){
+  if(!wsOn()||G.ws.halt)return;
+  const n=Math.min(G.ws.disp||0,wsDispMax());if(n<=0)return;
+  G.emps.filter(e=>e.rank==='clerk'&&!jailedEmp(e)&&!sevAway(e)).sort((a,b)=>statsOfEmp(a).commerce_skill-statsOfEmp(b).commerce_skill).slice(0,n).forEach(e=>{e.wsAway=G.turn});
+}
+/** 從河岸藏（本業、填貨）或工房倉（他行）取原料；回傳實際取到的量。 */
+function wsAvail(k){
+  const W=G.ws;let n=(W.raw[k]||0);
+  if(wsIsOwn(k)&&!W.feed[k])n+=(G.inv[k]||0);
+  return n;
+}
+function wsTake(k,q){
+  const W=G.ws;let need=q;
+  const r=Math.min(W.raw[k]||0,need);if(r>0){W.raw[k]-=r;need-=r;if(W.raw[k]<=0)delete W.raw[k]}
+  if(need>0&&wsIsOwn(k)&&!W.feed[k]){const t=Math.min(G.inv[k]||0,need);if(t>0){G.inv[k]-=t;need-=t;if(G.inv[k]<=0)delete G.inv[k]}}
+  return q-need;
+}
+/** 本業原料清單（相場工房備料區塊用）。 */
+function wsOwnMaterials(){
+  if(!wsOn())return [];
+  const S=new Set();G.ws.lines.forEach(l=>{const R=wsRec(l.r);[R.a,R.b].forEach(k=>{if(wsIsOwn(k))S.add(k)})});
+  return [...S];
+}
+/** 客流倍數（不含售價檔）。 */
+function wsFlowMul(l){
+  const O=WSO(),sp=G.family.spouse,T=wsTalent(sp);
+  const pop=clamp(Math.sqrt((G.cityPopulation||O.popRef)/O.popRef),O.popMin,O.popMax);
+  const ch=O.charm[0]+(O.charm[1]-O.charm[0])*clamp((T.charm-30)/60,0,1);
+  const shops=G.emps.filter(e=>e.rank===WSHAND&&!jailedEmp(e)&&!sevAway(e)).map(e=>statsOfEmp(e).diplomacy_charm).concat(wsKids().sell.map(k=>k.stats.diplomacy_charm));
+  const shop=1+shops.reduce((a,v)=>a+O.shopPer*v/100,0);
+  const fest=festActive()?(wsRec(l.r).hot?O.festHot:O.fest):1;
+  const stand=G.ws.stand===G.turn?O.stand:1;
+  return pop*ch*shop*fest*stand*O.fameMul[wsFameTier(l)];
+}
+/** 每旬：生產與零售（自動出貨之後）。 */
+function wsTurn(log){
+  if(!wsOn())return;
+  const O=WSO(),W=G.ws,sp=G.family.spouse;
+  // 夫人在不在：離家停擺；再娶滿旬接手
+  if(!sp){if(!W.halt){W.halt=true;const t=NEWS('ws.halt');pushNews(t);log.push(t)}}
+  else if(W.wk!==wifeKey(sp)){
+    if(!W.halt){W.halt=true}
+    if(wsWed(sp)>=O.remarry){W.halt=false;W.wk=wifeKey(sp);delete sp.craft;wsTalent(sp);W.lines.forEach(l=>{l.fame=Math.floor(l.fame*O.fameKeep)});const t=NEWS('ws.takeover',{w:sp.name});pushNews(t);log.push(t)}
+  }
+  let rev=0,raw=0,run=0,made=0,sold=0;
+  // 變質
+  W.lines.forEach(l=>{const R=wsRec(l.r),d=R.fast?O.decay.fast:O.decay[R.t]||0;if(d>0&&l.st>0){const lost=Math.min(l.st,Math.round(l.st*d*(0.6+rnd()*0.8)));l.st-=lost}});
+  if(W.halt){
+    {const L=W.lines.filter(l=>(l.nb||0)>0);if(L.length&&chance(0.4)){pick(L).nb--;W.nb=wsNb()}}   // 沒人顧：街坊陸續散去
+    W.lines.forEach(l=>{l.made=0;l.sold=0;l.need=''});
+    W.last={rev:0,raw:0,run:0,net:0,made:0,sold:0,halt:true};if(TURNRP)TURNRP.wsRev=0;W.disp=0;return;
+  }
+  // 生產
+  const H=wsHands(),T=wsTalent(sp),rough=H.extra>H.fixed*0.5,q=(T.craft/100)*(rough?O.rough:1),lines=W.lines.length,share=(H.fam+H.extra)/lines;
+  let free=Math.max(0,wsCapacity()-wsUsed()),idle=0;
+  W.lines.forEach(l=>{
+    const R=wsRec(l.r),bv=wsBatchVal(l.r),capVal=((l.nb||0)+share)*O.perHand;   // 這條線自己的街坊，加上平分的家人與派來的手代
+    let want=capVal/bv+(l.cf||0),nb=Math.floor(want);l.cf=want-nb;
+    const ra=wsAvail(R.a),rb=wsAvail(R.b),byMat=Math.min(Math.floor(ra/R.qa),Math.floor(rb/R.qb)),grow=R.y-((W.raw[R.a]?R.qa:0)+(W.raw[R.b]?R.qb:0)),bySpace=grow>0?Math.floor(free/grow):1e9;   // 用掉工房倉裡的原料會空出位子
+    const n=Math.max(0,Math.min(nb,byMat,bySpace));
+    const nb1=Math.max(1,nb);l.need=byMat<nb1?(Math.floor(ra/R.qa)<nb1?R.a:R.b):'';   // 連一批都湊不出也算缺料（沒人的線不會先找人）
+    if(n>0){wsTake(R.a,n*R.qa);wsTake(R.b,n*R.qb);l.st+=n*R.y;free=Math.max(0,wsCapacity()-wsUsed());raw+=n*bv;made+=n*R.y}
+    l.made=n*R.y;
+    if(l.need&&n<nb1*0.5){l.short=(l.short||0)+1;idle+=1}else l.short=0;
+  });
+  // 街坊：各產線自己的人；缺料連兩旬請走那條線的人，原料回來夫人慢慢找人（一旬一到兩人）
+  const gone=W.lines.filter(l=>l.short>=O.shortFire&&(l.nb||0)>0);
+  gone.forEach(l=>{l.nb--});
+  if(gone.length&&gone.some(l=>l.short===O.shortFire)){const t=NEWS('ws.nbGone',{p:gone.map(l=>wsName(l.r)).join(NAMES_SEP)});pushNews(t);log.push(t)}
+  let hire=1+(T.charm>=O.hire.charmFast&&chance(0.5)?1:0);
+  W.lines.forEach(l=>{if(hire>0&&!l.short&&(l.nb||0)<O.nbPer){l.nb=(l.nb||0)+1;hire--}});
+  W.nb=wsNb();
+  // 店頭零售
+  W.lines.forEach(l=>{
+    const p=wsTierPrice(l.r,l.tier),flow=O.lineDemand*wsFlowMul(l)*O.tier[l.tier||'mid'].f/wsPrice(l.r);
+    let d=Math.floor(flow);if(rnd()<flow-d)d++;
+    const s=Math.min(l.st,d);l.st-=s;l.sold=s;sold+=s;rev+=s*p;l.fame+=s*p*q;
+  });
+  // 開銷
+  const wage=W.lines.reduce((a,l)=>a+(l.nb||0)*(l.short?1-O.idleWage:1),0)*(sp.kind==='commoner'?O.wageCommoner:O.wage);   // 缺料那條線的街坊閒著，工錢付一半
+  run=Math.round(raw*O.fee+wage+H.disp*O.overtime);
+  // 敗家子從店頭拿錢
+  (G.family.kids||[]).filter(k=>kidAge(k)>=16&&k.prodigal).forEach(k=>{if(rev>0&&chance(O.prodigalP)){const a=Math.round(rev*(O.prodigalCut[0]+rnd()*(O.prodigalCut[1]-O.prodigalCut[0])));rev-=a;const t=NEWS('ws.prodigal',{n:k.name,a:fmt(a)});pushNews(t);log.push(t)}});
+  rev=Math.round(rev);G.silver+=rev;if(run>0)payPublic('cost:wsRun',run);
+  W.revQ=(W.revQ||0)+rev;
+  W.last={rev,raw:Math.round(raw),run,net:Math.round(rev-raw-run),made,sold,rough};
+  if(TURNRP)TURNRP.wsRev=rev;
+  if(rough&&made>0){const t=NEWS('ws.rough');pushNews(t);log.push(t)}
+  // 失火
+  const fr=O.fire*(O.fireMul[W.type]||1)*(season()==='winter'?ODDS.fire.winter:1);
+  if(wsUsed()>0&&chance(fr)){W.fireT=G.turn+1;const f=O.fireLoss[0]+rnd()*(O.fireLoss[1]-O.fireLoss[0]);W.lines.forEach(l=>{l.st=Math.floor(l.st*(1-f))});Object.keys(W.raw).forEach(k=>{W.raw[k]=Math.floor(W.raw[k]*(1-f));if(!W.raw[k])delete W.raw[k]});const t=NEWS('ws.fire',{a:Math.round(f*100)});pushNews(t);log.push(t)}
+  W.disp=0;
+}
+{const _a=autoShip;autoShip=function(log){const r=_a.apply(this,arguments);try{wsTurn(log)}catch(e){console.error(e)}return r}}
+{const _t=advanceTurn;advanceTurn=function(){if(G&&!G.ended)wsMarkDispatch();return _t.apply(this,arguments)}}
+/** 季末番付：記工房這一季的營業額（商號紀錄的走勢）。 */
+{const _p=bzPublish;bzPublish=function(log){const out=_p.apply(this,arguments);if(wsOn()){const R=recOf(),c=recCode(),row=R.t.find(x=>x[0]===c);if(row)row[3]=Math.round(G.ws.revQ||0);G.ws.revQ=0}return out}}
+{const _w=bzWorth;bzWorth=function(k){const v=_w.apply(this,arguments);return k==='me'?v+Math.round(wsStockVal()):v}}
+/** 遷居：工房清空，新城私宅直接有按鈕。 */
+{const _m=moveClearCity;moveClearCity=function(){if(G.ws||G.wsOK)G.wsOK=true;G.ws=null;G.wsProp=null;return _m.apply(this,arguments)}}
+
+/* ---------- 夫人提議（回府時） ---------- */
+/** 夫人事件排程之後：成親滿旬、還沒提過，就排進這一旬的回府事件（沒輪到的下一旬再排）。 */
+function wsProposeQueue(){
+  const sp=G.family.spouse;if(!sp||wsOn()||G.wsOK||(G.exile||0)>0||G.ended)return;
+  if(G.wsProp&&G.wsProp.done)return;
+  if(wsWed(sp)>=WSO().propose)queueHomeEvent({type:'wsPropose'});
+}
+{const _w=wifeTick;wifeTick=function(log){const r=_w.apply(this,arguments);wsProposeQueue();return r}}
+function wsProposeCard(e){
+  const sp=G.family.spouse;if(!sp||wsOn()||(G.wsProp&&G.wsProp.done))return null;
+  G.wsProp={done:true};G.wsOK=true;
+  const T=wsTalent(sp),line=UT('ws.propose.line'),eff=UT('ws.propose.eff',{a:fmt(WSO().buildCost[0]),c:UT('ws.craft.'+wsTalentLv(T.craft))});
+  return '<div class="card warn" style="display:flow-root">'+portraitWife(sp,56)+'<div><b style="font-size:17px">'+esc(sp.name)+'</b> <span class="tag gray">'+UT('face.faceEventCard.12',{a:esc(UT('wife.tag')),b:esc(line),c:esc(eff)})+'</div>'
+    +'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="wsAgree">'+UT('btn.wsAgree')+'</button><button class="pixel-btn btn-sm" data-act="wsDecline">'+UT('btn.wsDecline')+'</button></div></div>';
+}
+FACE_TITLE.wsPropose='ws.propose.title';
+{const _s=showHomeEvent;showHomeEvent=function(lead){const e=homeQ().find(x=>x.turn===G.turn);return _s(e&&e.type==='wsPropose'?'wife.lead':lead)}}
+{const _f=faceEventCard;faceEventCard=function(e){return e&&e.type==='wsPropose'?wsProposeCard(e):_f(e)}}
+ACT.wsAgree=()=>{const r=wsBuild();UI.hideInfo();toast(r.ok?r.msg:r.msg+MSG('ws.laterEstate'),4600);if(r.ok)sfx.coin();UI.render()};
+ACT.wsDecline=()=>{UI.hideInfo();toast(MSG('ws.declined'),4200);UI.render()};
+ACT.wsBuild=()=>{const r=wsBuild();toast(r.msg,4200);if(r.ok)sfx.coin();UI.render();refreshSheet()};
+
+/* ---------- 夫人好事接上工房 ---------- */
+{const _g=wifeGoodPick;wifeGoodPick=function(){
+  if(wsOn()&&!G.ws.halt&&G.ws.lines.length&&chance(0.5))return pick(G.ws.lines.some(l=>l.st>0)?['wsFlavor','wsBulk']:['wsFlavor']);
+  return _g.apply(this,arguments)}}
+{const _a=wifeGoodApply;wifeGoodApply=function(kind){
+  const O=WSO();
+  if(kind==='wsFlavor'&&wsOn()){const l=pick(G.ws.lines),next=l.fame<O.fameAt.talk?O.fameAt.talk:O.fameAt.famous;l.fame+=Math.max(0,(next-l.fame)*O.good.flavor);return UT('wife.good.wsFlavor.eff',{p:wsName(l.r)})}
+  if(kind==='wsBulk'&&wsOn()){const L=G.ws.lines.filter(x=>x.st>0);if(!L.length)return '';const l=pick(L),f=O.good.bulk[0]+rnd()*(O.good.bulk[1]-O.good.bulk[0]),q=Math.max(1,Math.round(l.st*f)),a=q*wsPrice(l.r);
+    l.st-=q;G.silver+=a;G.carryIn=G.carryIn||{};G.carryIn.windfall=(G.carryIn.windfall||0)+a;sfx.coin();return UT('wife.good.wsBulk.eff',{p:wsName(l.r),q,a:fmt(a)})}
+  return _a.apply(this,arguments)}}
+
+/* ---------- 子女歷練：跟娘學手藝（有工房才能選） ---------- */
+PATHS.home={cost:0,stat:{commerce_skill:1,diplomacy_charm:1},name:NM('path','home')};
+
+/* ---------- 畫面 ---------- */
+GO_INFO.workshop=[UT('ws.go'),UT('ws.go.2')];
+const wsNet=v=>'<b style="color:'+(v>=0?'#b3261e':'#1e7e34')+'">'+(v>=0?'+':'−')+fmt(Math.abs(v))+'</b>';
+SHEETS.workshop=()=>{
+  if(!wsOn())return {title:UT('ws.title'),html:'<div class="notice">'+UT('ws.none')+'</div>'};
+  const W=G.ws,O=WSO(),sp=G.family.spouse,H=wsHands(),L=W.last;
+  let h='<div class="card" style="display:flow-root">';
+  if(sp){const T=wsTalent(sp);h+=portraitWife(sp,56)+'<div><b style="font-size:17px">'+esc(sp.name)+'</b> <span class="tag gray">'+UT('ws.boss')+'</span></div><div class="tiny muted">'+UT('ws.craft.'+wsTalentLv(T.craft))+UT('ws.charm.'+wsTalentLv(T.charm))+'</div>'}
+  else h+='<div class="notice tiny">'+UT('ws.noWifeHalt')+'</div>';
+  h+='<div class="small" style="margin-top:4px">'+UT('ws.scale',{t:NM('wsType',W.type),lv:W.lv,n:wsNb(),u:wsUsed(),c:wsCapacity()})+'</div>';
+  h+='<div class="small">'+UT('ws.lastNet')+(L?(L.halt?UT('ws.haltShort'):wsNet(L.net)+UT('ws.lastDetail',{r:fmt(L.rev),m:fmt(L.raw),o:fmt(L.run)})):UT('ws.noLast'))+'</div>';
+  if(W.halt)h+='<div class="notice tiny">'+UT('ws.haltNote')+'</div>';
+  if(W.lv<3){const why=wsUpBlock();h+='<div style="margin-top:4px"><button class="pixel-btn btn-sm'+(why?'':' btn-gold')+'" data-act="wsUp"'+(why?' disabled':'')+'>'+UT('btn.wsUp',{lv:W.lv+1,a:fmt(O.buildCost[W.lv])})+'</button>'+(why?'<div class="tiny muted">'+why+'</div>':'')+'</div>'}
+  h+='</div>';
+  // 販售
+  h+='<div class="card"><b class="small">'+UT('ws.sec.sell')+'</b>';
+  W.lines.forEach((l,i)=>{
+    h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><b>'+esc(wsName(l.r))+'</b><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
+      +'<div class="tiny muted">'+NM('wsFame',wsFameTier(l))+'</div><div>'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
+  });
+  const stood=W.stand===G.turn;
+  h+='<div style="margin-top:6px"><button class="pixel-btn btn-sm'+(stood||W.halt?'':' btn-gold')+'" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+(stood?UT('btn.wsStood'):UT('btn.wsStand'))+'</button><span class="tiny muted"> '+UT('ws.standNote')+'</span></div></div>';
+  // 產線與原料
+  h+='<div class="card"><b class="small">'+UT('ws.sec.line')+'</b>';
+  W.lines.forEach(l=>{const R=wsRec(l.r);
+    h+='<div class="tiny" style="margin-top:3px"><b>'+esc(wsName(l.r))+'</b>：'+UT('ws.recipe',{a:xName(R.a),qa:R.qa,b:xName(R.b),qb:R.qb,y:R.y})+'　'+(l.need?'<span style="color:#b3261e">'+UT('ws.lack',{g:xName(l.need)})+'</span>':UT('ws.enough'))+'　'+UT('ws.made',{n:l.made||0})+'</div>'});
+  const raws=Object.entries(W.raw||{}).filter(([k,q])=>q>0);
+  h+='<div class="tiny muted" style="margin-top:4px">'+UT('ws.rawStock')+(raws.length?raws.map(([k,q])=>UT('ws.rawItem',{g:xName(k),q})).join(NAMES_SEP):UT('ws.rawNone'))+'</div>';
+  if(raws.length)h+='<div style="margin-top:3px">'+raws.map(([k,q])=>'<button class="pixel-btn btn-sm" data-act="wsBack" data-k="'+k+'">'+UT('btn.wsBack',{g:xName(k)})+'</button>').join(' ')+'</div>';   // 用不完的原料搬回河岸藏（變成他行貨）
+  const need=new Set();W.lines.forEach(l=>{const R=wsRec(l.r);[R.a,R.b].forEach(k=>{if(!wsIsOwn(k))need.add(k)})});
+  const mv=[...need].filter(k=>(G.xinv||{})[k]>0);
+  if(mv.length)h+='<div style="margin-top:4px">'+mv.map(k=>'<button class="pixel-btn btn-sm" data-act="wsMove" data-k="'+k+'">'+UT('btn.wsMove',{g:xName(k),q:G.xinv[k]})+'</button>').join(' ')+'</div>';
+  h+='<div class="tiny muted" style="margin-top:4px">'+UT('ws.feedNote')+'</div></div>';
+  // 員工
+  h+='<div class="card"><b class="small">'+UT('ws.sec.staff')+'</b>';
+  h+='<div class="tiny" style="margin-top:3px">'+UT('ws.make',{n:wsNb(),m:O.nbPer*W.lines.length})+(H.famN?UT('ws.kidsMake',{n:H.famN}):'')+'</div>';
+  const dm=wsDispMax();
+  h+='<div class="tiny" style="margin-top:3px">'+UT('ws.disp',{m:dm})+'</div>';
+  if(dm>0)h+='<div>'+Array.from({length:dm+1},(_,i)=>'<span class="pill '+((W.disp||0)===i?'on':'')+'" data-act="wsDisp" data-n="'+i+'">'+i+'</span>').join('')+'</div><div class="tiny muted">'+UT('ws.dispNote',{o:O.overtime})+'</div>';
+  const shops=G.emps.filter(e=>e.rank===WSHAND),ks=wsKids().sell;
+  h+='<div class="tiny" style="margin-top:6px">'+UT('ws.sellStaff',{n:shops.length,m:wsShopCap()})+(shops.length?'：'+shops.map(e=>esc(e.name)).join(NAMES_SEP):'')+(ks.length?UT('ws.kidsSell',{n:ks.map(k=>esc(k.name)).join(NAMES_SEP)}):'')+'</div>';
+  h+='<div class="tiny muted">'+UT('ws.sellHow')+'</div></div>';
+  return {title:UT('ws.title'),html:h};
+};
+ACT.wsTier=el=>{const l=G.ws&&G.ws.lines[+el.dataset.i];if(!l)return;l.tier=el.dataset.t;sfx.tap();refreshSheet()};
+ACT.wsDisp=el=>{if(!wsOn())return;G.ws.disp=Math.min(+el.dataset.n||0,wsDispMax());sfx.tap();refreshSheet()};
+ACT.wsStand=()=>{
+  if(!wsOn()||G.ws.halt)return;
+  if(G.ws.stand===G.turn){toast(MSG('ws.stoodAlready'));return}
+  const sp=G.family.spouse;
+  if(!spendAP())return;
+  G.ws.stand=G.turn;sfx.tap();toast(MSG(sp&&sp.kind==='official'?'ws.standOfficial':'ws.stand'),3600);   // 官家之女嫌站店頭有失身分，由你自己站UI.render();refreshSheet();
+};
+ACT.wsUp=()=>{const r=wsUpgrade();toast(r.msg,4600);if(r.ok)sfx.coin();UI.render();refreshSheet()};
+ACT.wsMove=el=>{
+  const k=el.dataset.k,W=G.ws;if(!W||!(G.xinv||{})[k])return;
+  const room=Math.max(0,wsCapacity()-wsUsed()),q=Math.min(G.xinv[k],room);if(q<=0){toast(MSG('ws.full'));return}
+  G.xinv[k]-=q;if(G.xinv[k]<=0)delete G.xinv[k];W.raw[k]=(W.raw[k]||0)+q;sfx.tap();toast(MSG('ws.moved',{g:xName(k),q}));UI.render();refreshSheet();
+};
+/** 工房倉的原料搬回河岸藏：本業貨回庫存，他行貨變成他行貨物（可請旅商代售）；只搬河岸藏放得下的量。 */
+ACT.wsBack=el=>{
+  const k=el.dataset.k,W=G.ws;if(!W||!(W.raw[k]>0))return;
+  const room=Math.max(0,invCap()-invUsed()),q=Math.min(W.raw[k],room);if(q<=0){toast(MSG('ws.whFull'));return}
+  W.raw[k]-=q;if(W.raw[k]<=0)delete W.raw[k];
+  if(wsIsOwn(k))G.inv[k]=(G.inv[k]||0)+q;else{G.xinv=G.xinv||{};G.xinv[k]=(G.xinv[k]||0)+q}
+  sfx.tap();toast(MSG('ws.backed',{g:xName(k),q}));UI.render();refreshSheet();
+};
+/** 相場頁「工房備料」：本業原料逐項填貨／停供。 */
+function wsFeedCard(){
+  if(!wsOn())return '';
+  const L=wsOwnMaterials();if(!L.length)return '';
+  let h='<div class="card" style="background:#f6f1e3"><b class="small">'+UT('ws.feed.t')+'</b><div class="tiny muted">'+UT('ws.feed.lead')+'</div>';
+  h+=L.map(k=>{const off=!!G.ws.feed[k];return '<div class="row" style="margin-top:3px"><span class="small">'+esc(xName(k))+' <span class="tiny muted">'+UT('ws.feed.inv',{q:G.inv[k]||0})+'</span></span><span><span class="pill '+(off?'':'on')+'" data-act="wsFeed" data-k="'+k+'" data-v="0">'+UT('ws.feed.on')+'</span><span class="pill '+(off?'on':'')+'" data-act="wsFeed" data-k="'+k+'" data-v="1">'+UT('ws.feed.off')+'</span></span></div>'}).join('');
+  return h+'</div>';
+}
+ACT.wsFeed=el=>{if(!wsOn())return;const k=el.dataset.k;if(el.dataset.v==='1')G.ws.feed[k]=true;else delete G.ws.feed[k];sfx.tap();UI.render()};
+{const _k=kakeCard;kakeCard=function(){return wsFeedCard()+_k.apply(this,arguments)}}
+/** 私宅夫人欄：開工房按鈕或工房概況。 */
+function wsEstateHtml(){
+  const sp=G.family.spouse;if(!sp)return '';
+  if(wsOn())return '<div class="tiny" style="margin-top:3px">'+UT('ws.estateOn',{t:NM('wsType',G.ws.type),lv:G.ws.lv})+'</div>';
+  if(!G.wsOK)return '';
+  return '<div style="margin-top:4px"><button class="pixel-btn btn-sm btn-gold" data-act="wsBuild">'+UT('btn.wsBuild',{a:fmt(WSO().buildCost[0])})+'</button><div class="tiny muted">'+UT('ws.estateHow')+'</div></div>';
+}
+/** 主畫面：工房大按鈕（河岸藏下方；建成後才顯示）。 */
+{const _r=UI.render;UI.render=function(){_r.apply(this,arguments);try{const b=$('#home-ws');if(!b||!G)return;b.classList.toggle('hidden',!wsOn());if(wsOn()){const W=G.ws;$('#ws-line').textContent=UT('home.ws',{t:NM('wsType',W.type),lv:W.lv,n:W.lines.length});$('#ws-state').textContent=W.halt?UT('home.ws.halt'):UT('home.ws.open')}}catch(e){}}}
+
+/* ---------- 旅商求批（第四百二十三、四百二十六節；0.9 第二部分） ----------
+ *  拜訪打勝、好感 ≥ ODDS.ws.qAff 的旅商，請託清單多一項「工房求批」：從他那一組（GTRADE_SYS）裡、工房產線用到的他行原料，
+ *  每個行業挑一樣（最多兩樣；你本業那一邊不能批）。三個方案（低價多量／中間／高價少量），量照一條產線滿產用量的一倍半、一倍、一半，
+ *  單價照基準價打九折到原價，好感越高再便宜一點。九旬、每旬送一次，貨到才付款；工房倉放不下的退回不付錢；
+ *  他那一季行商被搶，偶爾少送。旅商過世、搬走、被延攬、成了仇家或下獄，單子就此結束。一位旅商同時一張。 */
+const wsqList=()=>wsOn()?(G.ws.orders||(G.ws.orders=[])):[];
+const wsqOf=cid=>wsqList().find(o=>o.cid===cid);
+/** 產線用到的他行原料 → 一條產線滿產時每旬的用量。 */
+function wsNeedGoods(){
+  const O=WSO(),M={};if(!wsOn())return M;
+  G.ws.lines.forEach(l=>{const R=wsRec(l.r),bt=O.nbPer*O.perHand/wsBatchVal(l.r);[[R.a,R.qa],[R.b,R.qb]].forEach(([k,q])=>{if(!wsIsOwn(k))M[k]=(M[k]||0)+bt*q})});
+  return M;
+}
+function wsqOffer(cid){
+  const n=npc(cid);if(!wsOn()||!n||n.role!=='guest')return null;
+  const O=WSO(),ts=GTRADE_SYS[guestTrade(n)]||[],need=wsNeedGoods(),bySys={};
+  Object.keys(need).forEach(k=>{const s=COMM_MAP[k].sys;if(ts.includes(s)&&s!==G.sysKey)(bySys[s]=bySys[s]||[]).push(k)});
+  const have=new Set();wsqList().forEach(o=>o.goods.forEach(g=>have.add(g.k)));   // 已經有人在送的料排後面，同行業的其他料才批得到
+  const goods=Object.values(bySys).map(L=>L.sort((a,b)=>(have.has(a)-have.has(b))||(need[b]*COMM_MAP[b].base-need[a]*COMM_MAP[a].base))[0]).slice(0,2);
+  if(!goods.length)return null;
+  const disc=1-clamp((R(cid).aff-O.qAff)/40,0,1)*O.qAffCut;
+  const plans=O.qPlans.map(P=>{const g=goods.map(k=>({k,q:Math.max(1,Math.round(need[k]*P.q)),u:Math.round(COMM_MAP[k].base*P.p*disc*10)/10}));return {k:P.k,goods:g,per:Math.round(g.reduce((a,x)=>a+x.q*x.u,0))}});
+  return {cid,goods,plans};
+}
+/** 本城旅商涵蓋的行業（夫人升級挑配方用）。 */
+function wsTradeSys(){
+  const S=new Set();cityNpcs(G.cityId,'guest').filter(n=>alive(n.cid)&&!n.hired).forEach(n=>(GTRADE_SYS[guestTrade(n)]||[]).forEach(s=>S.add(s)));
+  return S;
+}
+/** 夫人升級時只挑他行原料在本城有對應旅商的配方。 */
+{const _p=wsPoolFor;wsPoolFor=function(){const S=wsTradeSys();return _p.apply(this,arguments).filter(r=>{const R=wsRec(r);return [R.a,R.b].every(k=>wsIsOwn(k)||S.has(COMM_MAP[k].sys))})}}
+/** 拜訪請託：工房開著、交情夠、他手上沒有你的單、他那一組有你要的料。 */
+function wsqReq(cid){
+  if(!wsOn()||G.ws.halt||wsqOf(cid)||R(cid).aff<WSO().qAff)return null;
+  const O=wsqOffer(cid);if(!O)return null;
+  return {k:'wsq',name:UT('wsq.req'),desc:UT('wsq.req.d',{g:O.goods.map(k=>xName(k)).join(NAMES_SEP)})};
+}
+{const _d=dealerReqs;dealerReqs=function(cid){const L=_d.apply(this,arguments),n=npc(cid);if(n&&n.role==='guest'&&dealReady(cid)){const r=wsqReq(cid);if(r)return [r].concat(L)}return L}}
+function wsqPickHtml(cid){
+  const O=wsqOffer(cid);if(!O)return '<div class="notice">'+UT('wsq.none')+'</div>';
+  UI.s.wsqOffer=O;const T=WSO().qTurns;
+  let h='<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div><b>'+esc(nameOf(cid))+'</b> <span class="tag gray">'+esc(npcRoleLabel(npc(cid)))+'</span></div><div class="small" style="margin:5px 0">「'+esc(UT('wsq.pitch'))+'」</div></div>';
+  h+='<div class="tiny muted" style="margin:4px 0">'+UT('wsq.lead',{t:T})+'</div>';
+  O.plans.forEach(p=>{
+    h+='<div class="card" style="margin-top:4px"><div class="row"><b class="small">'+UT('wsq.plan.'+p.k)+'</b><b style="color:#9b2c3a">'+UT('wsq.per',{a:fmt(p.per)})+'</b></div>'
+      +'<div class="tiny" style="margin:3px 0">'+p.goods.map(g=>UT('wsq.item',{g:esc(xName(g.k)),q:g.q,u:fmt1(g.u)})).join('<br>')+'</div>'
+      +'<button class="pixel-btn btn-sm btn-gold" data-act="wsqTake" data-cid="'+cid+'" data-k="'+p.k+'">'+UT('btn.wsqTake')+'</button></div>';
+  });
+  return h+'<div style="margin-top:6px"><button class="pixel-btn btn-sm" data-act="kakePass">'+UT('btn.wsqPass')+'</button></div>';
+}
+{const _r=ACT.reqAsk;ACT.reqAsk=function(el){
+  if(el.dataset.k==='wsq'){BT=null;UI.showInfo(UT('wsq.pick.t',{a:nameOf(el.dataset.cid)}),wsqPickHtml(el.dataset.cid));return}
+  return _r.apply(this,arguments)}}
+ACT.wsqTake=el=>{
+  const O=UI.s.wsqOffer,cid=el.dataset.cid;if(!O||O.cid!==cid||!wsOn()||wsqOf(cid))return;
+  const p=O.plans.find(x=>x.k===el.dataset.k);if(!p)return;
+  const T=WSO().qTurns;UI.s.wsqOffer=null;
+  wsqList().push({cid,goods:p.goods.map(g=>({k:g.k,q:g.q,u:g.u})),left:T,start:G.turn+1,plan:p.k});
+  R(cid).dealT=G.turn;const r=R(cid);r.met=true;addKnown(cid);
+  const gs=p.goods.map(g=>UT('wsq.item.short',{g:xName(g.k),q:g.q})).join(NAMES_SEP);
+  logRel(cid,UT('wsq.log',{g:gs,t:T}));pushNews(NEWS('wsq.sign',{n:nameOf(cid),g:gs}));
+  UI.showInfo(UT('wsq.pick.t',{a:nameOf(cid)}),portraitHtml(cid,56)+'<div class="notice" style="margin-top:6px">'+esc(UT('wsq.signed',{n:nameOf(cid),g:gs,t:T}))+'</div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>');
+  sfx.coin();UI.render();refreshSheet();
+};
+/** 每旬交貨（生產之前）。 */
+function wsqTick(log){
+  if(!wsOn())return;
+  const O=WSO(),W=G.ws;let pay=0;
+  W.orders=wsqList().filter(o=>{
+    const n=npc(o.cid),ok=n&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
+    if(!ok){const t=NEWS('wsq.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
+    if(G.turn<o.start)return true;
+    let back=0;
+    o.goods.forEach(g=>{
+      let q=g.q;if(n.bzTrip==='rob'&&chance(O.qRobP))q=Math.ceil(q/2);
+      const room=Math.max(0,wsCapacity()-wsUsed()),take=Math.min(q,room);back+=g.q-take;
+      if(take>0){W.raw[g.k]=(W.raw[g.k]||0)+take;pay+=take*g.u}
+    });
+    if(back>0){const t=NEWS('wsq.back',{n:nameOf(o.cid),q:back});pushNews(t);log.push(t)}
+    o.left--;
+    if(o.left<=0){const t=NEWS('wsq.end',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
+    return true;
+  });
+  pay=Math.round(pay);if(pay>0){payPublic('cost:wsBuy',pay);W.qPaid=pay}else W.qPaid=0;
+}
+{const _t=wsTurn;wsTurn=function(log){try{wsqTick(log)}catch(e){console.error(e)}return _t.apply(this,arguments)}}
+/** 工房視窗：產線與原料區塊下加「求批」清單與缺料提示。 */
+function wsqHtml(){
+  const L=wsqList(),need=Object.keys(wsNeedGoods());
+  let h='<div class="card"><b class="small">'+UT('wsq.sec')+'</b>';
+  h+=L.length?L.map(o=>'<div class="tiny" style="margin-top:3px">'+UT('wsq.row',{n:esc(nameOf(o.cid)),r:esc(npcRoleLabel(npc(o.cid))),g:o.goods.map(g=>UT('wsq.item.short',{g:xName(g.k),q:g.q})).join(NAMES_SEP),t:o.left})+'</div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('wsq.noneYet')+'</div>';
+  const S=new Map();need.forEach(k=>{const tr=GTRADES.find(x=>GTRADE_SYS[x].includes(COMM_MAP[k].sys));if(tr)S.set(tr,(S.get(tr)||[]).concat([xName(k)]))});
+  if(S.size)h+='<div class="tiny muted" style="margin-top:4px">'+UT('wsq.who')+[...S].map(([tr,gs])=>UT('wsq.whoItem',{r:UT('role.guestTrade',{a:NM('gtrade',tr)}),g:gs.join(NAMES_SEP)})).join('；')+'</div>';
+  return h+'</div>';
+}
+{const _s=SHEETS.workshop;SHEETS.workshop=function(){const d=_s.apply(this,arguments);if(wsOn()&&G.ws.lv>1){const i=d.html.indexOf('<div class="card"><b class="small">'+UT('ws.sec.staff'));if(i>=0)d.html=d.html.slice(0,i)+wsqHtml()+d.html.slice(i)}return d}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
