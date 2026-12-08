@@ -638,7 +638,7 @@ const NAMES={
   /* 物品種類 */
   kind:{staple:'必需品',luxury:'奢侈品',normal:'一般品'},
   weight:{heavy:'笨重',normal:'一般',light:'輕巧'},
-  diff:{easy:'簡易',normal:'一般',hard:'困難'},
+  diff:{easy:'簡易',normal:'一般',hard:'困難',hell:'天崩'},
   /* 性向相容四級 */
   compat:[
     {label:'格格不入',desc:'志趣相悖，需花三倍力氣才能破冰。'},
@@ -1112,7 +1112,8 @@ const ODDS={
   hold:{name:'持有成本與風險（依貨值）',rate:0.003,riskDiv:400000,riskMax:0.12,lossMin:0.1,lossMax:0.35,guardCut:0.1},
   rivalEvent:{name:'同業突發事件',p:0.05,good:0.5,news:0.5},
   cartelPledged:{name:'誓言守配額卻超量被查獲（grace：超出這幾件以內不算違約；minBase：算超出幅度時配額至少當這幾件，避免配額 0、1 的奢侈品一件就算超出一倍；第四百零八節）',base:0.25,slope:0.35,max:0.9,grace:1,minBase:2},
-  guildPolicy:{name:'開局第一期的協議方針（維持／減供各半）；之後由例會投票決定。參加協議者的配額與同業目標供給，維持依難度為各自穩定供應量的 105%／100%／90%、減供一律七成',normal:0.5,normalRatio:0.9,restrictRatio:0.7,diffNormal:{easy:1.05,normal:1,hard:0.9},easyYear1:true,diffDefault:'easy'},   // diffNormal：維持期的比例依難度（簡易、一般、困難；第二百八十二節），normalRatio 只留作舊程式相容；easyYear1：簡易模式開局第一年的例會同業一律投維持（第二百八十四節）；diffDefault：開局畫面預設選的難度（第二百八十五節）
+  guildPolicy:{name:'開局第一期的協議方針（維持／減供各半）；之後由例會投票決定。參加協議者的配額與同業目標供給，維持依難度為各自穩定供應量的 105%／100%／90%（天崩同困難）、減供一律七成',normal:0.5,normalRatio:0.9,restrictRatio:0.7,diffNormal:{easy:1.05,normal:1,hard:0.9,hell:0.9},easyYear1:true,diffDefault:'easy'},   // diffNormal：維持期的比例依難度（簡易、一般、困難、天崩；第二百八十二節），normalRatio 只留作舊程式相容；easyYear1：簡易模式開局第一年的例會同業一律投維持（第二百八十四節）；diffDefault：開局畫面預設選的難度（第二百八十五節）
+  hellStart:{name:'天崩難度各流派固定的最險惡小港開局城（產地孤立＋人口極少）',grain:'city_051',marine:'city_029',timber:'city_071',mining:'city_089',textile:'city_071',medicine:'city_029',luxury:'city_071',sake:'city_054',pickle:'city_029'},
   meeting:{name:'公會例會：菓子折份量（兩）、起標、出價級距；同業跟票上限、沒你投票時投減供機率、不出價機率',lotMin:8000,lotMax:12000,start:6000,step:500,followMax:0.8,restrictP:0.6,skipP:0.25},
   guildBond:{name:'協議訂約金一期的旬數（自動續押，期滿分配違約金）',turns:9},
   cityPopulation:{name:'城市人口每九旬依全城需求被滿足的比例調整（第二百五十五節起大幅 ±1%、小幅 ±0.6%）（平常需求，不含節慶、大名行列、大相撲、夫人捧場與奢侈品冷熱；同業與你的出貨合計，每項以需求為上限、按基準價加權，九旬平均）：hi 以上 +all、mid 以上 +majority、lo 以上 −majority、lo 以下 −all',turns:9,all:0.01,majority:0.006,hi:0.80,mid:0.72,lo:0.62,min:1000},
@@ -2787,10 +2788,13 @@ const UI_TXT={
   'diff.ratio.hard':'90%',
   'set.diff.t':'<div class="card"><b class="small">⚖️ 難度</b><div class="row" style="gap:6px;margin-top:5px">',
   'set.diff.d':'<div class="tiny muted" style="margin-top:4px">{a}隨時可以換，換了馬上照新的難度算。</div>',
+  'set.diff.hellLock':'<div class="tiny muted" style="margin-top:4px">本局為天崩開局（固定於偏遠小港起步），遊戲中不可更改難度。</div>',
   'start.diff.t':'<div class="hr-title" style="color:#e5a93b;margin-top:12px">② 選擇難度</div>',
   'start.diff.easy':'協議「維持」時配額寬鬆，守約也能穩穩供貨，名聲與市佔慢慢長。',
   'start.diff.normal':'協議「維持」時照配額出貨，剛好夠穩定供貨。',
   'start.diff.hard':'協議「維持」時配額偏緊，守約就供貨不足，名聲難漲。',
+  'start.diff.hell':'鎖定各流派最險惡的偏遠小港開局（產地孤立、市場狹窄，配額同困難），開局後不可更改難度。',
+  'start.diff.hellCity':'天崩開局城：{r}·{c}（人口約 {p}）',
   'ppl.changelog':'📜 更新紀錄',
   /* —— 20_sheets.js〔purse〕 —— */
   'purse.purseTierNote':'<div class="tiny muted">私房錢滿 {a} 兩時名望多一階，不滿就少這一階。</div>',
@@ -6497,6 +6501,7 @@ const CHANGELOG=[
     '人物頭像強化身分配件：四階以上奉行戴烏紗帽與羽織金紐、名伶花魁強化簪花流蘇與振袖重領、船長藏青白紋頭巾、闇商人獨立改戴竹編斗笠與深領外褂、大番頭持大福帳帳簿，並補齊文人與地區大盤商專屬服飾配件。',
     '拜訪交涉改為「座敷對坐」小舞台：障子榻榻米對坐版面、64px 對手頭像與臉紅、三回合進度印點、三段氣氛燈、猜中「正中下懷」印章與獨立言外之意提示條。',
     '拜訪過場改為和風拉門特寫：依官署、商邸、暗巷切換門扉，前景朱漆托盤遞禮、滑門開闔現出對方 72px 頭像，節奏更俐落並與過肩座敷無縫銜接。',
+    '新增「天崩」難度：依各流派鎖定最險惡的偏遠小港開局（產地孤立、人口稀少，維持配額同困難），開局資源仍可自由選擇；選「天崩」開局後不可中途改難度，一般開局亦不可中途切換為「天崩」。',
     '調整商路畫面排版：將產地直達線與官船設定集中置於下方長說明之前，讓委託採買操作更集中。',
     '國中物卸留強化：卸留期間該貨物固定為豐收，且不受該地區的大口買付影響（大口買付期間仍可派船前往採買卸留貨）。',
     '修正工房求批旅商遇劫少送原料時，誤報成「工房倉放不下退貨」的問題，改正確顯示遇劫減半通知。',
@@ -7080,15 +7085,20 @@ function newGame(sysKey,regionPref,startTier=0,diff='normal'){
   G.cartel.policy=chance(ODDS.guildPolicy.normal)?'normal':'restrict';
   if(sysKey==='pickle')G.prodSwap=Object.assign({},PROD_SWAP);   // 醬漬問屋的局：全國魚貨產地換成醬漬貨
   G.me.given=pick(GIVEN);G.me.name=UT('me.name',{f:G.me.family,g:G.me.given});
-  // 駐節城市：人口 6 萬以上較有規模，可指定地區；一律是港口；本店所在城市不能是本業貨品的產地
+  // 駐節城市：天崩難度鎖定該流派最險惡的小港；一般難度人口 6 萬以上、港口、且本店不產本業貨
   const own=commsOfSys(sysKey).map(c=>c.name),producesOwn=ct=>own.some(n=>cityRaw(ct).includes(n));
-  const picked=regionPref&&regionPref!=='rand',regOK=c=>picked?c.region_id===regionPref:c.region_id!=='reg_central';   // 隨機開局不落在京畿圈（日後要完成帝都獻上才能遷入）
-  let cs=ALL_CITIES.filter(c=>c.population>=60000&&!producesOwn(c)&&regOK(c));
-  if(!cs.length)cs=ALL_CITIES.filter(c=>!producesOwn(c)&&(picked||c.region_id!=='reg_central'));
-  if(!cs.length)cs=ALL_CITIES.filter(c=>!producesOwn(c));
-  {const sc=cs.filter(canSea);if(sc.length)cs=sc}   // 所有流派都在港口開局（委託採買的海運要港口）
-  if(!picked&&ODDS.startEven.sys.includes(sysKey)){const rg=pick([...new Set(cs.map(c=>c.region_id))]);cs=cs.filter(c=>c.region_id===rg)}   // 先平均抽地區、再抽城（魚屋，第二百八十一節）
-  G.cityId=pick(cs).id;
+  const hellId=G.diff==='hell'&&ODDS.hellStart&&ODDS.hellStart[sysKey];
+  if(hellId&&CITY(hellId)){
+    G.cityId=hellId;
+  }else{
+    const picked=regionPref&&regionPref!=='rand',regOK=c=>picked?c.region_id===regionPref:c.region_id!=='reg_central';   // 隨機開局不落在京畿圈（日後要完成帝都獻上才能遷入）
+    let cs=ALL_CITIES.filter(c=>c.population>=60000&&!producesOwn(c)&&regOK(c));
+    if(!cs.length)cs=ALL_CITIES.filter(c=>!producesOwn(c)&&(picked||c.region_id!=='reg_central'));
+    if(!cs.length)cs=ALL_CITIES.filter(c=>!producesOwn(c));
+    {const sc=cs.filter(canSea);if(sc.length)cs=sc}   // 所有流派都在港口開局（委託採買的海運要港口）
+    if(!picked&&ODDS.startEven.sys.includes(sysKey)){const rg=pick([...new Set(cs.map(c=>c.region_id))]);cs=cs.filter(c=>c.region_id===rg)}   // 先平均抽地區、再抽城（魚屋，第二百八十一節）
+    G.cityId=pick(cs).id;
+  }
   G.supplySeed=hashStr('originSupply|'+G.rs+'|'+G.cityId);   // 本局固定的產地月度供貨種子
   G.cityPopulation=parseInt(CITY(G.cityId).population,10)||0;
   G.supplyQuarter={stable:0,unstable:0,turns:0};
@@ -11236,9 +11246,10 @@ SHEETS.menu=()=>{
 /** 設定裡的難度（第三百九十四節）：三檔隨時可換，馬上照新的比例算協議配額與同業出貨。 */
 function diffSettingsHtml(){
   if(!G)return '';const cur=diffNow();
+  if(cur==='hell')return UT('set.diff.t')+'<button class="pixel-btn btn-sm btn-red" disabled style="flex:1">'+NM('diff','hell')+'</button></div>'+UT('set.diff.hellLock')+'</div>';
   return UT('set.diff.t')+['easy','normal','hard'].map(k=>'<button class="pixel-btn btn-sm '+(cur===k?'btn-gold':'')+'" data-act="setDiff" data-k="'+k+'" style="flex:1">'+NM('diff',k)+'</button>').join('')+'</div>'+UT('set.diff.d',{a:UT('start.diff.'+cur)})+'</div>';
 }
-ACT.setDiff=el=>{const k=el.dataset.k;if(!G||!ODDS.guildPolicy.diffNormal[k]||k===diffNow())return;G.diff=k;save();sfx.tap();toast(MSG('setDiff.ok',{a:NM('diff',k)}));refreshSheet();UI.render()};
+ACT.setDiff=el=>{const k=el.dataset.k;if(!G||diffNow()==='hell'||k==='hell'||!ODDS.guildPolicy.diffNormal[k]||k===diffNow())return;G.diff=k;save();sfx.tap();toast(MSG('setDiff.ok',{a:NM('diff',k)}));refreshSheet();UI.render()};
 /** 開關音效。 */
 /** 放棄並重開。 */
 ACT.newLife=()=>{if(UI.s.sheetLock||confirm(UT('ppl.newLife'))){UI.s.sheetLock=false;UI.s.sheet=null;UI.s.startDeck=null;UI.s.startTier=0;UI.s.startSys=null;$('#sheet-bd').classList.add('hidden');clearSave();G=null;musicWant(null);UI.showStart()}};
@@ -11548,7 +11559,8 @@ UI.showStart=function(){
   h+=UT('ppl.showStart.3');
   h+=UI.s.startDeck.map((key,i)=>{const s=SYS_BY_KEY[key],t=START_TIERS[i];return '<div class="sys-card '+(UI.s.startTier===i?'sel':'')+'" data-act="pickSys" data-k="'+s.key+'" data-t="'+i+'"><h3>'+s.firm+'·'+s.name+' <span class="tag gold">'+s.style+'</span></h3><div class="small">'+s.tip+'</div><div class="tiny muted" style="margin-top:2px">▸ '+UT('ppl.showStart.4',{a:t.perk,b:t.res})+'</div></div>'}).join('');
   if(!ODDS.guildPolicy.diffNormal[UI.s.startDiff])UI.s.startDiff=ODDS.guildPolicy.diffDefault;   // 難度（第二百八十二節）；預設簡易（第二百八十五節）
-  h+=UT('start.diff.t')+'<div style="text-align:center">'+['easy','normal','hard'].map(k=>'<span class="pill '+(UI.s.startDiff===k?'on':'')+'" style="font-size:15px;padding:3px 14px" data-act="pickDiff" data-k="'+k+'">'+NM('diff',k)+'</span>').join('')+'</div><div class="tiny" style="color:#cfc6b6;text-align:center;margin-top:3px">'+UT('start.diff.'+UI.s.startDiff)+'</div>';
+  const hellCt=UI.s.startDiff==='hell'&&ODDS.hellStart&&CITY(ODDS.hellStart[UI.s.startSys]);
+  h+=UT('start.diff.t')+'<div style="text-align:center">'+['easy','normal','hard','hell'].map(k=>'<span class="pill '+(UI.s.startDiff===k?'on':'')+'" style="font-size:15px;padding:3px 12px'+(k==='hell'&&UI.s.startDiff==='hell'?';background:#9b2c3a;border-color:#9b2c3a;color:#fff':'')+'" data-act="pickDiff" data-k="'+k+'">'+NM('diff',k)+'</span>').join('')+'</div><div class="tiny" style="color:#cfc6b6;text-align:center;margin-top:3px">'+UT('start.diff.'+UI.s.startDiff)+(hellCt?'<br><span style="color:#f2cb57">'+UT('start.diff.hellCity',{r:REG_NAME(hellCt.region_id),c:hellCt.name,p:fmt(hellCt.population)})+'</span>':'')+'</div>';
   h+='<button class="pixel-btn btn-red" style="width:100%;padding:10px;margin-top:14px;font-size:17px" data-act="begin">'+UT('btn.begin')+'</button>';
   h+=saveIoHtml(!!sv);                               // 匯出（有存檔時）與匯入存檔（26_system.js〔saveio〕）
   h+='<button class="pixel-btn" style="width:100%;padding:7px;margin-top:12px" data-act="changelog">'+UT('btn.changelog')+'</button>';   // 更新紀錄（07_changelog.js）
