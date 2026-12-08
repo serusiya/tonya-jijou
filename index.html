@@ -1256,7 +1256,7 @@ const ODDS={
     washEvil:2,
     luxGift:{aff:[12,18],turns:9,boostTurns:3,boostP:0.45,patP:0.75,patQty:1.3,patPrice:1.15,dryCut:2}
   }
-  ,blackMarket:{name:'裡巷黑市（第二期：一～三層，全走私房錢）：闇商累積交易額或總資產解鎖一層；二三四層門檻；一層本業貨價格成數、進入本城市場比例（1/3）、收納倍率（3倍）、風聲；二三層不壓價基準、節慶災情加成、風聲',
+  ,blackMarket:{name:'裡巷黑市（一～三層匿名訂單，全走私房錢；四層地區大盤商）：解鎖門檻；每級同時 1～5 張單、期限 3～5 旬；一層本業貨 1/3 進本城市場、風聲；二三層違禁品單價與節慶災情加成、風聲',
     unlockSmug:5000,unlockWorth:50000,
     t2Vol:15000,t2Worth:80000,
     t3Vol:50000,t3Worth:120000,
@@ -1264,6 +1264,10 @@ const ODDS={
     t1Mult:0.90,t1Local:1/3,t1CapMul:3,t1Heat:0.05,
     t2Free:80,t2HotMul:1.15,t2Heat:0.12,
     t3Free:80,t3HotMul:1.18,t3Heat:0.25,
+    ord:{min:1,max:5,dur:[3,5],
+      t1Qty:[0.8,2.5],t1LuxQty:[2,8],t1LuxP:0.18,t1Mul:[0.95,1.15],
+      t2Qty:[5,25],t2Mul:[1.05,1.25],
+      t3Qty:[4,18],t3Mul:[1.15,1.40]},
     t4InitAff:20,t4TaskAff:30,t4RefuseCd:3,t4ReqAff:60,
     t4Task:{ownQty:1000,xQty:200,contraQty:[10,15],popRate:1.03,shipQty:[40,80]},
     t4Drop:{luxBurst:25,wash:35,noBuyout:35,kenjo:40,stop:40,vipBuy:50},
@@ -5092,7 +5096,8 @@ Object.assign(UI_TXT,{
   'lit.hint70':'交情已深，單憑銀兩難再拉近，宜於出遊、祭典或花街偶遇相聚。',
   'lit.ready':'交情已滿，可請他動筆（一次好感 −35）。',
   'lit.jailed':'因筆禍暫遭官府問話，尚餘 {n} 旬。',
-  'lit.btn.write':'✍️ 請託動筆',
+  'lit.btn.write':'✍️ 請他動筆',
+  'lit.req.desc':'特殊請託：託其撰文吹捧貨品／官員、詆毀對手，或為商號撰文洗白（成事後好感 −35）。',
   'btn.litMeet':'登門投帖 ▶',
   'btn.litSelect':'選擇',
   'lit.pick.t':'✍️ 請託文人動筆：{n}',
@@ -5122,17 +5127,17 @@ Object.assign(UI_TXT,{
   'ho.greedyNote':'（貪欲更熾，尋常小錢已難入眼）',
   'bm.locked':'裡巷深處門禁森嚴。須於闇商人處累積往來滿 {s} 兩，或商號總資產達 {w} 兩，方能踏入一層。',
   'bm.stat':'總資產約 {w} 兩｜黑市累積往來 {v} 兩（全以私房錢結算）',
-  'bm.t1.title':'🏮 一層·本地暗盤（本業貨）',
-  'bm.t1.desc':'不受協議與季節限制，三分之一流入本城市場、其餘轉往外城，收納量充裕，不算公會超賣。',
+  'bm.t1.title':'🏮 一層·本地暗盤（本業貨訂單）',
+  'bm.t1.desc':'不具名買家張貼暗盤求購單，須依指定品項與件數一次交清；僅三分之一流入本城市場，不算公會超賣。',
   'bm.t1.cap':'本旬尚可收 {n} 件｜單價 {p} 兩（私房錢）',
   'bm.t1.sell':'暗盤脫手（進私房錢 {a} 兩）',
   'bm.t1.none':'倉中暫無可脫手的本業貨。',
-  'bm.t2.title':'🍷 二層·低危違禁品',
+  'bm.t2.title':'🍷 二層·低危違禁品（匿名訂單）',
   'bm.t2.lock':'須黑市往來滿 {v} 兩或總資產達 {w} 兩開啟。',
-  'bm.t2.desc':'常態大額收購珍陀酒、珈琲豆、琉球黑糖，不受節慶與災情限制。',
-  'bm.t3.title':'🎯 三層·高危違禁品',
+  'bm.t2.desc':'匿名買家懸賞求購珍陀酒、珈琲豆、琉球黑糖，須照單自密庫一次交清。',
+  'bm.t3.title':'🎯 三層·高危違禁品（匿名訂單）',
   'bm.t3.lock':'須黑市往來滿 {v} 兩或總資產達 {w} 兩開啟。',
-  'bm.t3.desc':'常態大額收購火繩槍、鴉片，利潤豐厚，風聲亦較重。',
+  'bm.t3.desc':'匿名買家高價求購火繩槍、鴉片，須照單自密庫一次交清，利潤豐厚而風聲亦重。',
   'bm.t4.title':'🏯 四層·地區大盤商',
   'bm.t4.lock':'須黑市往來滿 {v} 兩且總資產達 {w} 兩，方能遞帖拜見地區級大盤商。',
   'bm.t4.ready':'地區大盤商不收尋常賄賂，須替其辦成差事方增交情（每成一件好感 +30）；好感滿 60 即可開口請託。',
@@ -5181,6 +5186,12 @@ Object.assign(UI_TXT,{
   'bm.contra.none':'密庫中沒有這一層收購的違禁品。',
   'bm.contra.row':'密庫 {q} 件｜每件約 {p} 兩（私房錢）',
   'bm.contra.sell':'全數脫手（進私房錢 {a} 兩）',
+  'bm.ord.buyers':'無名茶客|城南暗戶|浪人掮客|海港密使|某藩家臣|花街熟客|夜行商旅|深巷買辦|無籍船主|舊家管家',
+  'bm.ord.empty':'本層眼下暫無未結匿名訂單，下旬將有新單流入。',
+  'bm.ord.left':'尚餘 {n} 旬',
+  'bm.ord.meta':'需 {q} 件（現有 {h} 件）｜單價 {p} 兩',
+  'bm.ord.take':'接單供貨（進私房錢 {a} 兩）',
+  'bm.ord.short':'貨量不足（尚缺 {d} 件）',
   'bt.stage.hit':'正中下懷',
   'bt.stage.giftOk':'投其所好',
   'bt.stage.mood.0':'初坐觀望',
@@ -5809,6 +5820,8 @@ Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'bm.soldContra':'黑市脫手{g} × {q}，進私房錢 {a} 兩。',
   'bm.noCap':'本旬這一項貨在暗盤已收滿了。',
   'bm.noStock':'手上沒有足夠的貨。',
+  'bm.ord.gone':'這張匿名訂單已經撤下或結案了。',
+  'bm.ord.done':'已向「{b}」交付{g} × {q}，進私房錢 {a} 兩。',
   'bm.t4.noAff':'大盤商好感不足，需要 {a} 以上。',
   'bm.t4.taskNew':'{n}交派了新差事：{d}',
   'bm.t4.taskRefuse':'你婉拒了這件差事，過幾旬再來聽候吩咐。',
@@ -6467,7 +6480,7 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  * ===================================================================== */
 const CHANGELOG=[
   {date:'2026年12月8日',items:[
-    '修正大盤停貨與懲罰冷卻期間，因隨機波動與市佔減速疊加導致市佔率無故持續下滑的問題。',
+    '修正大盤停貨與懲罰冷卻期間，因市佔懲罰與配額／同業供給形成正回饋死循環、以及波動疊加導致市佔率一路歸零的問題，並自動修正受影響的舊存檔。',
     '主畫面場景左下角的庫存改為清晰標籤，顯示「庫存 目前/上限」。',
     '新增超量出貨退貨：超出城中本旬需求的貨將退回倉庫並承受額外折損，不計入出貨與營收。',
     '吉原花街第一期改版：分為遊廓、文人雅集、裡巷黑市（預備）三分頁；遊廓可贈自家奢侈品給花魁帶動貴人風潮並縮短冷清；新增文人系統（70 以上靠偶遇慢磨至 100，動筆扣 35 可吹捧貨品／工房／官員或詆毀同業／官員）；五六階官員改制（貪官 30 以上更貪、一般 60 以上不吃賄賂加好感、清官 30 以上須靠文人吹捧）。',
@@ -6476,6 +6489,8 @@ const CHANGELOG=[
     '人物頭像強化身分配件：四階以上奉行戴烏紗帽與羽織金紐、名伶花魁強化簪花流蘇與振袖重領、船長藏青白紋頭巾、闇商人獨立改戴竹編斗笠與深領外褂、大番頭持大福帳帳簿，並補齊文人與地區大盤商專屬服飾配件。',
     '拜訪交涉改為「座敷對坐」小舞台：障子榻榻米對坐版面、64px 對手頭像與臉紅、三回合進度印點、三段氣氛燈、猜中「正中下懷」印章與獨立言外之意提示條。',
     '拜訪過場改為和風拉門特寫：依官署、商邸、暗巷切換門扉，前景朱漆托盤遞禮、滑門開闔現出對方 72px 頭像，節奏更俐落並與過肩座敷無縫銜接。',
+    '裡巷黑市一～三層改為匿名訂單制：每層張貼 1～5 張限期 3～5 旬的匿名求購單，須依指定品項與件數現貨交清，手上有貨可同旬連吃多單。',
+    '文人雅集資訊面板統一為標準人物拜訪卡，「請他動筆」改為好感滿 100 時拜訪打贏才出現的特殊請託。',
     '轉場插圖全面改為統一的江戶浮世繪木版畫風格（WebP 壓縮內嵌）：替換江戶商街、古寺參道、秘境溫泉，並新增奉行所白洲、公會例會座敷、吉原夜櫻三幅場景。',
   ]},
   {date:'2026年12月7日',items:[
@@ -6870,7 +6885,7 @@ const GTRADES=['rice','food','wood','silk'];
 const GTRADE_SYS={rice:['grain','sake'],food:['medicine','marine','pickle'],wood:['timber','mining'],silk:['textile','luxury']};
 function guestTrade(n){if(!n||n.role!=='guest')return null;if(!GTRADE_SYS[n.gtr])n.gtr=pick(GTRADES);return n.gtr}
 /** 畫面上顯示的身分：旅商寫「旅商 某某相關」，其他身分照名稱表。 */
-function npcRoleLabel(n){if(!n)return '';return n.role==='guest'?UT('role.guestTrade',{a:NM('gtrade',guestTrade(n))}):(ROLE_LABEL[n.role]||'')}
+function npcRoleLabel(n){if(!n)return '';if(n.role==='guest')return UT('role.guestTrade',{a:NM('gtrade',guestTrade(n))});if(n.role==='literati'&&typeof litStyleName==='function')return (ROLE_LABEL.literati||'')+'·'+litStyleName(n);return ROLE_LABEL[n.role]||''}
 /** 檢查本城旅商的行當：沒分的補上（補人數最少的行當），某種沒人時把人最多那種裡、你沒見過的一位改行。 */
 function ensureGuestTrades(cityId){
   if(!G||!G.world)return;
@@ -7761,29 +7776,34 @@ function shareAdjust(me,rows,otherShare){
   }
   if(s!==me.share){const a=1-otherShare-me.share,b=1-otherShare-s;rows.forEach(r=>{if(a>0)r.share=r.share*b/a});me.share=s}
 }
-/** 大盤制裁的市佔增跌幅（第三百七十四節）：進入停貨或懲罰冷卻期時記下基準錨點（base／baseAdj），
- *  之後每旬改以 raw 偏離錨點的幅度計算（漲幅乘 mul.up、跌幅乘 mul.down），避免逐旬累加放大隨機波動造成棘輪失血；
- *  沒有懲罰時，被壓下的差距每旬收回 ODDS.dapan.pen.heal。
- *  G.shareDp={turn,rawP,adjP,raw,adj,key,base,baseAdj}：同一旬重算多次結果一致。 */
+/** 大盤制裁的市佔增跌幅（第三百七十四節）：
+ *  - 懲罰期間若 raw 仍高於上旬懲罰後市佔（prev），代表只是近期出貨占比往 prev 收斂，不再重複乘 mul.down，避免正回饋死循環把市佔一路拖到 0%。
+ *  - 僅在 raw 實質跌破 prev 且超過隨機波動死區（1.5%）時，超出部分才乘 mul.down；上漲時照 mul.up 緩漲；並設相對底線（至少保留 raw 的一半）以防止極端崩盤與救回舊存檔。
+ *  - 沒有懲罰時，被壓下的差距每旬收回 ODDS.dapan.pen.heal。
+ *  G.shareDp={turn,rawP,adjP,raw,adj,key}：同一旬重算多次結果一致。 */
 function shareDp(me,rows,otherShare){
-  const K=G.shareDp||(G.shareDp={turn:G.turn,rawP:null,adjP:null,raw:null,adj:null,key:null,base:null,baseAdj:null});
+  const K=G.shareDp||(G.shareDp={turn:G.turn,rawP:null,adjP:null,raw:null,adj:null,key:null});
   if(K.turn!==G.turn){K.rawP=K.raw;K.adjP=K.adj;K.turn=G.turn}
   const raw=me.share,mul=typeof dpShareMul==='function'?dpShareMul():null;
+  const floor=Math.max(Math.min(raw,0.005),raw*0.5);
   let s=raw;
   if(mul){
-    if(K.key!==mul.k||K.base==null||K.baseAdj==null){
-      K.key=mul.k;
-      K.base=K.rawP!==null?K.rawP:raw;
-      K.baseAdj=K.adjP!==null?K.adjP:raw;
+    if(K.key!==mul.k)K.key=mul.k;
+    const prev=K.adjP!==null?clamp(K.adjP,floor,raw):raw;
+    if(raw<prev){
+      const drop=prev-raw,dz=0.015,ex=Math.max(0,drop-dz);
+      s=prev-Math.min(drop,dz)-ex*mul.down;
+    }else if(K.rawP!==null&&raw>K.rawP){
+      s=prev+(raw-K.rawP)*mul.up;
+    }else{
+      s=prev;
     }
-    const d=raw-K.base;
-    s=K.baseAdj+d*(d>0?mul.up:mul.down);
-    s=clamp(s,Math.min(raw,0.005),raw);
+    s=clamp(s,floor,raw);
   }else{
-    K.key=null;K.base=null;K.baseAdj=null;
+    K.key=null;
     if(K.rawP!==null&&K.adjP!==null){
       s=raw-Math.max(0,K.rawP-K.adjP)*(1-ODDS.dapan.pen.heal);
-      s=clamp(s,Math.min(raw,0.005),raw);
+      s=clamp(s,floor,raw);
     }
   }
   K.raw=raw;K.adj=s;
@@ -14644,7 +14664,7 @@ function specialList(cid){
 }
 /** 這次可開口的請託：一般請託＋好感 100 的特殊請託。 */
 function reqList(cid){
-  const n=npc(cid);if(!n)return [];if(!n.pos)return dealerReqs(cid);   // 商人請託：調貨、銷貨、臨時打工、代售與脫手（25_guild.js〔dealers〕）
+  const n=npc(cid);if(!n)return [];if(n.role==='literati')return typeof litWriteReqs==='function'?litWriteReqs(cid):[];if(!n.pos)return dealerReqs(cid);   // 文人特殊請託（好感 100）；商人請託：調貨、銷貨、臨時打工、代售與脫手（25_guild.js〔dealers〕）
   return favorList(cid).filter(f=>n.pos.rank>=f.rank&&!(f.apply&&(favorDone(f,n)||favorPending(f)))&&!(f.once&&regionHeld(f.k,n))&&!(f.k==='lessen'&&(G.lessen||0)>0)).filter(f=>!(f.apply&&favorSkip(f,n))).filter(f=>!(f.faceOnly&&foreignReg(n))).concat(farReg(n)?[]:specialList(cid));   // 外地官員沒有特殊請託；只能當面的請託不能寫信求（第三百六十八節）
 }
 function requestHtml(cid,msg,blush){   // blush：拜訪打穿後延續這一場的臉紅（第三百四十三節）
@@ -14661,6 +14681,7 @@ function reconcilePick(cid){
 const REQ_AFF={normal:10,apply:20,lessen:30,special:30};
 ACT.reqAsk=el=>{
   const cid=el.dataset.cid,k=el.dataset.k,r=R(cid);BT=null;
+  if(k==='sp_litWrite'){if(typeof litOpenMenu==='function')litOpenMenu(cid);return}   // 文人特殊請託（好感 100）：打開動筆選單
   const sp=specialList(cid).find(x=>x.k===k);
   if(sp&&sp.special==='kessho'&&!el.dataset.t){if(G.gold<ODDS.f8.kesshoGold){toast(MSG('f8.shortGold',{a:fmt(ODDS.f8.kesshoGold)}));return}UI.showInfo(UT('f8.pickTitle',{a:nameOf(cid)}),kesshoPick(cid));return}   // 闕所：先挑對象（29_favors.js〔favor8〕）
   if(sp){
@@ -24147,30 +24168,14 @@ function flLuxGoods(){
 /* ---------- 花街三分頁（遊廓／文人雅集／裡巷黑市） ---------- */
 ACT.flTab=el=>{UI.s.flTab=el.dataset.k||'courtesan';sfx.tap();refreshSheet()};
 function litCardHtml(n){
-  const cid=n.cid,c=CH(cid),r=R(cid),aff=Math.round(r.aff||0),jl=jailed(n);
-  let h='<div class="card" data-cid="'+cid+'">'+portraitBtn(cid,48);
-  h+='<div class="row"><div><b>'+esc(c.name)+'</b> <span class="tag purple">'+esc(litStyleName(n))+'</span></div>';
-  if(r.bond)h+='<span class="tag '+affCls(aff)+'">'+affWord(aff)+' '+aff+'</span>';
-  h+='</div>';
-  h+='<div class="tiny muted" style="margin:2px 0">'+esc((c.family_summary||'').slice(0,46))+'……</div>';
-  if(jl){
-    h+='<div class="tiny" style="color:#9b2c3a">'+UT('lit.jailed',{n:Math.max(1,(n.jailUntil||0)-G.turn)})+'</div></div>';
-    return h;
+  const cid=n.cid,c=CH(cid);
+  if(jailed(n)){
+    return '<div class="card locked" data-cid="'+cid+'">'+portraitBtn(cid,56)
+      +'<div class="row"><div><b>'+esc(c.name)+'</b> <span class="tag gray">'+esc(npcRoleLabel(n))+'</span></div></div>'
+      +'<div class="text-brief muted" style="margin:2px 0">'+esc((c.family_summary||'').slice(0,46))+'……</div>'
+      +'<div class="tiny" style="color:#9b2c3a">'+UT('lit.jailed',{n:Math.max(1,(n.jailUntil||0)-G.turn)})+'</div></div>';
   }
-  if(r.bond){
-    h+='<div style="margin:3px 0">'+bar(aff,100,'gold')+'</div>';
-    if(aff>=LTO().needAff)h+='<div class="tiny" style="color:#1e7e34;font-weight:bold">'+UT('lit.ready')+'</div>';
-    else if(aff>=LTO().slowAt)h+='<div class="tiny muted">'+UT('lit.hint70')+'</div>';
-    const sel='<select class="gift-sel" style="width:100%;margin-top:3px">'+GIFTS.map(g=>'<option value="'+g.k+'">'+g.icon+' '+g.name+'</option>').join('')+'</select>';
-    h+=(aff<FRIEND_AFF?sel:'');
-    h+='<div class="grid2" style="margin-top:4px">'
-      +'<button class="pixel-btn btn-sm" data-act="visit" data-cid="'+cid+'">'+UT('btn.visit')+'</button>'
-      +(aff>=LTO().needAff?'<button class="pixel-btn btn-sm btn-gold" data-act="litOpen" data-cid="'+cid+'">'+UT('lit.btn.write')+'</button>':'<button class="pixel-btn btn-sm" disabled>'+UT('lit.btn.write')+'</button>')
-      +'</div>';
-  }else{
-    h+='<button class="pixel-btn btn-sm btn-gold" style="width:100%;margin-top:4px" data-act="meet" data-cid="'+cid+'">'+UT('btn.litMeet')+'</button>';
-  }
-  return h+'</div>';
+  return personBlock(cid,'flower');
 }
 function litTabHtml(){
   litEnsure();
@@ -24226,14 +24231,20 @@ ACT.oLuxGift=el=>{
   sfx.gift();toast(MSG('fl.lux.done',{n:nameOf(cid),g:c.short,a:gain})+extra,5200);
   save();UI.render();refreshSheet();
 };
-/* ---------- 文人請託動筆（好感 100 才可，扣 35） ---------- */
-ACT.litOpen=el=>{
-  const cid=el.dataset.cid,n=npc(cid),r=R(cid);
+/* ---------- 文人特殊請託：請他動筆（好感 100 才會出現在請託選單，成事扣 35） ---------- */
+function litWriteReqs(cid){
+  const n=npc(cid),r=R(cid);
+  if(!n||n.role!=='literati'||jailed(n)||(r.aff||0)<LTO().needAff)return [];
+  return [{k:'sp_litWrite',name:UT('lit.btn.write'),desc:UT('lit.req.desc')}];
+}
+function litOpenMenu(cid){
+  const n=npc(cid),r=R(cid);
   if(!n||jailed(n)){toast(MSG('lit.jailed'));return}
   if((r.aff||0)<LTO().needAff){toast(MSG('lit.need100'));return}
   const btn=(k)=>'<div class="card" style="margin:4px 0"><div class="row"><b>'+UT('lit.act.'+k)+'</b><button class="pixel-btn btn-sm btn-gold" data-act="'+(k==='wash'?'litDo':'litPick')+'" data-cid="'+cid+'" data-k="'+k+'" data-t="wash">'+UT('btn.litSelect')+'</button></div><div class="tiny muted" style="margin-top:2px">'+UT('lit.act.'+k+'.d')+'</div></div>';
   UI.showInfo(UT('lit.pick.t',{n:nameOf(cid)}),'<div class="tiny muted" style="margin-bottom:4px">'+UT('lit.pick.lead',{n:esc(nameOf(cid))})+'</div>'+btn('praiseGood')+btn('praiseOff')+btn('slanderRival')+btn('slanderOff')+btn('wash'));
-};
+}
+ACT.litOpen=el=>litOpenMenu(el.dataset.cid);
 ACT.litPick=el=>{
   const cid=el.dataset.cid,k=el.dataset.k;let title='',rows=[];
   if(k==='praiseGood'){
@@ -24421,17 +24432,20 @@ function litTick(log){
 /* ═════ [blackmarket] ═════ */
 'use strict';
 /* =====================================================================
- * 裡巷黑市（第二期：一～三層，全走私房錢；第四層預留給第三期大盤商）
+ * 裡巷黑市（一～三層匿名訂單制，全走私房錢；第四層為地區大盤商）
  *  - 解鎖一層：闇商人累積交易滿 5,000 兩，或總資產達 50,000 兩。
- *  - 一層（本業貨暗盤）：不受季節限制、收納量為本城需求 3 倍；僅 1/3 進本城市場影響收市價，不算公會超賣。
- *  - 二層（低危違禁品：珍陀酒、珈琲豆、琉球黑糖）：不受節慶災情限制，節慶災情另有高價加成。
- *  - 三層（高危違禁品：火繩槍、鴉片）：同上，利潤與風聲更高。
+ *  - 一～三層皆由不具名人士張貼求購訂單：每層 1～5 張，每張持續 3～5 旬。
+ *  - 玩家只能依訂單指定品項與數量現貨一次交清（不可自由選貨調量），手上有貨可同旬連吃多單。
+ *  - 一層（本業貨暗盤）：僅 1/3 進本城市場影響收市價，不算公會超賣。
+ *  - 二層（低危違禁品：珍陀酒、珈琲豆、琉球黑糖）、三層（高危違禁品：火繩槍、鴉片）。
  *  - 全部貨款均入私房錢（G.gold），並累計黑市往來額（G.bm.vol）。
  * ===================================================================== */
 const BMO=()=>ODDS.blackMarket;
 function bmS(){
-  const B=G.bm||(G.bm={smugVol:0,vol:0,turn:G.turn,sold:{},opened:false});
-  if(B.turn!==G.turn){B.turn=G.turn;B.sold={}}
+  const B=G.bm||(G.bm={smugVol:0,vol:0,turn:G.turn,opened:false});
+  if(B.turn!==G.turn){B.turn=G.turn}
+  if(!B.orders||typeof B.orders!=='object')B.orders={1:[],2:[],3:[]};
+  if(!B.ordSeq)B.ordSeq=1;
   return B;
 }
 /** 商號總資產估值（現款＋私房錢＋本業與他行庫存＋密庫）。 */
@@ -24453,32 +24467,80 @@ function bmLevel(){
   return lv;
 }
 const bmT4Ready=()=>{const B=bmS(),O=BMO();return (B.vol||0)>=O.t4Vol&&bmWorth()>=O.t4Worth};
-/** 一層本旬剩餘收納量（本城需求 3 倍減本旬已收）。 */
-function bmT1Cap(name){
-  const B=bmS(),m=G.mk&&G.mk[name];if(!m)return 0;
-  const tot=Math.max(10,Math.round(m.D*BMO().t1CapMul));
-  return Math.max(0,tot-(B.sold[name]||0));
+/** 產生一張匿名黑市訂單（tier: 1 本業貨、2 低危違禁品、3 高危違禁品）。 */
+function bmMakeOrder(tier){
+  const B=bmS(),O=BMO(),R=O.ord;
+  const buyers=UT('bm.ord.buyers').split('|').filter(Boolean);
+  const buyer=pick(buyers),dur=rint(R.dur[0],R.dur[1]),until=G.turn+dur-1;
+  if(tier===1){
+    const pool=mkTrade().filter(c=>!sakeBanned(c.name)&&G.mk&&G.mk[c.name]);
+    if(!pool.length)return null;
+    const lux=pool.filter(c=>c.luxury),gen=pool.filter(c=>!c.luxury);
+    const c=(lux.length&&(!gen.length||chance(R.t1LuxP)))?pick(lux):pick(gen);
+    const m=G.mk[c.name];
+    const qty=c.luxury?rint(R.t1LuxQty[0],R.t1LuxQty[1]):Math.max(5,Math.round((m.D||20)*(R.t1Qty[0]+rnd()*(R.t1Qty[1]-R.t1Qty[0]))));
+    const mul=R.t1Mul[0]+rnd()*(R.t1Mul[1]-R.t1Mul[0]);
+    const price=Math.max(1,Math.round(marketQuote(c.name)*mul*10)/10);
+    return {id:B.ordSeq++,tier:1,buyer,item:c.name,qty,price,total:Math.round(qty*price),until};
+  }
+  const items=SMUG_ITEMS.filter(i=>tier===2?i.danger===1:i.danger>=2);
+  if(!items.length)return null;
+  const it=pick(items),qRng=tier===2?R.t2Qty:R.t3Qty,mRng=tier===2?R.t2Mul:R.t3Mul;
+  const qty=rint(qRng[0],qRng[1]);
+  const free=tier===3?O.t3Free:O.t2Free;
+  const hot=typeof blackMarketOpen==='function'&&blackMarketOpen()?(tier===3?O.t3HotMul:O.t2HotMul):1;
+  const mul=mRng[0]+rnd()*(mRng[1]-mRng[0]);
+  const price=Math.max(1,Math.round(smugPrice(it.k,qty,free)*mul*hot*10)/10);
+  return {id:B.ordSeq++,tier,buyer,item:it.k,qty,price,total:Math.round(qty*price),until};
 }
-const bmT1Price=name=>Math.max(1,Math.round(marketQuote(name)*BMO().t1Mult*10)/10);
-/** 二／三層違禁品單價（節慶／災情加成）。 */
-function bmContraPrice(k,q,tier){
-  const O=BMO(),free=tier===3?O.t3Free:O.t2Free,hot=typeof blackMarketOpen==='function'&&blackMarketOpen()?(tier===3?O.t3HotMul:O.t2HotMul):1;
-  return Math.round(smugPrice(k,q,free)*hot*10)/10;
+/** 清理過期單並於換旬或首次開啟各層時補單（每層維持 1～5 張）。 */
+function bmRefreshOrders(){
+  const B=bmS(),O=BMO(),R=O.ord,lv=bmLevel();
+  if(lv<=0)return;
+  const newTurn=B.ordTurn!==G.turn;
+  B.ordInit=B.ordInit||{};
+  [1,2,3].forEach(t=>{
+    let arr=Array.isArray(B.orders[t])?B.orders[t]:[];
+    arr=arr.filter(o=>o&&o.until>=G.turn&&(t!==1||(COMM_MAP[o.item]&&G.mk&&G.mk[o.item]&&!sakeBanned(o.item))));
+    B.orders[t]=arr;
+    if(t>lv)return;
+    const first=!B.ordInit[t];
+    if(first){
+      B.ordInit[t]=true;
+      const want=rint(Math.max(R.min,2),Math.min(R.max,4));
+      while(arr.length<want){const o=bmMakeOrder(t);if(!o)break;arr.push(o)}
+    }else if(newTurn){
+      const add=arr.length<R.min?rint(R.min,Math.min(R.max,3)):rint(0,2);
+      for(let i=0;i<add&&arr.length<R.max;i++){const o=bmMakeOrder(t);if(o)arr.push(o)}
+    }
+  });
+  if(newTurn)B.ordTurn=G.turn;
 }
-function bmContraCard(tier,items){
-  const O=BMO(),lv=bmLevel(),hot=typeof blackMarketOpen==='function'&&blackMarketOpen();
+/** 單一層級的匿名訂單區塊（tier 1～3）。 */
+function bmOrderTierCard(tier){
+  const B=bmS(),O=BMO(),lv=bmLevel(),hot=tier>=2&&typeof blackMarketOpen==='function'&&blackMarketOpen();
   let h='<div class="card"><div class="row"><b class="small">'+UT('bm.t'+tier+'.title')+'</b>'+(hot&&lv>=tier?'<span class="tag gold">'+UT('bm.hot')+'</span>':'')+'</div>';
   if(lv<tier){
     const needV=tier===2?O.t2Vol:O.t3Vol,needW=tier===2?O.t2Worth:O.t3Worth;
     return h+'<div class="tiny muted" style="margin-top:3px">'+UT('bm.t'+tier+'.lock',{v:fmt(needV),w:fmt(needW)})+'</div></div>';
   }
   h+='<div class="tiny muted" style="margin-top:2px">'+UT('bm.t'+tier+'.desc')+'</div>';
-  const C=contra(),have=items.filter(i=>(C[i.k]||0)>0);
-  if(!have.length)return h+'<div class="tiny muted" style="margin-top:4px">'+UT('bm.contra.none')+'</div></div>';
-  have.forEach(i=>{
-    const q=C[i.k],p=bmContraPrice(i.k,q,tier),net=Math.round(p*q);
-    h+='<div class="card" style="margin:4px 0;background:#fff9ee"><div class="row"><b class="small">'+i.icon+' '+esc(i.name)+'</b><span class="tiny muted">'+UT('bm.contra.row',{q,p:fmt1(p)})+'</span></div>'
-      +'<button class="pixel-btn btn-sm btn-gold" style="width:100%;margin-top:4px" data-act="bmSellContra" data-k="'+i.k+'" data-tier="'+tier+'">'+UT('bm.contra.sell',{a:fmt(net)})+'</button></div>';
+  const arr=(B.orders&&B.orders[tier])||[];
+  if(!arr.length)return h+'<div class="tiny muted" style="margin-top:4px">'+UT('bm.ord.empty')+'</div></div>';
+  const C=contra();
+  arr.forEach(o=>{
+    const isT1=tier===1,c=isT1?COMM_MAP[o.item]:SMUG_BY[o.item];
+    if(!c)return;
+    const label=isT1?esc(c.short):(c.icon+' '+esc(c.name));
+    const have=isT1?kakeFree(o.item):(C[o.item]||0);
+    const ok=have>=o.qty,left=Math.max(1,o.until-G.turn+1);
+    h+='<div class="card" style="margin:4px 0;background:'+(ok?'#fff9ee':'#f7f3ea')+'">'
+      +'<div class="row"><b class="small">'+label+' × '+o.qty+'</b><span class="tag '+(left<=1?'red':'gold')+'">'+UT('bm.ord.left',{n:left})+'</span></div>'
+      +'<div class="tiny muted" style="margin-top:2px">'+esc(o.buyer)+'｜'+UT('bm.ord.meta',{q:o.qty,h:have,p:fmt1(o.price)})+'</div>'
+      +(ok
+        ?'<button class="pixel-btn btn-sm btn-gold" style="width:100%;margin-top:4px" data-act="bmTakeOrder" data-tier="'+tier+'" data-id="'+o.id+'">'+UT('bm.ord.take',{a:fmt(o.total)})+'</button>'
+        :'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" disabled>'+UT('bm.ord.short',{d:o.qty-have})+'</button>')
+      +'</div>';
   });
   return h+'</div>';
 }
@@ -24487,66 +24549,51 @@ function bmTabHtml(){
   const B=bmS(),O=BMO(),lv=bmLevel(),w=bmWorth();
   if(lv===0)return '<div class="notice">'+UT('bm.locked',{s:fmt(O.unlockSmug),w:fmt(O.unlockWorth)})+'</div>';
   B.opened=true;
+  bmRefreshOrders();
   let h='<div class="notice tiny">'+UT('bm.stat',{w:fmt(w),v:fmt(Math.round(B.vol||0))})+'</div>';
-  // 一層：本業貨暗盤（拉霸調量）
-  h+='<div class="card"><b class="small">'+UT('bm.t1.title')+'</b><div class="tiny muted" style="margin-top:2px">'+UT('bm.t1.desc')+'</div>';
-  const own=mkTrade().filter(c=>!c.luxury&&kakeFree(c.name)>0);
-  if(!own.length){
-    h+='<div class="tiny muted" style="margin-top:4px">'+UT('bm.t1.none')+'</div>';
-  }else{
-    if(!UI.s.bmGood||!own.some(c=>c.name===UI.s.bmGood))UI.s.bmGood=own[0].name;
-    const gn=UI.s.bmGood,have=kakeFree(gn),cap=bmT1Cap(gn),mx=Math.min(have,cap),p=bmT1Price(gn);
-    const cur=clamp(UI.s.bmQty||Math.min(mx,Math.max(1,Math.floor(mx/2))),0,mx);
-    UI.s.bmQty=cur;
-    h+='<div style="margin-top:5px">'+own.map(c=>'<span class="pill '+(c.name===gn?'on':'')+'" data-act="bmPickGood" data-n="'+esc(c.name)+'">'+esc(c.short)+'（'+kakeFree(c.name)+'）</span>').join('')+'</div>';
-    h+='<div class="tiny muted" style="margin-top:3px">'+UT('bm.t1.cap',{n:cap,p:fmt1(p)})+'</div>';
-    if(mx>0){
-      h+='<div style="margin-top:4px">'+stepRow('<input id="bm-t1-q" type="range" min="1" max="'+mx+'" value="'+Math.max(1,cur)+'" step="1" data-chg="bmT1Q" data-lbl="bm-t1-lbl" data-unit="# 件">','bm-t1-q',cur<=1,cur>=mx)+'</div>';
-      const qv=Math.max(1,cur);
-      h+='<div class="row tiny" style="margin-top:2px"><span id="bm-t1-lbl">'+qv+' 件</span><button class="pixel-btn btn-sm btn-gold" data-act="bmSellOwn" data-n="'+esc(gn)+'">'+UT('bm.t1.sell',{a:fmt(Math.round(qv*p))})+'</button></div>';
-    }else h+='<div class="tiny muted" style="margin-top:4px">'+MSG('bm.noCap')+'</div>';
-  }
-  h+='</div>';
-  // 二層：低危違禁品（danger === 1）
-  h+=bmContraCard(2,SMUG_ITEMS.filter(i=>i.danger===1));
-  // 三層：高危違禁品（danger >= 2）
-  h+=bmContraCard(3,SMUG_ITEMS.filter(i=>i.danger>=2));
+  h+=bmOrderTierCard(1)+bmOrderTierCard(2)+bmOrderTierCard(3);
   // 四層：地區大盤商（第三期）
   h+=typeof bmT4Card==='function'?bmT4Card():'';
   return h;
 }
-ACT.bmPickGood=el=>{UI.s.bmGood=el.dataset.n;UI.s.bmQty=0;sfx.tap();refreshSheet()};
-CHG.bmT1Q=el=>{UI.s.bmQty=+el.value;const gn=UI.s.bmGood,btn=document.querySelector('[data-act="bmSellOwn"]');if(btn&&gn)btn.textContent=UT('bm.t1.sell',{a:fmt(Math.round(UI.s.bmQty*bmT1Price(gn)))})};
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='bm-t1-q')CHG.bmT1Q(e.target)});
-ACT.bmSellOwn=el=>{
-  const name=el.dataset.n,c=COMM_MAP[name],B=bmS(),O=BMO();
-  const inp=document.getElementById('bm-t1-q'),q=Math.floor(inp?+inp.value:(UI.s.bmQty||0));
-  const cap=bmT1Cap(name),have=kakeFree(name);
-  if(!c||q<=0||q>have){toast(MSG('bm.noStock'));return}
-  if(q>cap){toast(MSG('bm.noCap'));return}
-  const p=bmT1Price(name),net=Math.round(q*p);
-  stockTake(name,q,false);
-  const localAdd=Math.round(q*O.t1Local);
-  if(localAdd>0&&G.mk&&G.mk[name])G.mk[name].so=(G.mk[name].so||0)+localAdd;   // 僅 1/3 進入本城市場影響價格，不計入 m.shipped（不算超賣）
-  G.gold=(G.gold||0)+net;B.vol=(B.vol||0)+net;B.sold[name]=(B.sold[name]||0)+q;
-  addHeat(O.t1Heat);coinFx();
-  toast(MSG('bm.soldOwn',{g:c.short,q,a:fmt(net)}),4000);
-  UI.s.bmQty=0;save();UI.render();refreshSheet();
-};
-ACT.bmSellContra=el=>{
-  const k=el.dataset.k,tier=+el.dataset.tier,it=SMUG_BY[k],B=bmS(),O=BMO();
-  const C=contra(),q=C[k]||0;if(!it||q<=0){toast(MSG('bm.noStock'));return}
-  const p=bmContraPrice(k,q,tier),net=Math.round(p*q);
-  C[k]=0;G.gold=(G.gold||0)+net;G.life.smuggled=(G.life.smuggled||0)+net;
-  B.vol=(B.vol||0)+net;addHeat(tier===3?O.t3Heat:O.t2Heat);coinFx();
-  toast(MSG('bm.soldContra',{g:it.name,q,a:fmt(net)}),4200);
+ACT.bmTakeOrder=el=>{
+  const tier=+el.dataset.tier,id=+el.dataset.id,B=bmS(),O=BMO();
+  const arr=(B.orders&&B.orders[tier])||[],idx=arr.findIndex(o=>o.id===id);
+  if(idx<0||arr[idx].until<G.turn){toast(MSG('bm.ord.gone'));bmRefreshOrders();refreshSheet();return}
+  const o=arr[idx];
+  if(tier===1){
+    const c=COMM_MAP[o.item];
+    if(!c||kakeFree(o.item)<o.qty){toast(MSG('bm.noStock'));return}
+    stockTake(o.item,o.qty,false);
+    const localAdd=Math.round(o.qty*O.t1Local);
+    if(localAdd>0&&G.mk&&G.mk[o.item])G.mk[o.item].so=(G.mk[o.item].so||0)+localAdd;   // 僅 1/3 進入本城市場影響價格，不計入 m.shipped（不算超賣）
+    G.gold=(G.gold||0)+o.total;B.vol=(B.vol||0)+o.total;
+    addHeat(O.t1Heat);arr.splice(idx,1);coinFx();
+    toast(MSG('bm.ord.done',{b:o.buyer,g:c.short,q:o.qty,a:fmt(o.total)}),4200);
+  }else{
+    const it=SMUG_BY[o.item],C=contra();
+    if(!it||(C[o.item]||0)<o.qty){toast(MSG('bm.noStock'));return}
+    C[o.item]-=o.qty;if(C[o.item]<=0)delete C[o.item];
+    G.gold=(G.gold||0)+o.total;G.life.smuggled=(G.life.smuggled||0)+o.total;
+    B.vol=(B.vol||0)+o.total;addHeat(tier===3?O.t3Heat:O.t2Heat);arr.splice(idx,1);coinFx();
+    toast(MSG('bm.ord.done',{b:o.buyer,g:it.name,q:o.qty,a:fmt(o.total)}),4200);
+  }
   save();UI.render();refreshSheet();
 };
-/* 每旬檢查首次解鎖黑市一層：發一則瓦版通知 */
+/* 每旬檢查首次解鎖黑市一層並刷新一～三層匿名訂單 */
 {const _k=kenjoTick;kenjoTick=function(log){
   const r=_k.apply(this,arguments);
-  try{const B=bmS();if(!B.opened&&bmLevel()>=1){B.opened=true;const t=NEWS('bm.unlockN');pushNews(t);if(log)log.push(t)}}catch(e){}
+  try{
+    const B=bmS();
+    if(!B.opened&&bmLevel()>=1){B.opened=true;const t=NEWS('bm.unlockN');pushNews(t);if(log)log.push(t)}
+    if(bmLevel()>=1)bmRefreshOrders();
+  }catch(e){}
   return r;
+}}
+/* 遷居換城時清空一層本地本業貨訂單，改依新城市重出 */
+{const _m=moveClearCity;moveClearCity=function(){
+  if(G&&G.bm&&G.bm.orders){G.bm.orders[1]=[];if(G.bm.ordInit)G.bm.ordInit[1]=false}
+  return _m.apply(this,arguments);
 }}
 
 /* ═════ [bm_dapan] ═════ */
