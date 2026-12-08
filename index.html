@@ -337,7 +337,7 @@ input.qslider{position:relative}
  * 和風帳房質感與統一圖示樣式（和紙紋理、墨線雙框、朱印標籤、漆器木札按鈕、字體分層）
  * ===================================================================== */
 :root{
-  --washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='none'/%3E%3Cpath d='M4 12h14M28 7h9M45 19h12M10 31h18M37 35h15M6 50h11M26 55h19M49 46h10' stroke='%239b8665' stroke-opacity='.11' stroke-width='1'/%3E%3Ccircle cx='17' cy='22' r='.7' fill='%238c7656' fill-opacity='.14'/%3E%3Ccircle cx='51' cy='11' r='.6' fill='%238c7656' fill-opacity='.13'/%3E%3Ccircle cx='33' cy='44' r='.7' fill='%238c7656' fill-opacity='.12'/%3E%3Ccircle cx='12' cy='58' r='.6' fill='%238c7656' fill-opacity='.12'/%3E%3C/svg%3E");
+  --washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --serif:'Noto Serif TC','PMingLiU','Songti TC','PingFang TC',serif;
   --pixel:'DotGothic16','Noto Sans TC','PingFang TC','Microsoft JhengHei',monospace,sans-serif;
   --panel:#231c18;
@@ -356,14 +356,14 @@ nav#bottom{background:linear-gradient(180deg,#261e1a,#1b1512);border-top:3px sol
 
 /* 和紙卡片與墨線雙框 */
 .pixel-box,.sys-card{background-color:var(--paper);background-image:var(--washi);border:3px solid var(--ink);box-shadow:inset 0 0 0 1px rgba(120,96,64,.35),inset 0 0 0 3px rgba(255,252,244,.45),4px 4px 0 var(--ink);border-radius:2px}
-.card{background-color:#fcf8f0;background-image:var(--washi);border:2px solid #96856b;box-shadow:inset 0 0 0 1px rgba(255,253,246,.75),0 1px 0 rgba(26,22,18,.12);border-radius:2px}
-.card.warn{background-color:#fdf1ec;border-color:#b84c42;box-shadow:inset 0 0 0 1px rgba(184,76,66,.2)}
-.card.good{background-color:#eff9f1;border-color:#4b935e;box-shadow:inset 0 0 0 1px rgba(75,147,94,.2)}
+.card{background:linear-gradient(180deg,#fdfaf3,#f8f1e4);border:2px solid #96856b;box-shadow:inset 0 0 0 1px rgba(255,253,246,.75),0 1px 0 rgba(26,22,18,.12);border-radius:2px}
+.card.warn{background:linear-gradient(180deg,#fef5f1,#fae8e1);border-color:#b84c42;box-shadow:inset 0 0 0 1px rgba(184,76,66,.2)}
+.card.good{background:linear-gradient(180deg,#f3fbf5,#e7f5ea);border-color:#4b935e;box-shadow:inset 0 0 0 1px rgba(75,147,94,.2)}
 #sheet,#info{background-color:var(--paper);background-image:var(--washi);box-shadow:inset 0 0 0 2px rgba(138,114,80,.35),0 10px 30px rgba(0,0,0,.65)}
 #sheet .sh-head,#info .ih{background:linear-gradient(180deg,#efe5d2,#e3d5bc);border-bottom:2px solid #4b3c2d;box-shadow:inset 0 -1px 0 rgba(255,250,240,.6)}
-.mkt-row{background-color:#fbf7ee;background-image:var(--washi);border:2px solid #9e8e74;border-radius:2px}
-.mkt-row.on{border-color:var(--red);background-color:#fff3dc;box-shadow:inset 0 0 0 1px rgba(155,44,58,.25)}
-.notice{background-color:#fdf5dd;background-image:var(--washi);border:2px solid #c49b3c;box-shadow:inset 0 0 0 1px rgba(255,250,235,.7);border-radius:2px}
+.mkt-row{background:linear-gradient(180deg,#fdfaf2,#f6eedf);border:2px solid #9e8e74;border-radius:2px}
+.mkt-row.on{border-color:var(--red);background:linear-gradient(180deg,#fff7e6,#fcead0);box-shadow:inset 0 0 0 1px rgba(155,44,58,.25)}
+.notice{background:linear-gradient(180deg,#fef8e6,#f9edd0);border:2px solid #c49b3c;box-shadow:inset 0 0 0 1px rgba(255,250,235,.7);border-radius:2px}
 .fold{border:2px solid #96856b;border-radius:2px;background:#fcf9f2}
 .fold>summary{background:linear-gradient(180deg,#efe5d3,#e4d7be);border-bottom:1px solid rgba(120,96,64,.25)}
 
@@ -1047,6 +1047,11 @@ function spendLabel(k){
 /** 扣款，回傳實扣金額。 */
 function notePublicSpend(label,amt){
   if(!(amt>0))return amt;
+  if(typeof TURNRP!=='undefined'&&TURNRP){
+    TURNRP.inTurn=TURNRP.inTurn||{};
+    TURNRP.inTurn[label]=(TURNRP.inTurn[label]||0)+amt;
+    return amt;
+  }
   G.publicSpend=G.publicSpend||{};
   G.publicSpend[label]=(G.publicSpend[label]||0)+amt;
   return amt;
@@ -3945,9 +3950,9 @@ const UI_TXT={
   'fav.rtally':'唐船割符',
   'fav.rtally.d':'郡代要替地區進口必需品，向你借船出國採買。拿到一張割符，用掉為止都有效：任何空閒的船長都能派去走一趟，風聲不增加，入港不會被扣。只有本地區的郡代能辦。',
   'fav.runload':'國中物卸留',
-  'fav.runload.d':'官府放出多餘的儲備：審理一個月後，從下一個整月起連續三個月，你選的港口臨時有一樣你平常到不了產地的本業貨可買。要向外地的湊番所役請託，寫信或當面拜訪都可以。',
+  'fav.runload.d':'官府放出多餘的儲備：審理一個月後，從下一個整月起連續三個月，你選的港口臨時有一樣你平常到不了產地的本業貨可買；期間內該貨充裕豐收，且不受大口買付影響。要向外地的湊番所役請託，寫信或當面拜訪都可以。',
   'fav.runload.n':'國中物卸留：{g}',
-  'fav.runload.dd':'選一座這個地區的港口；審理一個月後，從下一個整月起連續三個月，那座港口臨時有{g}可買。',
+  'fav.runload.dd':'選一座這個地區的港口；審理一個月後，從下一個整月起連續三個月，那座港口臨時有{g}可買（期間內皆為豐收，不受大口買付影響）。',
   'fav.rujob':'卸留請負',
   'fav.rujob.d':'替郡國把一批本業貨運到本地區另一座城存放，照送到的數量領錢；六旬內出發的外運都算，交不齊就算失約。只有本地區的湊番所役能辦。',
   'fav.rujob.n':'卸留請負：{g} × {q}',
@@ -6439,6 +6444,8 @@ const NEWS_HIDE=["rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","
 Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'ws.built':'🏺【工房】{w}的{t}開張，先做「{p}」在店頭賣。',
   'ws.up':'🏺【工房】擴建成 {lv} 級，添做「{p}」。',
+  'ws.fameTalk':'🏺【工房】「{p}」在街坊間傳開了口碑，慕名上門的熟客漸多。',
+  'ws.fameFamous':'⭐【工房】「{p}」遠近馳名，已成人人稱道的本城名物！',
   'ws.halt':'🏺【工房】夫人不在，工房停擺，店門也關了。',
   'ws.takeover':'🏺【工房】新夫人{w}說要把工房接過來，熟客認的是老闆娘，名聲淡了些。',
   'ws.nbGone':'🏺【工房】「{p}」的原料斷了，街坊閒了好幾旬，夫人只好請她們先回家。',
@@ -6464,7 +6471,8 @@ Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'wsq.sign':'🏺【工房】{n}答應替工房批料：每旬{g}。',
   'wsq.end':'🏺【工房】{n}的求批送完了。',
   'wsq.broken':'🏺【工房】{n}不在本城了，工房的求批就此停了。',
-  'wsq.back':'🏺【工房】工房倉放不下，{n}送來的料退回 {q} 件。'
+  'wsq.back':'🏺【工房】工房倉放不下，{n}送來的料退回 {q} 件。',
+  'wsq.rob':'🏺【工房】{n}路上遇劫，這旬替工房送來的料只到了半數。'
 });
 const NEWS_MOVE=["peopleMove.official","peopleMove.residence","drift.leave"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
@@ -6489,6 +6497,13 @@ const CHANGELOG=[
     '人物頭像強化身分配件：四階以上奉行戴烏紗帽與羽織金紐、名伶花魁強化簪花流蘇與振袖重領、船長藏青白紋頭巾、闇商人獨立改戴竹編斗笠與深領外褂、大番頭持大福帳帳簿，並補齊文人與地區大盤商專屬服飾配件。',
     '拜訪交涉改為「座敷對坐」小舞台：障子榻榻米對坐版面、64px 對手頭像與臉紅、三回合進度印點、三段氣氛燈、猜中「正中下懷」印章與獨立言外之意提示條。',
     '拜訪過場改為和風拉門特寫：依官署、商邸、暗巷切換門扉，前景朱漆托盤遞禮、滑門開闔現出對方 72px 頭像，節奏更俐落並與過肩座敷無縫銜接。',
+    '調整商路畫面排版：將產地直達線與官船設定集中置於下方長說明之前，讓委託採買操作更集中。',
+    '國中物卸留強化：卸留期間該貨物固定為豐收，且不受該地區的大口買付影響（大口買付期間仍可派船前往採買卸留貨）。',
+    '修正工房求批旅商遇劫少送原料時，誤報成「工房倉放不下退貨」的問題，改正確顯示遇劫減半通知。',
+    '修正主畫面商號屋簷與外牆之間出現 2 像素縫隙的顯示問題。',
+    '工房產品晉升「街坊有口碑」或「本城名物」時新增瓦版與旬報喜訊，並在工房販售清單改以醒目標籤標示。',
+    '修正旬報記帳錯位：產地直達線貨款、工房雜費與求批原料改正確列於當旬明細，不再誤歸入「其他支出」並於下旬重複扣算盈餘。',
+    '和紙底紋改為細緻無縫的手抄紙微粒，並簡化內層卡片底色，閱讀更清爽自然。',
     '裡巷黑市一～三層改為匿名訂單制：每層張貼 1～5 張限期 3～5 旬的匿名求購單，須依指定品項與件數現貨交清，手上有貨可同旬連吃多單。',
     '文人雅集資訊面板統一為標準人物拜訪卡，「請他動筆」改為好感滿 100 時拜訪打贏才出現的特殊請託。',
     '轉場插圖全面改為統一的江戶浮世繪木版畫風格（WebP 壓縮內嵌）：替換江戶商街、古寺參道、秘境溫泉，並新增奉行所白洲、公會例會座敷、吉原夜櫻三幅場景。',
@@ -8042,7 +8057,7 @@ function advanceTurn(){
   driftTick(log);                                 // 另謀高就：本城沒見過面的人才離城或被同業聘走（28_relations.js〔enlist〕）
   stressTick(log);                                // 壓力：節慶、供貨不穩、失火；依狀態壓低本旬行動點數（30_life.js〔stress〕）
   if(TURNRP){const ps=Object.values(TURNRP.publicSpend||{}).reduce((a,v)=>a+v,0),ci=G.carryIn||{},cw=ci.windfall||0,cb=ci.branch||0,ck=ci.kake||0;G.carryIn={};TURNRP.windfall=(TURNRP.windfall||0)+cw;TURNRP.branch=cb;TURNRP.kakeDep=ck;TURNRP.net=G.silver-s0-ps+cw+cb+ck;TURNRP.skim=G.lastSkim||0;TURNRP.date=dateStr()}
-  G.report=TURNRP;
+  G.report=TURNRP;TURNRP=null;
   injuryTick(log);
   G.life.peak=Math.max(G.life.peak,G.silver);
   recordSilver();
@@ -8944,10 +8959,10 @@ function drawHouse(c,x,y,t,sea){
   }
 
   // Upper storey: rustic timber/plaster (lv1) -> white plaster (lv2-3) -> namako-kabe diamond tile accents (lv4).
-  R_(c,x+5,y+8,100,23,plaster);R_(c,x+5,y+8,100,3,woodD);R_(c,x+5,y+28,100,3,woodD);
-  R_(c,x+8,y+11,3,17,wood);R_(c,x+99,y+11,3,17,wood);
+  R_(c,x+5,y+6,100,25,plaster);R_(c,x+5,y+6,100,3,woodD);R_(c,x+5,y+28,100,3,woodD);
+  R_(c,x+8,y+9,3,19,wood);R_(c,x+99,y+9,3,19,wood);
   if(lv===1){
-    for(let i=0;i<12;i++)R_(c,x+11+i*8,y+11,1,17,'#b9a88c');   // 一階素木板壁線條
+    for(let i=0;i<12;i++)R_(c,x+11+i*8,y+9,1,19,'#b9a88c');   // 一階素木板壁線條
   }else if(lv>=4){
     // 海鼠壁菱格紋（左右兩翼）
     [[x+11,10],[x+88,11]].forEach(([sx,sw])=>{
@@ -10720,7 +10735,6 @@ function renderRoutes(){
   if(!anySea()&&!landPermit())h+='<div class="notice tiny">'+UT('rt.needPermit')+'</div>';
   if(G.ships.length){h+='<div class="small bold">'+UT('rt.outTitle')+'</div>'+G.ships.map(s=>'<div class="card"><div class="row"><b class="small">'+UT(s.mode==='land'?'rt.outLand':'rt.outSea',{n:esc(s.captName)})+'</b><span class="tag '+(s.eta<=1?'green':'gray')+'">'+UT('rt.left',{n:s.eta})+'</span></div><div class="tiny muted">'+(s.out?UT('rt.outSubOut',{c:esc(CITY(s.origId).name),g:COMM_MAP[s.out.name].short,q:s.out.q,b:fmt(s.budget)}):UT('rt.outSub',{c:esc(CITY(s.origId).name),b:fmt(s.budget),w:NM('crew',s.mode==='land'?'land':'sea')}))+'</div></div>').join('')}
   else h+='<div class="notice">'+UT('rt.noneOut')+'</div>';
-  h+=dlCard();                                     // 產地直達線（35_late_game.js〔dline〕）
   h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div><div style="margin:4px 0">'+['sea','land'].map(m=>'<span class="pill '+(R_.mode===m?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT(m==='sea'?'opt.modeSea':'opt.modeLand')+'</span>').join('')+'</div>';
   h+=voyCapCard(R_.mode==='land'?'land':'sea');    // 本業貨一趟能運多少（21_trade.js〔voyage〕）
   h+=ujobCard();                                   // 卸留請負的外運（28_relations.js〔regfavor4〕）
@@ -10728,8 +10742,9 @@ function renderRoutes(){
   h+=voyagePanel();
   h+=voyQueueCard();
   h+=avCard();                                     // 陸路、海路自動排程（21_trade.js〔autovoy〕）
+  h+=dlCard();                                     // 產地直達線（35_late_game.js〔dline〕）
   if(typeof kbCard==='function')h+=kbCard();       // 官船：御船年寄借（35_late_game.js〔kanbune〕）
-  h+=VOY_NOTE;VOY_NOTE='';                         // 順序：加入出運清單 → 一起出發 → 長說明
+  h+=VOY_NOTE;VOY_NOTE='';                         // 順序：加入出運清單 → 一起出發 → 自動排程／產地直達線／官船 → 長說明
   h+=voyLogCard();
   h+='<hr class="sep"><div class="tiny muted">'+UT('rt.foot')+'</div></div>';
   $('#view-routes').innerHTML=h;
@@ -12520,8 +12535,8 @@ function resolveVoyage(s,log){
   if(!s.stockRes&&s.rankLate&&!(s.supplyRank>0))s.supplyRank=originTripRank(s.origId,s.supplyY,s.supplyM);   // 舊版本已在途船隊照舊算法
   let took=false;const boughtMap={};                    // 這一趟在當地買到貨（本業或夾帶的他行貨）與各貨實買件數（退回未用預留用）
   const prod=(dest?[...new Set(cityProdsBase(dest).concat(s.unl||[]))]:[]).filter(n=>COMM_MAP[n]);   // 國中物卸留以出發旬判定（s.unl）
-  const relief=buyout&&!!s.buyRelief;                    // 買付苦情：大盤不能買斷，本業貨還有平常的三分之一（第三百七十二節）
-  const ownP=buyout&&!relief?[]:prod.filter(n=>own.has(n)),othP=prod.filter(n=>!all.has(n));
+  const relief=buyout&&!!s.buyRelief,unlSet=new Set(s.unl||[]);                    // 買付苦情：大盤不能買斷，本業貨還有平常的三分之一（第三百七十二節）；國中物卸留貨不受大口買付影響
+  const ownP=prod.filter(n=>own.has(n)&&(!buyout||relief||unlSet.has(n))),othP=prod.filter(n=>!all.has(n));
   const fee=Math.round(budget*voyFee(Math.max(1,s.eta0||4))*(s.feeMul||1));
   let spend=Math.floor((budget-fee)*clamp(0.78+0.18*cs/100+(rnd()-0.5)*0.06,0.7,0.98));
   let carry=null;                                       // 唐物藥種夾帶：先從委託金留出這筆錢，再做主要採買
@@ -12554,7 +12569,7 @@ function resolveVoyage(s,log){
        剩下的錢與運量再依權重分給其他還能買的貨（直到錢、運量或倉位用完）。
        單趟運量以「裝載比例」計：每樣貨用掉 數量÷該貨單趟上限 的船艙（或馬背）。 */
     const its=shuffle(ownP).map(n=>{const c=COMM_MAP[n],si=originSupplyForShip(s,dest,n),pf=clamp(0.80-0.30*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.5,0.95)*(s.cheap?0.9:1)*originSupplyPrice(si);
-      const src=s.stockRes?(s.stockRes[n]?s.stockRes[n].qty:0):Math.floor(originSupplyCap(n,mode,si,s.supplyRank||1)*(relief?ODDS.buyRelief.share:1));
+      const src=s.stockRes?(s.stockRes[n]?s.stockRes[n].qty:0):Math.floor(originSupplyCap(n,mode,si,s.supplyRank||1)*(relief&&!unlSet.has(n)?ODDS.buyRelief.share:1));
       return {n,c,si,pf,unit:c.base*pf,cp:Math.max(1,Math.floor(capOf(n,mode)*(s.capMul||1))),src,room:Infinity,q:0}});   // 不設單項上限，只受倉位 wh 與產地存貨限制（第三百八十三節）
     let money=spend-xMoney,load=xc?1-VK.xLoad:1,wh=Math.max(0,invCap()-invUsed()),act=its.filter(x=>x.room>0&&x.src>0);   // 夾帶他行貨時，先留出那份委託金與艙位
     const mix=makeVoyageMix(act);
@@ -12757,7 +12772,7 @@ function buyoutKnown(rid,y,m){
   const B=buyoutEnsure();return !!(B&&B.y===y&&B.known[rid]&&B.known[rid][m]);
 }
 const buyoutKnownNow=rid=>buyoutActive(rid,G.year,G.month,G.cycle)&&buyoutKnown(rid,G.year,G.month);
-const buyoutDepartureBlocked=dest=>!!(dest&&buyoutKnownNow(dest.region_id)&&!buyReliefOn(dest.region_id));   // 買付苦情期間照樣能派人（第三百七十二節）
+const buyoutDepartureBlocked=dest=>!!(dest&&buyoutKnownNow(dest.region_id)&&!buyReliefOn(dest.region_id)&&!(typeof unloadProds==='function'&&unloadProds(dest.id).length));   // 買付苦情與國中物卸留期間照樣能派人（第三百七十二節）
 /** 出發時把判定固著在船隊上，之後跨月也不改變結果。 */
 function buyoutSnapshot(dest){
   const y=G.year,m=G.month,rid=dest.region_id;
@@ -12791,9 +12806,12 @@ function originSupplyEnsure(){
   if(G.supplySeed===undefined||G.supplySeed===null)G.supplySeed=hashStr('originSupply|'+G.rs+'|'+G.cityId+'|'+G.turn);
   return G.supplySeed;
 }
-/** 三角分布：兩個均勻亂數取平均，多數月份靠近 1，極端豐歉較少。 */
+const isUnloadGood=(cityId,name)=>!!(typeof unloadProds==='function'&&unloadProds(cityId).includes(name));
+/** 三角分布：兩個均勻亂數取平均，多數月份靠近 1，極端豐歉較少；國中物卸留期間該貨固定為豐收。 */
 function originSupplyIndex(cityId,name,y,m){
-  const O=ODDS.originSupply,rd=seeded('originSupply|'+originSupplyEnsure()+'|'+y+'|'+m+'|'+cityId+'|'+name);
+  const O=ODDS.originSupply;
+  if(G&&y===G.year&&m===G.month&&isUnloadGood(cityId,name))return O.max;
+  const rd=seeded('originSupply|'+originSupplyEnsure()+'|'+y+'|'+m+'|'+cityId+'|'+name);
   return O.min+(O.max-O.min)*(rd()+rd())/2;
 }
 /** 供貨豐歉只小幅改變產地成交價，避免蓋過商才與既有價格系統。 */
@@ -12811,8 +12829,8 @@ function originSupplyCap(name,mode,i,rank){
 function originSupplyBand(i){
   return UT(i<0.75?'voy.supply.famine':i<0.9?'voy.supply.low':i<=1.1?'voy.supply.normal':i<=1.25?'voy.supply.high':'voy.supply.bumper');
 }
-/** 舊船隊沒有出發月快照，維持舊版採買結果（指數 1）。 */
-const originSupplyForShip=(s,dest,name)=>s.supplyY===undefined?1:originSupplyIndex(dest.id,name,s.supplyY,s.supplyM);
+/** 舊船隊沒有出發月快照，維持舊版採買結果（指數 1）；國中物卸留貨固定為豐收。 */
+const originSupplyForShip=(s,dest,name)=>(s.unl&&s.unl.includes(name))?ODDS.originSupply.max:s.supplyY===undefined?1:originSupplyIndex(dest.id,name,s.supplyY,s.supplyM);
 
 /* ======================= 產地存貨（第三百八十三節） =======================
  * - 每座城的每項物產每旬產出一批，最多放三旬（dt = 2, 1, 0）；到第四旬清掉最舊的一批。
@@ -12828,10 +12846,11 @@ function turnDateBack(dt){
   return {y,m,c,t:G.turn-dt};
 }
 function originBatchProd(ct,name,y,m,c){
-  const S=ODDS.originStock,i=originSupplyIndex(ct.id,name,y,m);
+  const S=ODDS.originStock,unl=isUnloadGood(ct.id,name);
+  const i=unl?ODDS.originSupply.max:originSupplyIndex(ct.id,name,y,m);
   const ti=i<S.lowIdx?0:i>S.highIdx?2:1;
   const base=(S.prod[originSupplyKind(name)]||S.prod.normal)[ti];
-  const bo=buyoutActive(ct.region_id,y,m,c);
+  const bo=!unl&&buyoutActive(ct.region_id,y,m,c);
   const boMul=bo?(buyReliefOn(ct.region_id)?ODDS.buyRelief.share:0):1;
   if(boMul<=0)return 0;
   return Math.max(1,Math.round(base*boMul));
@@ -12847,7 +12866,7 @@ function originStockPrune(){
 }
 /** 取得某城某貨目前三旬各批次的產量與可用存貨（最舊在前）。 */
 function originStockBatches(ct,name){
-  const S=ODDS.originStock,nowBo=buyoutActive(ct.region_id,G.year,G.month,G.cycle),rel=buyReliefOn(ct.region_id);
+  const S=ODDS.originStock,unl=isUnloadGood(ct.id,name),nowBo=!unl&&buyoutActive(ct.region_id,G.year,G.month,G.cycle),rel=buyReliefOn(ct.region_id);
   const used=originUsedMap()[osKey(ct.id,name)]||{};
   const out=[];
   for(let dt=S.keepTurns-1;dt>=0;dt--){
@@ -23606,8 +23625,14 @@ SHEETS.workshop=()=>{
   h+='<div class="card"><b class="small">'+UT('ws.sec.sell')+'</b>';
   if(wsHandBonus()>0)h+='<div class="tiny muted">'+UT('ws.handNow',{a:Math.round(wsHandBonus()*100)})+'</div>';
   W.lines.forEach((l,i)=>{
-    h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><b>'+esc(wsName(l.r))+'</b><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
-      +'<div class="tiny muted">'+(typeof wsFameWait==='function'&&wsFameWait(l)?UT('ws.fameWait'):NM('wsFame',wsFameTier(l)))+(typeof wsSeasonOf==='function'&&wsSeasonOf(l.r)?' <span style="color:'+(wsSeasonOf(l.r)>0?'#b3261e':'#1e7e34')+'">'+UT(wsSeasonOf(l.r)>0?'ws.season.on':'ws.season.off')+'</span>':'')+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
+    const ft=wsFameTier(l),wait=typeof wsFameWait==='function'&&wsFameWait(l);
+    const fBadge=wait?'<span class="tag" style="background:#f5e6cc;color:#7a4b14">'+UT('ws.fameWait')+'</span>'
+      :ft==='famous'?'<span class="tag gold">⭐ '+NM('wsFame',ft)+'</span>'
+      :ft==='talk'?'<span class="tag green">'+NM('wsFame',ft)+'</span>'
+      :'<span class="tiny muted">'+NM('wsFame',ft)+'</span>';
+    h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><div><b>'+esc(wsName(l.r))+'</b> '+fBadge+'</div><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
+      +(typeof wsSeasonOf==='function'&&wsSeasonOf(l.r)?'<div class="tiny"><span style="color:'+(wsSeasonOf(l.r)>0?'#b3261e':'#1e7e34')+'">'+UT(wsSeasonOf(l.r)>0?'ws.season.on':'ws.season.off')+'</span></div>':'')
+      +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
   });
   const stood=W.stand===G.turn;
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+UT('btn.wsStand')+'</button></div>';   // 幫忙看店：按過就變暗
@@ -23755,12 +23780,13 @@ function wsqTick(log){
     const n=npc(o.cid),ok=n&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
     if(!ok){const t=NEWS('wsq.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
     if(G.turn<o.start)return true;
-    let back=0;
+    let back=0,robbed=false;
     o.goods.forEach(g=>{
-      let q=g.q;if(n.bzTrip==='rob'&&chance(O.qRobP))q=Math.ceil(q/2);
-      const room=Math.max(0,wsCapacity()-wsUsed()),take=Math.min(q,room);back+=g.q-take;
+      let q=g.q;if(n.bzTrip==='rob'&&chance(O.qRobP)){q=Math.ceil(q/2);if(q<g.q)robbed=true}
+      const room=Math.max(0,wsCapacity()-wsUsed()),take=Math.min(q,room);back+=q-take;
       if(take>0){W.raw[g.k]=(W.raw[g.k]||0)+take;pay+=take*g.u*(1-bb)}   // 工房番頭壓低求批單價
     });
+    if(robbed){const t=NEWS('wsq.rob',{n:nameOf(o.cid)});pushNews(t);log.push(t)}
     if(back>0){const t=NEWS('wsq.back',{n:nameOf(o.cid),q:back});pushNews(t);log.push(t)}
     o.left--;
     if(o.left<=0){const t=NEWS('wsq.end',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
@@ -23859,9 +23885,18 @@ const wsStood=()=>!!(wsOn()&&G.ws.stand===G.turn);
 function wsFameClamp(){if(!wsOn())return;const F=WSO().fameAt.famous;G.ws.lines.forEach(l=>{if((l.standN||0)<WSS().need&&l.fame>=F)l.fame=F-1})}
 const wsFameWait=l=>(l.standN||0)<WSS().need&&l.fame>=WSO().fameAt.famous-1;
 {const _w=wsTurn;wsTurn=function(log){
-  const on=wsOn(),stood=on&&wsStood(),f0=on?G.ws.lines.map(l=>l.fame):[];
+  const on=wsOn(),stood=on&&wsStood(),f0=on?G.ws.lines.map(l=>l.fame):[],t0=on?G.ws.lines.map(l=>wsFameTier(l)):[];
   const r=_w.apply(this,arguments);
-  try{if(wsOn()){if(stood)G.ws.lines.forEach((l,i)=>{if(f0[i]!=null&&l.fame>f0[i])l.fame+=(l.fame-f0[i])*(WSS().fameMul-1)});wsFameClamp()}}catch(e){console.error(e)}
+  try{if(wsOn()){
+    if(stood)G.ws.lines.forEach((l,i)=>{if(f0[i]!=null&&l.fame>f0[i])l.fame+=(l.fame-f0[i])*(WSS().fameMul-1)});
+    wsFameClamp();
+    G.ws.lines.forEach((l,i)=>{
+      const was=t0[i],now=wsFameTier(l);
+      if(!was||was===now)return;
+      const k=now==='famous'?'ws.fameFamous':now==='talk'&&was==='normal'?'ws.fameTalk':null;
+      if(k){const t=NEWS(k,{p:wsName(l.r)});pushNews(t);if(log)log.push(t)}
+    });
+  }}catch(e){console.error(e)}
   return r}}
 {const _a=wifeGoodApply;wifeGoodApply=function(){const r=_a.apply(this,arguments);try{wsFameClamp()}catch(e){}return r}}
 /** 熟客回流：看店後兩旬客流小增。 */
