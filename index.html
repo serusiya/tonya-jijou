@@ -1426,6 +1426,8 @@ const LINES={
     gateNoIntro:'門房上下打量你一番：「沒有引薦，主人不見外客。」'
   },
   /* —— 拜訪戰鬥：開場交禮、每回合反應（依進度與官員類型）、結局 —— */
+  /* —— 交情不到只肯聊兩句（五六階清官好感 30～59、黑市頭目好感未滿 60；第四百六十二節）—— */
+  visitHold:['「聊兩句就行了，請回吧。」'],
   battle:{
     openFriend:['老朋友來訪，對方笑著把你迎進內廳。','對方遠遠就招手：「來得正好，陪我喝一杯。」','對方吩咐下人換上好茶：「自家人，不必拘禮。」','門房還沒通報，對方已親自迎了出來：「稀客，稀客！」','對方正在院中賞花，見你來了，忙叫人添座。','對方笑道：「正想著你，你就來了。」'],
     openHit:['你奉上「{g}」，對方眼睛一亮，愛不釋手。','「{g}」一拿出來，對方便笑開了：「你倒是懂我。」','對方捧著「{g}」看了又看，話也多了起來。','對方接過「{g}」，連聲說好，吩咐下人仔細收著。','「{g}」才擺上桌，對方的眉頭就舒展開了。','對方摩挲著「{g}」，笑道：「這份心意，難得。」'],
@@ -1472,31 +1474,43 @@ const LINES={
         mid:['對方睜開眼，問了一句：「你那商號，開了幾年？」','對方放下公文，打量了你一番。'],
         close:['對方輕叩桌面，神色和緩：「你倒是有心。」','對方難得露出笑意，留你多坐一會兒。'],
         win:['「我記住你了。」對方起身，親自送到中庭。','對方命隨從送你出府：「下回巡察到此，再來坐坐。」','「往後有事，遞帖子來便是。」'],
+        hint:{small:['「到了這位子，最怕落人口實。」','對方淡淡道：「上頭正派人盯著，薄禮即可。」','隨從在旁使了個眼色，對方只輕輕擺了擺手。'],mid:['「都是體面人，點到為止。」','對方說：「照各家往年的例，不必破格。」','對方微微頷首：「禮數周全就好。」'],large:['「上頭年年要貢，底下張口等著。」','對方說起要進京述職，沿途開銷少不了。','對方嘆道：「府裡上下百餘口，開銷驚人。」']},
         lose:['隨從上前低聲說了幾句，對方便起身入內，你只好告辭。','對方擺擺手，隨從便請你出去了。']
       }
     },
     court:{
       administration:{
-        hint:{small:['對方指了指窗外的巡役：「城裡耳目多，凡事低調些。」','對方低聲道：「近來有人遞狀子告商家行賄，你可別太張揚。」'],
-          mid:['對方翻著戶籍簿：「照規矩來，恰到好處就好。」','對方笑道：「做事有分寸的人，我最放心。」'],
-          large:['對方嘆道：「修橋補路，處處要錢，衙門也不寬裕。」','對方說起今年要修的堤防，又提到經費還沒著落。']},
+        hint:{small:['對方指了指窗外的巡役：「城裡耳目多，凡事低調些。」','對方低聲道：「近來有人遞狀子告商家行賄，你可別太張揚。」','對方瞄了一眼門外排隊遞狀子的町人：「這裡人來人往，別太顯眼。」'],
+          mid:['對方翻著戶籍簿：「照規矩來，恰到好處就好。」','對方笑道：「做事有分寸的人，我最放心。」','對方說：「該有的禮照常，我就記得你的好。」'],
+          large:['對方嘆道：「修橋補路，處處要錢，衙門也不寬裕。」','對方說起今年要修的堤防，又提到經費還沒著落。','對方嘆道：「城裡又要劃火除地，錢從哪裡來？」']},
         mid:['對方說起城裡要修的水渠，話漸漸多了。','對方談起城中戶口增減，聽來頗有興致。']
       },
       finance:{
-        hint:{small:['對方撥著算盤：「帳上多一筆，都會有人看見。」','對方低聲道：「勘定所近來查帳查得細。」'],
-          mid:['對方把算盤推開：「數目剛好，最省事。」','對方點點頭：「不多不少，帳最好做。」'],
-          large:['對方撥了撥算盤，搖頭：「這數，還對不上。」','對方翻著帳本：「今年的虧空，還差一大截。」']},
+        hint:{small:['對方撥著算盤：「帳上多一筆，都會有人看見。」','對方低聲道：「勘定所近來查帳查得細。」','對方說：「這月的帳剛封，別再添一筆。」'],
+          mid:['對方把算盤推開：「數目剛好，最省事。」','對方點點頭：「不多不少，帳最好做。」','對方撥了兩下算盤：「湊個整數，帳上好看。」'],
+          large:['對方撥了撥算盤，搖頭：「這數，還對不上。」','對方翻著帳本：「今年的虧空，還差一大截。」','對方說起年貢收不齊，上頭催得緊。']},
         mid:['對方停下算盤，抬頭看了你一眼。','對方說起今年的稅收，話也多了起來。']
       },
       judiciary:{
-        hint:{small:['對方低聲道：「最近查得緊，別落人話柄。」','對方瞥了一眼門口的捕快：「小心隔牆有耳。」'],
-          mid:['對方合上卷宗：「分寸拿捏得好，就不會出事。」','對方淡淡道：「規規矩矩的，誰也挑不出毛病。」'],
-          large:['對方翻著卷宗：「這案子牽連甚廣，要打點的地方多著呢。」','對方嘆道：「牢裡那些人，吃穿也都要錢啊。」']},
+        hint:{small:['對方低聲道：「最近查得緊，別落人話柄。」','對方瞥了一眼門口的捕快：「小心隔牆有耳。」','對方低聲道：「上頭這陣子派人在城裡走動，收斂些。」'],
+          mid:['對方合上卷宗：「分寸拿捏得好，就不會出事。」','對方淡淡道：「規規矩矩的，誰也挑不出毛病。」','對方說：「照老規矩辦，誰也說不出話。」'],
+          large:['對方翻著卷宗：「這案子牽連甚廣，要打點的地方多著呢。」','對方嘆道：「牢裡那些人，吃穿也都要錢啊。」','對方說起牢房漏雨，修繕錢一直沒撥下來。']},
         mid:['對方把卷宗擱下，總算正眼看你。','對方說起近來審的一樁奇案，你聽得津津有味。']
+      },
+      /* 遠國奉行所只增補提示句（第四百五十九節） */
+      region:{
+        hint:{small:['「離京遠，耳目反倒更多。」','對方說：「巡見使隨時會來，莫讓人抓到把柄。」','對方擺手：「外地官不好當，少沾為妙。」'],mid:['「照公事辦，各方都好交代。」','對方點頭：「各國商人都照這個數，你也一樣。」','對方說：「不偏不倚，才不會有人說話。」'],large:['「轄下幾國的事全壓在我身上，處處要錢。」','對方說起港口要疏浚，經費還沒著落。','對方嘆道：「上回颱風毀了好幾處番所，到現在還沒修好。」']}
       }
+    },
+    /* 官員依貪官、清官、一般官員增補的提示句（第四百五十九節；24_visit.js〔battle〕 的 btGroups） */
+    kind:{
+      greedy:{hint:{small:['對方擺擺手：「今天只是喝茶，用不著這些。」','對方看了看在旁的同僚，咳了一聲：「人多，別亂來。」','對方笑道：「先小意思，下回再說。」'],mid:['對方伸手比了比：「照上回那樣就好。」','對方笑道：「該給多少，掌櫃心裡有數。」','對方慢悠悠地說：「不必多，也別少了。」'],large:['對方瞥了你的錢袋一眼，嘴角一撇。','對方說起新買的宅子，還差一大筆修繕錢。','對方笑道：「這點分量，還壓不住秤吧？」']}},
+      clean:{hint:{small:['「薄禮便好，多的一概退回。」','對方正色道：「本官俸祿夠用，不必如此。」','對方指著牆上的家訓：「清白傳家，掌櫃莫為難我。」'],mid:['「人情往來，不失禮數就是了。」','對方說：「年節該有的禮，照常就好。」','對方點頭：「合乎禮數，我便收下。」'],large:['對方提起今年救濟的米糧還短一截。','對方嘆道：「城外的施粥棚，米快見底了。」','對方說起寺子屋缺書缺紙，孩子們只能在沙盤上練字。']}},
+      plain:{hint:{small:['「這回就意思意思吧。」','對方笑道：「同在城裡討生活，不必客氣。」','對方擺手：「近來上頭盯得緊，少些好。」'],mid:['「照往常的規矩就好。」','對方點頭：「大家怎麼來，你就怎麼來。」','對方說：「不多不少，彼此都安心。」'],large:['「家裡兒子要成親，處處要錢啊。」','對方嘆道：「這差事吃力不討好，連下屬都快養不起。」','對方說起老母病了，藥錢一天比一天多。']}}
     },
     role:{
       guest:{
+        hint:{small:['「出門在外，帶太多反倒招賊。」','對方笑著擺手：「行商人不講虛禮，意思到了就好。」','對方指指門外的貨擔：「擔子夠重了，別再替我添分量。」'],mid:['「盤纏剛好就行，路上輕便。」','對方點頭：「照這一帶的行情來，彼此都爽快。」','對方笑道：「住一晚旅店要多少，你就看著給吧。」'],large:['「這趟走得遠，沿路關卡都要打點。」','對方嘆道：「前些日子在山道上遭了劫，本錢折了一大半。」','對方扳著手指，數起下一站要過幾道渡口、幾處番所。']},
         openHit:['對方摸著「{g}」直笑：「掌櫃懂行！」','對方捧著「{g}」愛不釋手，叫夥計快去燒水。','對方一見「{g}」，連帳都不算了。'],
         openMiss:['對方客氣地收下「{g}」：「哎呀，太破費了。」','對方把「{g}」交給夥計，嘴上連說謝謝。','對方笑著收下「{g}」，轉頭又招呼起客人。'],
         openFriend:['對方拉你坐下：「來得正好，剛到一批好茶。」','對方遠遠就喊：「掌櫃的，裡面坐！」','對方把店交給夥計：「走，後頭喝兩杯。」'],
@@ -1507,6 +1521,7 @@ const LINES={
         lose:['對方笑呵呵地送到門口：「改天再聊、改天再聊。」','店裡客人一多，對方便顧不上你了。']
       },
       broker:{
+        hint:{small:['「牽線講的是交情，不是錢。」','對方擺手：「這點小事也收錢，往後誰還找我。」','對方笑道：「先記著，等生意成了再說。」'],mid:['「照行規抽一成，不多不少。」','對方點頭：「行有行規，照老樣子就好。」','對方說：「跟別家給的一樣就成，我不挑。」'],large:['「兩頭都要打點，中間人難做啊。」','對方壓低聲音：「這消息可不是人人都打聽得到的。」','對方說：「這回牽的線不小，得找好幾家說和。」']},
         openHit:['對方眼珠一轉，把「{g}」收進懷裡：「掌櫃消息靈通啊。」','對方掂著「{g}」笑了：「你倒打聽得清楚。」','對方收下「{g}」，馬上給你挪了個好位子。'],
         openMiss:['對方掂了掂「{g}」：「就這個？」','對方把「{g}」往旁邊一推：「先說正事吧。」','對方收下「{g}」，臉上沒什麼表情。'],
         openFriend:['對方湊過來：「我正好有樁消息要告訴你。」','對方招手叫你進來：「老位子，給你留著。」','對方笑嘻嘻地迎上來：「掌櫃，又想打聽什麼？」'],
@@ -1517,6 +1532,7 @@ const LINES={
         lose:['對方伸個懶腰：「今日就到這，下回再聊。」','對方說還有別的主顧要見，匆匆送客。']
       },
       manager:{
+        hint:{small:['「替東家做事的，收多了說不清。」','對方指指帳冊：「每一筆都要入帳，少些省得麻煩。」','對方搖頭：「我只是個管事，用不著這般。」'],mid:['「按行情來，大家好做事。」','對方撥了一下算盤：「湊個整數就好，帳面乾淨。」','對方點頭：「照往例，不壞規矩。」'],large:['「底下一班夥計要養，口糧錢可不少。」','對方嘆道：「東家這季的帳缺了一角，我得自己補上。」','對方翻著帳冊，眉頭皺成一團：「這個月的虧空不小啊。」']},
         openHit:['對方仔細看過「{g}」，點頭：「挑得用心。」','對方把「{g}」收好，難得露出笑容。','對方放下筆，把「{g}」拿在手上端詳。'],
         openMiss:['對方把「{g}」擱在帳桌一角，繼續撥算盤。','對方收下「{g}」道了聲謝，連頭也沒抬。','對方收下「{g}」，順手記進了帳。'],
         openFriend:['對方放下帳冊：「難得你來，今天早點收工。」','對方笑道：「正好有幾筆帳想聽聽你的意見。」','對方吩咐夥計看店，請你進了內間。'],
@@ -1527,6 +1543,7 @@ const LINES={
         lose:['對方看了看帳冊：「還有一堆帳沒對，失陪了。」','夥計來報有客到，對方只好起身送客。']
       },
       smuggler:{
+        hint:{small:['「出手太闊，反倒惹眼。」','對方冷笑：「錢帶得多的人，最容易被盯上。」','對方豎起手指抵在唇邊：「悄悄的，一點就夠。」'],mid:['「暗路上也有暗路的規矩。」','對方說：「照道上的價，不多也不少。」','對方點點頭：「老規矩，你懂的。」'],large:['「這行提著腦袋做，價碼自然高。」','對方擦著刀：「上回有兄弟折在番所，家裡還等著錢。」','對方瞇起眼：「船上要打點，岸上也要打點，你自己算算。」']},
         openHit:['對方咧嘴一笑，把「{g}」收進暗櫃：「夠意思。」','對方拿著「{g}」翻看，臉上的戒心少了幾分。','對方收下「{g}」，朝手下使個眼色，手下便退了出去。'],
         openMiss:['對方瞥了「{g}」一眼：「這玩意兒，我那兒多的是。」','對方隨手把「{g}」丟給手下。','對方收下「{g}」，眼神仍帶著戒備。'],
         openFriend:['對方從後門把你迎進去：「進來說，別讓人看見。」','對方掀開簾子：「老朋友，酒早就溫好了。」','對方遞來一碗酒：「先乾了再說。」'],
@@ -1537,6 +1554,7 @@ const LINES={
         lose:['對方吹熄了燈：「天快亮了，你該走了。」','外頭傳來腳步聲，對方使個眼色，要你先走。']
       },
       rival:{
+        hint:{small:['「同行之間，太客氣就生分了。」','對方笑道：「同一條街上做生意，用不著這套。」','對方擺手：「讓公會的人看見，還以為咱們在勾結。」'],mid:['「禮尚往來，彼此彼此。」','對方說：「你上回怎麼待我，我就怎麼待你。」','對方點頭：「同行的規矩，不多不少剛好。」'],large:['「上回例會，我可是替你說過話的。」','對方說起今年大盤壓價，自家吃了多少虧。','對方嘆道：「這季讓你搶了不少客人，總得補我一點。」']},
         openHit:['對方收下「{g}」，似笑非笑：「同行送禮，倒是頭一遭。」','對方拿著「{g}」看了看：「你倒摸清了我的喜好。」','對方收下「{g}」，笑道：「這份心意，我記下了。」'],
         openMiss:['對方讓夥計收下「{g}」：「貴號近來生意不錯嘛。」','對方收下「{g}」，話鋒一轉就問起你的貨源。','對方客氣地收下「{g}」，眼底卻沒什麼笑意。'],
         openFriend:['對方親自煎茶：「同行是冤家，你我卻是例外。」','對方迎出門來：「正想找你商量公會的事。」','對方大笑：「老對手又來了，請進！」'],
@@ -1545,6 +1563,10 @@ const LINES={
         close:['對方大笑：「好，往後咱們少鬥一點。」','對方舉杯：「同行之間，也該有個照應。」'],
         win:['「公會的事，往後我站你這邊。」','對方送你出門：「市面上的事，咱們互通聲氣。」','「這城裡，能跟我平起平坐的不多，你算一個。」'],
         lose:['對方拱拱手：「生意場上見。」','對方說還要去看貨，客套幾句便送客。']
+      },
+      /* 文人只增補提示句（第四百五十九節） */
+      literati:{
+        hint:{small:['「談錢就俗了。」','對方搖著扇子：「一壺好茶，勝過千金。」','對方笑道：「文人相交，點到為止才是風雅。」'],mid:['「潤筆照行情便是。」','對方說：「一幅字有一幅字的價，照規矩來。」','對方點頭：「不寒酸也不張揚，才合雅道。」'],large:['「近來紙墨貴得嚇人，好硯都捨不得買。」','對方嘆道：「刻版印書，處處要錢。」','對方望著半空的書架，說想收一部宋版書。']}
       }
     },
     age:{
@@ -5229,6 +5251,8 @@ Object.assign(UI_TXT,{
   'lit.act.active':'📣 文人造勢中：{g}（尚餘 {n} 旬）',
   'ho.cleanNoBribe':'此官清廉自持，重金難動其心，須靠文人吹捧或正道往來。',
   'ho.cleanDirect':'{n}見你品行端方，免去繁文縟節，直接論起公事。',
+  'lit.direct':'{n}見是老朋友，擱下筆墨，笑問今天想請他寫點什麼。',
+  'ppl.dapanNote':'頭目不在這裡見客；要辦事，到裡巷黑市找他。',
   'ho.plainNoGain':'（高階官老交情已深，銀兩只作打點請託，不再加好感）',
   'ho.greedyNote':'（貪欲更熾，尋常小錢已難入眼）',
   'bm.locked':'裡巷深處門禁森嚴，沒有闇商人引薦，進不去。聽說要在闇商人那裡做過不少買賣，還得碰過真正燙手的貨，上面的人才會看上你。',
@@ -5268,6 +5292,9 @@ Object.assign(UI_TXT,{
   'bm.t4.tk.pop':'推動本城人口成長至 {p} 人（目前 {cur} 人）。',
   'bm.t4.tk.ship':'將本業貨「{g}」{q} 件運抵外城「{c}」。',
   'bm.t4.reqBtn':'🤝 向頭目請託',
+  'bm.t4.visitBtn':'🏮 登門拜見頭目',
+  'bm.t4.visitNote':'好感 {a} 以上才肯談事；交情不到，只會聊兩句就打發你走。',
+  'bm.t4.direct':'{n}在破廟後頭的暗室等著你：「說吧，要辦什麼事？」',
   'bm.t4.reqNeed':'好感須滿 60 才可開口請託。',
   'bm.t4.reqTitle':'🏯 頭目請託：{n}',
   'bm.t4.reqLead':'請託不另收私房錢，僅消耗頭目好感（目前好感 {a}）：',
@@ -6628,7 +6655,7 @@ const CHANGELOG=[
     '花街設定更新：送花魁自家奢侈品，要跟她有些交情才帶得起風潮，交情越深越轟動。',
     '大盤制裁設定更新：停貨期間老主顧會慢慢流走，要比平常多出貨，或碰上上貢、專賣株、同業出事才留得住；沒撐過之後的一年，市佔只是漲得慢。',
     '裡巷黑市設定更新：一層的單變少了，別行的單也是整批的大買賣；二、三層的違禁品做得越多，惡行也越重。',
-    '拜訪設定更新：商人見過的錢多，給錯了檔次就像白送，要聽出他想要多少；官員照舊。',
+    '拜訪設定更新：商人見過的錢多，給錯了檔次就像白送，要聽出他想要多少；官員照舊。清官、文人與黑市頭目交情夠了，登門就直接談正事；交情不夠的清官與頭目只聊兩句就送客；頭目要登門才能請託。',
     '工房設定更新：產品成了名物，仲買人會替你牽線銷到外地；工房升級後，他們也偶爾帶來便宜原料。',
     '工房設定更新：外銷趕不出貨時可以雇短工趕工。',
     '拜訪畫面更新：座敷換成榻榻米與床之間，官員官階越高、商人越有錢，擺設越講究。',
@@ -11180,6 +11207,9 @@ function personBlock(cid,ctx){
     h+='<div class="notice tiny" style="margin:4px 0">'+pt+'</div>';
     const via=!!(G.introId&&introOf(G.introId));
     h+='<div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap"><button class="pixel-btn btn-sm btn-gold" data-act="meet" data-cid="'+cid+'">'+(via?UT('ppl.personBlock.2',{a:coinHtml('silver',introFee(cid))}):UT('ppl.personBlock.3',{a:costBtn('selfIntro')}))+'</button>'+(r.topKnown?'':'<button class="pixel-btn btn-sm" data-act="scout" data-cid="'+cid+'">'+UT('btn.scoutFull',{c:coinHtml('silver',scoutCost(cid))})+'</button>')+'</div>';
+  }else if(n&&n.role==='dapan'){   // 黑市頭目：名冊只看人物與好感，要見他到裡巷黑市（第四百六十二節）
+    h+=UT('ppl.personBlock.5',{a:affCls(r.aff)})+'">'+affWord(r.aff)+'</span> <span class="tag">'+esc(r.bond.label)+'</span></span><div style="width:90px">'+bar(r.aff,100,'gold')+'</div></div>';
+    h+='<div class="tiny muted" style="margin-top:3px">'+UT('ppl.dapanNote')+'</div>';
   }else if(isEnemy(cid)){
     h+=out?UT('of.enemy'):UT('ppl.personBlock.4');   // 外城友人成仇：只寫已成仇，不給指令
   }else if(out){
@@ -11227,26 +11257,22 @@ ACT.visit=el=>{
   const gift=sel?sel.value:(R(cid).aff>=FRIEND_AFF?'friend':GIFTS[0].k),g=GIFT_MAP[gift];
   const err=el.dataset.err==='1';
   const _n=npc(cid),_ho=typeof highOffKind==='function'?highOffKind(_n):null,_aff=R(cid).aff;
-  if(_ho==='clean'&&_aff>=ODDS.highOff.cleanCap){
-    if(err){toast(MSG('ho.cleanErrand',{n:nameOf(cid)}),4200);return}
-    if(_aff<FRIEND_AFF){toast(MSG('ho.cleanBlock',{n:nameOf(cid)}),4200);return}
-  }
+  if(_ho==='clean'&&_aff>=ODDS.highOff.cleanCap&&err){toast(MSG('ho.cleanErrand',{n:nameOf(cid)}),4200);return}
+  const _hold=visitHoldKind(cid),_dk=visitDirectKind(cid);   // 交情不到只聊兩句；交情到了直接請託（第四百六十二節）
+  if(_hold){if(err){toast(MSG('ho.cleanErrand',{n:nameOf(cid)}),4200);return}visitHoldShow(cid);return}
   if(err&&_aff>=FRIEND_AFF){toast(MSG('errand.friend'));return}
   if(err&&G.silver<btTiers(cid)[1]){toast(MSG('buyGoods.5',{cost:fmt(btTiers(cid)[1])}));return}
   ERR_REQ=err;
   if(!spendVisitAP())return;
   const byErr=ERR_ACTIVE;ERR_ACTIVE=false;
-  const roll=visitRoll(cid);
+  const roll=_dk==='boss'?{outcome:'ok'}:visitRoll(cid);   // 黑市頭目約好的，一定見得到
   visitFx({cid,outcome:roll.outcome,kind:'gift',prop:byErr?'gold':(g?g.prop:'letter'),propName:byErr?UT('ppl.visit'):(g?g.name:UT('ppl.visit.2')),actor:byErr?'apprentice':'player'},()=>{
     const r=R(cid);
     if(roll.outcome==='absent'){logRel(cid,UT('ppl.visit.3'));toast(MSG('resolveVisit.1',{cid:nameOf(cid)})+escortFail(cid,'door'));UI.render();refreshSheet();return}
     if(roll.outcome==='refuse'){const c=Math.min(G.silver,costOf('visitRefused'));spendAmt('visitRefused',c);r.lastOk=false;logRel(cid,UT('ppl.visit.4'));toast(MSG('resolveVisit.2',{c})+escortFail(cid,'door'));sfx.bad();UI.render();refreshSheet();return}
     if(byErr){errandVisit(cid);return}
-    if(_ho==='clean'&&r.aff>=FRIEND_AFF){   // 五六階清官好感 ≥60：跳過賄賂出價，直接論公事進請託（不加風聲）
-      r.lastOk=true;UI.render();refreshSheet();
-      const dm=UT('ho.cleanDirect',{n:nameOf(cid)});
-      if(reqList(cid).length){UI.showInfo(UT('bt.battleEnd.7',{a:nameOf(cid)}),requestHtml(cid,dm,1));return}
-      toast(dm,3600);return;
+    if(_dk&&visitDirectKind(cid)===_dk){   // 清官、文人、黑市頭目交情到了：跳過出價，直接談請託（不花錢、不加好感、不加風聲；第四百六十二節）
+      r.lastOk=true;UI.render();refreshSheet();visitDirect(cid,_dk);return;
     }
     battleStart(cid,gift);
   });
@@ -14648,6 +14674,28 @@ const BT_HP=[20,50,120,300,750,1800];
 const BT_ROLE_TIER={guest:1,broker:1,manager:2,smuggler:2,literati:2,rival:3};
 /** 五六階官員類型（greedy／clean／plain）；不適用回 null。 */
 function highOffKind(n){return n&&n.pos&&n.pos.rank>=ODDS.highOff.rank?officialKind(n):null}
+/** 登門直接請託（第四百六十二節）：五六階清官好感 ≥60、文人好感 100、黑市頭目好感 ≥60，見到人就不走出價，直接談請託。回傳 'clean'／'lit'／'boss'，不適用回 null。 */
+function visitDirectKind(cid){
+  const n=npc(cid),a=(G.rel[cid]&&G.rel[cid].aff)||0;if(!n)return null;
+  if(n.role==='dapan')return a>=ODDS.blackMarket.t4ReqAff?'boss':null;
+  if(n.role==='literati')return a>=ODDS.literati.needAff?'lit':null;
+  return highOffKind(n)==='clean'&&a>=FRIEND_AFF?'clean':null;
+}
+/** 交情不到、只肯聊兩句就送客的人：五六階清官好感 30～59、黑市頭目好感未滿 60。 */
+function visitHoldKind(cid){
+  const n=npc(cid),a=(G.rel[cid]&&G.rel[cid].aff)||0;if(!n)return null;
+  if(n.role==='dapan')return a<ODDS.blackMarket.t4ReqAff?'boss':null;
+  return highOffKind(n)==='clean'&&a>=ODDS.highOff.cleanCap&&a<FRIEND_AFF?'clean':null;
+}
+/** 只聊兩句的送客視窗：不扣行動、不花錢，只能告辭。 */
+function visitHoldShow(cid){UI.showInfo(UT('bt.battleShow',{a:nameOf(cid)}),'<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="notice tiny">'+esc(TX('visitHold'))+'</div></div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>')}
+/** 見到人之後直接談請託。 */
+function visitDirect(cid,k){
+  if(k==='boss'){bmT4ReqOpen(cid);return}
+  const dm=k==='lit'?UT('lit.direct',{n:nameOf(cid)}):UT('ho.cleanDirect',{n:nameOf(cid)});
+  if(reqList(cid).length){UI.showInfo(UT('bt.battleEnd.7',{a:nameOf(cid)}),requestHtml(cid,dm,1));return}
+  toast(dm,3600);
+}
 /** 拜訪時算商人的角色（第四百五十三節）：旅商人、仲買人、差配人、闇商人、同業大手。 */
 const BT_MERCHANT=new Set(['guest','broker','manager','smuggler','rival']);
 const btIsMerchant=n=>!!(n&&!n.pos&&BT_MERCHANT.has(n.role));
@@ -14675,7 +14723,7 @@ function btHint(cid,expect){const t=rnd()<(btIsMerchant(npc(cid))?ODDS.btMerchan
 /** 人物適用的增補句庫（身份：官階帶或商邸身分；系統別；年齡層；女性）。 */
 function btGroups(cid){
   const n=npc(cid),c=CH(cid),L=LINES.battle,out=[];if(!c)return out;
-  if(n&&n.pos){out.push(L.rank[n.pos.rank<=2?'low':n.pos.rank<=4?'mid':'high']);if(L.court[n.pos.court])out.push(L.court[n.pos.court])}
+  if(n&&n.pos){out.push(L.rank[n.pos.rank<=2?'low':n.pos.rank<=4?'mid':'high']);if(L.court[n.pos.court])out.push(L.court[n.pos.court]);const kd=L.kind&&L.kind[officialKind(n)];if(kd)out.push(kd)}   // 依貪官、清官、一般官員增補提示句（第四百五十九節）
   else if(n&&L.role[n.role])out.push(L.role[n.role]);
   const a=ageOf(cid);out.push(L.age[a<35?'young':a<55?'prime':'old']);
   if(c.gender==='f')out.push(L.fem);
@@ -25188,8 +25236,7 @@ function bmT4Card(){
   }
   h+='</div>';
   // 請託入口（好感 ≥ 60）
-  if(aff>=O.t4ReqAff)h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px;padding:7px" data-act="bmT4Req">'+UT('bm.t4.reqBtn')+'</button>';
-  else h+='<div class="tiny muted" style="text-align:center;margin-top:4px">'+UT('bm.t4.reqNeed')+'</div>';
+  h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px;padding:7px" data-act="visit" data-cid="'+d.cid+'">'+UT('bm.t4.visitBtn')+'</button><div class="tiny muted" style="margin-top:2px">'+UT('bm.t4.visitNote',{a:O.t4ReqAff})+'</div>';   // 請託要登門（第四百六十二節）
   return h+'</div>';
 }
 /* ---------- 差事互動 ---------- */
@@ -25247,7 +25294,8 @@ function bmDeductAff(drop){
   const r=R(d.cid),wasLock=r.lockAff;r.lockAff=false;
   setAff(r,Math.max(0,(r.aff||0)-drop));if(wasLock)r.lockAff=false;
 }
-ACT.bmT4Req=()=>{
+/** 登門見到頭目後的請託選單（20_sheets.js ACT.visit → 24_visit.js visitDirect；第四百六十二節）。 */
+function bmT4ReqOpen(){
   const O=BMO(),T=bmT4S(),d=bmDapanNpc();if(!d)return;
   const aff=Math.round(R(d.cid).aff||0);
   if(aff<O.t4ReqAff){toast(MSG('bm.t4.noAff',{a:O.t4ReqAff}));return}
@@ -25257,11 +25305,12 @@ ACT.bmT4Req=()=>{
       +'<button class="pixel-btn btn-sm btn-gold" data-act="'+(direct?'bmT4Do':'bmT4Pick')+'" data-k="'+k+'" data-t="direct"'+(dis||aff<drop?' disabled':'')+'>'+UT('btn.litSelect')+'</button>'
       +'</div><div class="tiny muted" style="margin-top:2px">'+UT('bm.t4.f.'+k+'.d')+'</div></div>';
   };
-  const h='<div class="tiny muted" style="margin-bottom:4px">'+UT('bm.t4.reqLead',{a:aff})+'</div>'
+  const h='<div style="display:flow-root;margin-bottom:4px">'+portraitHtml(d.cid,56,{blush:1})+'<div class="notice tiny">'+esc(UT('bm.t4.direct',{n:nameOf(d.cid)}))+'</div></div>'
+    +'<div class="tiny muted" style="margin-bottom:4px">'+UT('bm.t4.reqLead',{a:aff})+'</div>'
     +item('luxBurst',false,false)+item('wash',true,false)+item('noBuyout',false,false)
     +item('kenjo',true,false)+item('stop',false,!!bmStopCid())+item('vipBuy',true,bmVipBuy());
   UI.showInfo(UT('bm.t4.reqTitle',{n:nameOf(d.cid)}),h);
-};
+}
 ACT.bmT4Pick=el=>{
   const k=el.dataset.k,T=bmT4S();let title='',rows=[];
   if(k==='luxBurst'){
