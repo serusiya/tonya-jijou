@@ -423,6 +423,9 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 .bt-stage.off{background:
   linear-gradient(180deg,rgba(238,224,190,.94) 0 54%,rgba(128,96,46,.95) 54% 58%,rgba(204,188,146,.97) 58% 100%),
   repeating-linear-gradient(90deg,transparent 0 26px,rgba(130,96,40,.2) 26px 28px)}
+/* 床之間背景（24_visit.js btTokoPaint）：像素圖放大，不另畫透視線 */
+.bt-stage.toko{image-rendering:pixelated;image-rendering:crisp-edges}
+.bt-stage.toko::before{display:none}
 /* 斜向榻榻米透視線（由左下往右斜前收斂） */
 .bt-stage::before{content:'';position:absolute;left:0;right:0;top:58%;bottom:0;pointer-events:none;
   background:
@@ -1141,7 +1144,8 @@ const ODDS={
   calm:{name:'巡見使口添：一般風聲不增加的旬數（重罪照加）',turns:9},
   out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費（私房錢）、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感；注文數量（第四百一十六節）：對方城市這項貨幾旬的需求、最少幾件、依友人身分的總金額上限（好感越高最多再加幾成）',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripGold:20,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDemT:[2,4],chumonMin:10,chumonCapV:{guest:3000,rival:5000,broker:6000,manager:8000},chumonCapAff:0.5,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
   kake:{name:'定約掛賣（31_trips.js〔kake〕）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產、三個方案的數量與價格倍率、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:60,selfAff:100,selfP:0.03,marks:[3,5],turns:9,frac:1/9,plans:[{k:'lo',q:1.2,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.8,p:1}],dep:0.2,worthCap:0.3,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,mining:{frac:1/5,worthCap:0.6}},
-  evil:{name:'惡德（31_trips.js〔tripev2〕；判定與懲罰見 ODDS.komon）：闕所、暗殺、放火、栽贓、打壓；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,failMul:0.5},
+  btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85},
+  evil:{name:'惡德（31_trips.js〔tripev2〕；判定與懲罰見 ODDS.komon）：闕所、暗殺、放火、栽贓、打壓、黑市違禁品（二三層每滿 bmPer 兩一次）；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,blackmarket:1,bmPer:10000,failMul:0.5},
   heat:{name:'風聲來源（只算與官員的往來與勾結）：拜訪官員出過價（visit 一般與清官、visitGreedy 貪官）、寄信給貪官、一般請託開口、賣捌口利、吉原夜宴有役人入席；own＝勾結類請託各有自己的風聲、不另加；none＝不加風聲的請託（壓風聲與正當申報）',visit:0.1,visitGreedy:0.15,favor:0.1,sellAid:0.5,feast:0.5,own:['sellAid','rconsignSea','rconsignLand','rkokusho','suspend','rwreck','rrobbed'],none:['hush','kogi','rvisit','fireAid','cargoAid','theftAid','rbuyRelief']},
   inspect:{name:'官吏查貨（每旬；跟風聲無關，袖之下期間不來。passP 沒有違禁品又公事公辦時出事的機率，其中 seizeP 改為扣走貨值最高的正貨 seizeLo～seizeHi 件，否則罰 fineLo～fineHi 兩；heldHeat 有違禁品時賄賂加的風聲；第四百零九節）',base:0.30,perFame:0.25,min:0.05,max:0.30,passP:0.25,seizeP:0.3,seizeLo:1,seizeHi:2,fineLo:20,fineHi:30,heldHeat:0.5},
   regionRevoke:{name:'風聲≥5 時，巡見使吊銷許可（每旬）',p:0.03,heat:5},
@@ -1227,7 +1231,9 @@ const ODDS={
   ,spoil:{name:'庫存損耗的季節起伏：七月最高、一月最低，中間逐月過渡，一年平均照各貨的損耗率；amp＝起伏幅度（醃魚三分之一＝每旬 5%～10%；糧穀與油三成；清酒一半＝每旬約 0.8%～2.3%）；沒列的貨四季一樣',peak:7,amp:{prod_0801:0.5,prod_0902:1/3,prod_0205:1/3,prod_0101:0.3,prod_0102:0.3,prod_0103:0.3,prod_0104:0.3,prod_0105:0.3,prod_0106:0.3}}
   ,patron:{name:'貴人訂貨（33_orders.js〔patron〕）：好感門檻、同時最多幾張、上門提前幾旬（最近、最遠）、在上門期間每旬每位貴人上門的機率、各等級件數、大年倍數與間隔（年）、開價倍數（基準價）、交齊好感與知名度、失約扣好感、旅商轉手利潤（基準價的幾倍記進身代）',aff:80,max:8,lead:[3,6],p:0.35,qty:{4:[1,2],5:[2,3],6:[3,5]},bigMult:2,bigEvery:[3,5],price:[2.5,3.5],doneAff:10,fame:[2,3],failAff:30,resell:0.5}
   ,gov:{name:'官府注文（33_orders.js〔govorder〕，只給礦產）：官員好感門檻、最低官階；平時小單每旬上門機率、總值、旬數、牌價加成、可訂的貨（依官署）、交完好感；軍需大單每次軍需有人開口的機率、一年最多幾張、每張總值（依官階 4～6）、件數上限（本城每旬需求的幾倍，warCap）、最少件數、開價（依官階：基準價倍數，不低於平時牌價的幾倍；越高階越好，第三百五十一節）、交貨期限（旬）、交齊好感與知名度；失約扣好感',aff:60,rank:4,smallP:0.12,smallVal:[2000,5000],smallTurns:[3,4],smallMarkup:1.2,smallGoods:{administration:['prod_0402','prod_0401','prod_0406'],finance:['prod_0401','prod_0404']},smallAff:5,warP:0.5,warPerYear:2,warVal:{4:[8000,15000],5:[15000,25000],6:[25000,40000]},warMin:5,warPrice:{4:[1.6,2.0],5:[2.0,2.4],6:[2.4,2.8]},warFloor:{4:1.2,5:1.5,6:1.8},warCap:12,warTurns:[4,6],warAff:10,warFame:2,failAff:30}
-  ,dapan:{name:'大盤制裁（34_industry.js〔dapan〕，第三百二十八節）：開局幾旬後開始判定、觸發市佔、連續穩定出貨幾旬、敲打與每段停貨的旬數、敲打答應時出貨上限（穩定供貨線的幾成）、謝禮（少賣那兩成貨值的幾成）、解除後冷卻旬數（停貨滿九旬才判定，第三百七十三節取消收手）；pen＝市佔增跌幅倍數（停貨期間、停貨一或二沒撐過的冷卻期間，第三百七十四節）與制裁結束後被壓下的份額每旬收回幾成；停貨二大口買付的相鄰地區',after:72,share:0.25,streak:9,turns:9,cap:0.8,cut:0.2,gift:0.5,cool:36,pen:{during:{up:0.5,down:2},stop1:{up:1/3,down:2},stop2:{up:2/3,down:1.5},heal:0.1},adj:{reg_north:['reg_east','reg_west','reg_central'],reg_east:['reg_south','reg_central','reg_north'],reg_west:['reg_north','reg_central','reg_south'],reg_south:['reg_east','reg_central','reg_west'],reg_central:['reg_north','reg_east','reg_west','reg_south']}}
+  ,dapan:{name:'大盤制裁（34_industry.js〔dapan〕，第三百二十八節）：開局幾旬後開始判定、觸發市佔、連續穩定出貨幾旬、敲打與每段停貨的旬數、敲打答應時出貨上限（穩定供貨線的幾成）、謝禮（少賣那兩成貨值的幾成）、解除後冷卻旬數（停貨滿九旬才判定，第三百七十三節取消收手）；pen＝市佔增跌幅倍數（停貨期間、停貨一或二沒撐過的冷卻期間，第三百七十四節）與制裁結束後被壓下的份額每旬收回幾成；停貨二大口買付的相鄰地區',after:72,share:0.25,streak:9,turns:9,cap:0.8,cut:0.2,gift:0.5,cool:36,pen:{stop1:{up:1/3},stop2:{up:2/3},heal:0.1},   // 冷卻期只留漲得慢（第四百五十二節）
+    // 停貨期間市佔流失（第四百五十二節）：沒推力每旬 per，停貨一最多 cap1、兩段合計 cap；推力＝出貨達 min(基準 push 倍, 可賣上限 capFrac)；栽贓、闕所收回 back；調整後最低 min
+    drift:{per:0.01,cap1:0.09,cap:0.18,push:1.2,capFrac:0.9,back:0.01,min:0.005},adj:{reg_north:['reg_east','reg_west','reg_central'],reg_east:['reg_south','reg_central','reg_north'],reg_west:['reg_north','reg_central','reg_south'],reg_south:['reg_east','reg_central','reg_west'],reg_central:['reg_north','reg_east','reg_west','reg_south']}}
   ,bekke:{name:'別家（34_industry.js〔bekke〕，第三百二十、三百三十一節）：開店要的市佔、大番頭任職旬數、現款；別家在協議裡時你向大盤進貨的折扣、向別家調貨的加價、別家收他行貨抽的一成（付你九成）',share:0.30,tenure:36,cash:30000,disc:0.96,rvMark:1.1,xCut:0.9}
   ,buyRelief:{name:'買付苦情（巡見使六階，第三百七十二節）：作用旬數、大口買付月份還能買到的份量（平常的幾成）、同一位巡見使的冷卻旬數',turns:18,share:1/3,cd:18}
   ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、大口買付月份與凶作的份量倍數、連幾旬付不出就斷線、每次金額每格幾兩（第四百一十五節）',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,buyout:0.5,famine:0.5,failMax:2,amtStep:500}
@@ -1282,7 +1288,7 @@ const ODDS={
     t2Free:80,t2HotMul:1.15,t2Heat:0.12,
     t3Free:80,t3HotMul:1.18,t3Heat:0.25,
     ord:{min:1,max:5,dur:[3,5],
-      t1Qty:[0.8,2.5],t1Mul:[0.95,1.15],t1OwnP:0.4,t1XQty:[3,12],t1XMul:[0.7,0.9],   // 一層：本業單機率 t1OwnP（每次至少一張本業單），其餘為他行一般貨（第四百四十九節）
+      t1Qty:[0.8,2.5],t1Mul:[0.95,1.15],t1OwnP:2/3,t1Max:3,   // 一層：同時 1～t1Max 張；本業單機率 t1OwnP（至少一張本業單）；他行單件數同樣照本城需求乘 t1Qty、單價照基準價乘 t1Mul（第四百四十九、四百五十四節）
       t2Qty:[5,25],t2Mul:[1.05,1.25],
       t3Qty:[4,18],t3Mul:[1.15,1.40]},
     t4InitAff:20,t4TaskAff:30,t4RefuseCd:3,t4ReqAff:60,
@@ -1348,6 +1354,8 @@ ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）
   hire:{max:2,charmFast:60},prodigalP:0.03,prodigalCut:[0.05,0.1],
   good:{flavor:0.25,bulk:[0.3,0.5]},pick:{commoner:-1,official:1},
   staffCap:{shopHand:[1,1,2],wsBanto:[0,1,1]},hand:{base:0.03,per:0.06,cap:0.15},banto:{base:0.04,per:0.08,cap:0.10},   // 工房手代、工房番頭名額（一、二、三級）與加成（每人 base＋能力×per，合計上限 cap）
+  ex:{aff:60,turns:9,price:0.85,plans:[{k:'s',q:0.3},{k:'m',q:0.5},{k:'l',q:0.8}],shortAff:2,tmp:{max:2,hand:0.5,wage:8}},   // tmp：外銷單的短工（每張單最多幾人、每人產量、每旬工錢；第四百五十七節）   // 仲買人名物外銷（第四百五十六節）：好感門檻、旬數、單價（店頭中檔的幾成）、三個方案（每旬件數＝一條產線滿產產量的幾成）、交不足一旬扣好感
+  lot:{p:0.06,cd:9,aff:30,turns:[3,6],price:[0.7,0.8]},   // 仲買人原料急售：每旬機率、冷卻、好感門檻、量（產線幾旬的用量）、單價（基準價的幾成）
   qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）；挑產品偏好：負＝偏便宜、正＝偏貴
 };
 ODDS.ws.buzz={name:'工房買氣（35_late_game.js〔wsbuzz〕，第四百三十四節）：自身起伏的範圍、每旬拉回一倍的比例、隨機幅度；當季、反季；城市事件與災難對客流的倍數（all 全部產線、food／med／ware／dye 指定種類改用此數、hi 只算定高價的產線；once 只算一旬，其餘當旬最重、每旬回復三分之一；seq 逐旬倍數）；相撲、大名行列、賊亂、打毀風險（主食指標超過 riskIdx）的倍數；打毀搶走店頭成品的比例',
@@ -1941,7 +1949,8 @@ LINES.komon={
     arson:['派人放火燒了「{n}」的倉庫','派人到「{n}」的倉庫縱火，沒有得逞'],
     frame:['買通官府栽贓「{n}」','想買通官府栽贓「{n}」，事情敗露'],
     suppress:['勾結官府打壓「{n}」','想勾結官府打壓「{n}」，事情敗露'],
-    kessho:['請巡見使抄了「{n}」的家']
+    kessho:['請巡見使抄了「{n}」的家'],
+    blackmarket:['在裡巷黑市暗中交易違禁品，獲利一萬兩']
   }
 };
 /** 店員閒聊（32_works.js〔staffchat〕）：開場口氣、心腹、往事。{n}＝店員名。 */
@@ -2054,6 +2063,9 @@ LINES.litSay={
     tea:['{p}拿在手上，分量剛好。是用心做的。','這{p}樸實又耐看，正合我意。']
   }
 };
+/** 仲買人與工房（35_late_game.js〔wsbroker〕，第四百五十六節）：名物外銷的開場、原料急售的來意。 */
+LINES.wsex={pitch:['{p}的名聲傳到外地了，有幾家鋪子託我問，能不能固定進一批。','外地的鋪子看上了貴號的{p}。我居中牽個線，貨我來送，錢照旬結。','{p}在外頭也有人問。量您定，價錢我好說。']};
+LINES.wsLot={line:['有家鋪子倒了，留下一批{g}急著出手。工房用得上吧？價錢好說。','碰巧收到一批{g}，人家急著周轉，賣得便宜。要不要？','手上有批{g}，原主等著用錢。您要的話，今天就送過去。']};
 
 /* =====================================================================
  * 04_ui_text.js — 指令·按鈕·選項文字總表
@@ -3197,7 +3209,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
   'wiki.WIKI_GUIDE.10':'派船長走海路、飛腳走陸路，帶著委託金到外地產地採買，價錢比相場便宜得多。要去的地區得先有入津御免或關所通行手形。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。每季各地區會有一個月「大口買付」，那個月出發的人買不到本業貨；平常要等人回來才知道，也可以向仲買人或交情深的外城友人探聽。受不了時可以當面向巡見使訴苦（買付苦情），他會下令那個地區半年內出發的採買不受買斷，還留三分之一給其他商人。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人別帳拿到五級可僱陸運番頭、六級再僱海運番頭；有了他們，飛腳、船長可以排進自動排程，每旬照設定自動出發，不必親自交代。拿到外地某個地區的入津御免與關所通行手形後，大番頭會建議把船和馬幫接起來，在那頭拉一條產地直達線，每旬固定送貨。名望四階、身家十萬兩後會被任命為年行司，每季寄合議定下一季的運輸與治安，也是結識外地高官的門路。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
-  'wiki.WIKI_GUIDE.12':'官員、同業、名士、花魁，都要一次次登門結識；沒有介紹人貿然拜訪，常吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。闇商人和浪人不掛招牌，只能在花街或路上碰見。每季最後一旬，瓦版會印出本城的商人番付：身代看家底，名望看名聲，同業與旅商一起排，各取前十名；歷期番付可在筆記的「紀錄」翻看；先擠進榜內，再往大關爬。另有一些花邊八卦，真真假假；同業、旅商見了你，也會拿來說上幾句。把他行貨賣給旅商，他轉手賺的錢也會把他往番付上推。船長、飛腳到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了可以寫信探聽他那個地區下一次的大口買付，也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
+  'wiki.WIKI_GUIDE.12':'官員、同業、名士、花魁，都要一次次登門結識；沒有介紹人貿然拜訪，常吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。闇商人和浪人不掛招牌，只能在花街或路上碰見。每季最後一旬，瓦版會印出本城的商人番付：身代看家底，名望看名聲，同業與旅商一起排，各取前十名；歷期番付可在筆記的「紀錄」翻看；先擠進榜內，再往大關爬。另有一些花邊八卦，真真假假；同業、旅商見了你，也會拿來說上幾句。把他行貨賣給旅商，他轉手賺的錢也會把他往番付上推。船長、飛腳到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了可以寫信探聽他那個地區下一次的大口買付，也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
   'wiki.WIKI_GUIDE.14':'丁稚替你跑腿；手代顧店頭，出貨價好一些；番頭管採購，能向相場多進貨；大番頭總管全店，還會替你問候人脈。船長、飛腳負責商路，陸運、海運番頭替你排定他們的行程，保鏢守倉庫、護你出門。手代、番頭與船長、飛腳可以互相改派，船長的船跟著人走。店員會長進，也會動手腳，偶爾還會惹上麻煩；平常待他們好，比事後查帳有用：交情淺時給點零用錢，交情深了要常找來閒聊，閒聊時也會聊起以前的事；真正的心腹，閒聊時才會說出肯替你做的事。每種人手都只能先雇一名，要多雇，得先向官府申請許可；熟識的人才，也可以請介紹人作保延攬進店。',
   'wiki.WIKI_GUIDE.15':'🏛️ 官府',
@@ -3211,7 +3223,7 @@ const UI_TXT={
   'wiki.g.stress':'😮‍💨 身心與出遊',
   'wiki.g.stress.b':'每用一點行動都會累一點。累了，行動就少，談生意時也容易失手；再撐下去會病倒。家人在家、辦宴會、逢節慶都能喘口氣，也可以從主畫面「外城出遊」去寺社參拜、泡溫泉。',
   'wiki.g.big':'🏯 做大以後',
-  'wiki.g.big.b':'生意做到全城三成、四成、五成時各會卡住，要在卡住時遇上契機才推得動：同業出事、工房出名物、當上公會長或年行司、拿到大商京商名號，或者使些見不得人的手段；成了豪商就不再卡。當上公會長，同業與大主顧都會多讓你幾分。開業兩年後，生意做到全城兩成五以上、又一直足量出貨，大盤問屋會上門請你收手；不理就停貨一季，相場進不了貨，同業也不肯調貨，中途要了結只能花錢和解或請公儀調停。撐得住的成了大商、豪商。成了大商之後，交情滿了的大番頭可以出去用本家的名號開一間別家，從此大盤不再理你；不想纏鬥，也可以搬家。',
+  'wiki.g.big.b':'生意做到全城三成、四成、五成時各會卡住，要在卡住時遇上契機才推得動：同業出事、工房出名物、當上公會長或年行司、拿到大商京商名號，或者使些見不得人的手段；成了豪商就不再卡。當上公會長，同業與大主顧都會多讓你幾分。開業兩年後，生意做到全城兩成五以上、又一直足量出貨，大盤問屋會上門請你收手；不理就停貨一季，相場進不了貨，同業也不肯調貨，中途要了結只能花錢和解或請公儀調停。停貨期間老主顧會慢慢流走，要比平常多出貨，或碰上上貢、專賣株、同業出事才留得住；季末還在兩成五以上、每旬都穩定出貨，才算撐住。撐得住的成了大商、豪商。成了大商之後，交情滿了的大番頭可以出去用本家的名號開一間別家，從此大盤不再理你；不想纏鬥，也可以搬家。',
   'wiki.g.move':'🧳 遷居與帝都獻上',
   'wiki.g.move.b':'外城友人交情到了極點，可以約他替你在那裡安排落腳，搬家時可以順便轉行。倉裡的貨與本城的許可都帶不走，搬到新城三年後才能再搬。每個地區各有地利，搬過去就跟著換。\n名聲到了一定程度，普請方的大官會來說帝都在廣蒐天下名品：每一行的上等貨各湊一件成一組，湊齊就上門收。獻上一組，就能從獻過的名品裡挑兩樣當御用品，在相場買賣；獻滿四組，港口會開始出產還沒獻過的名品；獻滿五組，才能遷入帝都京畿圈。',
   'wiki.WIKI_GUIDE.23':'🌸 花街與名流',
@@ -4728,8 +4740,8 @@ const UI_TXT={
   'dp.mk.knockAcc':'🏯 答應了大盤：這一季出貨收在八成以內，還剩 {n} 旬。',
   'dp.mk.knock':'🏯 大盤問屋盯著貴號的出貨，還剩 {n} 旬。',
   'dp.mk.stop':'🏯 大盤停貨中，還剩 {n} 旬：相場進不了貨，同業不肯調貨，菓子折也標不得，只能靠委託採買、捎帶與倉裡的貨。要提早了結，只能在例會上和解，或請公儀調停。',
-  'mk.share.dpStop':'🏯 大盤放話中：停貨這一季，市佔漲得慢、跌得快。',
-  'mk.share.dpCool':'🏯 大盤放話中：市佔漲得慢、跌得快，還剩 {n} 旬。',
+  'mk.share.dpStop':'🏯 大盤放話中：老主顧在觀望，要多出貨或有大事才留得住。',
+  'mk.share.dpCool':'🏯 大盤放話中：市佔漲得慢，還剩 {n} 旬。',
   'mk.share.wall':'🧱 本城老主顧各有往來，生意推不動了，要等個契機。',
   'mk.share.gm':'（公會長）',
   'sg.card.t':'大主顧轉單',
@@ -5069,7 +5081,7 @@ Object.assign(UI_TXT,{
   'ws.haltNote':'工房停擺：不做貨也不開店，存貨照樣會壞。',
   'btn.wsUp':'擴建成 {lv} 級（{a} 兩）',
   'ws.sec.sell':'🧺 店頭販售',
-  'ws.lineStock':'存貨 {s}，上旬賣出 {sold} 件',
+  'ws.lineStock':'存貨 {s}／賣出 {sold}',
   'ws.tierPill':'{t}價 {p} 兩',
   'btn.wsStand':'幫忙看店',
   'ws.dispN':'{n} 人',
@@ -5123,11 +5135,31 @@ Object.assign(UI_TXT,{
   'kidStaff.full':'（沒有空缺）',
   'btn.kidHome':'讓他回家',
   'wiki.g.ws':'🏺 工房',
-  'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙做，成年後可改派成工房手代；工房手代、工房番頭也能延攬，店裡的手代、番頭也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨；要成為本城名物，東家得常去幫忙看店，看店那旬客人多、名聲也傳得快，偶爾還會遇上意外的客人；多去工房幫幫夫人，總會有好事。名物做出名了，也會有人眼紅。生意也有起落：街上買氣時好時壞，每樣貨各有當季；相撲、大名行列、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，打毀時連店頭成品都會被搶。夫人離家，工房就停擺；搬到別城，工房也得重來。',
+  'wiki.g.ws.b':'娶了夫人一段時間後，她會提議把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊；答應了就開工房，婉拒了以後也能在私宅跟她說。工房由夫人主持，做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派手代去幫忙，還有原料夠不夠：本業的料在相場「工房備料」決定給不給，別行的料要拜訪交情夠的旅商求批。孩子在家也會幫忙做，成年後可改派成工房手代；工房手代、工房番頭也能延攬，店裡的手代、番頭也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多做兩樣貨；要成為本城名物，東家得常去幫忙看店，看店那旬客人多、名聲也傳得快，偶爾還會遇上意外的客人；多去工房幫幫夫人，總會有好事。名物做出名了，也會有人眼紅。生意也有起落：街上買氣時好時壞，每樣貨各有當季；相撲、大名行列、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，打毀時連店頭成品都會被搶。夫人離家，工房就停擺；搬到別城，工房也得重來。產品成了名物以後，交情深的仲買人會替你牽線銷到外地；工房升級後，他們也偶爾帶來別家急著出手的便宜原料。',
   'wsq.req':'🏺 工房求批',
   'wsq.req.d':'請他替工房批原料：{g}。',
   'wsq.none':'他眼下批不出工房要的料。',
   'wsq.pick.t':'🏺 工房求批：{a}',
+  'wsex.req':'🏮 名物外銷',
+  'wsex.req.d':'外地有鋪子想進貴號的{p}，他願意居中牽線。',
+  'wsex.none':'眼下沒有能外銷的名物。',
+  'wsex.lead':'九旬內每旬先從工房存貨交貨，再輪到店頭零售；單價照店頭中檔打八五折，差額算他的抽成。交不足的那一旬，他會不高興。趕不出貨時，可以在工房雇短工。',
+  'wsex.plan.s':'少量','wsex.plan.m':'適中','wsex.plan.l':'大量',
+  'btn.wsexTake':'就這麼辦',
+  'wsex.pick.t':'🏮 名物外銷：{a}',
+  'wsex.log':'經他把{p}銷到外地（每旬 {q} 件，{t} 旬）',
+  'wsex.signed':'{n}點頭：「{p}每旬 {q} 件，{t} 旬。外地那邊我去說。」',
+  'wsex.sec':'🏮 名物外銷',
+  'wsex.row':'{n}（{p}）每旬 {q} 件，還剩 {t} 旬',
+  'wsex.last':'上旬做了 {m} 件，交了 {g} 件',
+  'wsex.lastShort':'短交 {s} 件',
+  'wsex.tmp':'趕工短工 {n} 人（每旬 {a} 兩）',
+  'wsex.empty':'有名物了。認識的仲買人交情夠深，可以請他牽線外銷。',
+  'wsLot.title':'📦 仲買人來訪',
+  'wsLot.eff':'{g} × {q}，每件 {u} 兩，共 {a} 兩。工房倉放不下的他帶回去，不收錢。',
+  'wsLot.yes':'全收下（{a} 兩）',
+  'wsLot.no':'不用了',
+  'wsLot.log':'向他買下急售的{g} × {q}',
   'wsq.pitch':'工房要的料我那條路上都有，量多量少都好談。',
   'wsq.lead':'連送 {t} 旬，每旬送一次，貨到才付款；工房倉放不下的退回不收錢。',
   'wsq.plan.lo':'低價·量多','wsq.plan.mid':'中間','wsq.plan.hi':'高價·量少',
@@ -5204,16 +5236,16 @@ Object.assign(UI_TXT,{
   'bm.idleWarn':'｜上面的人問起你最近怎麼沒動靜',
   'bm.stat':'總資產約 {w} 兩｜黑市累積往來 {v} 兩',
   'bm.t1.title':'🏮 一層·本地暗盤',
-  'bm.t1.desc':'不具名買家求購各行的一般貨，總有一張是你的本業貨。須照品項與件數一次交清，交一張要一點行動，錢進公款；本業貨只有三分之一流入本城市場，不算公會超賣。',
+  'bm.t1.desc':'不具名買家求購各行的一般貨，總有一張是你的本業貨；別行的單也是整批的大買賣。須照品項與件數一次交清，交一張要一點行動，錢進公款；本業貨只有三分之一流入本城市場，不算公會超賣。',
   'bm.t1.cap':'本旬尚可收 {n} 件｜單價 {p} 兩（私房錢）',
   'bm.t1.sell':'暗盤脫手（進私房錢 {a} 兩）',
   'bm.t1.none':'倉中暫無可脫手的本業貨。',
   'bm.t2.title':'🍷 二層·低危違禁品（匿名訂單）',
   'bm.t2.lock':'須黑市往來滿 {v} 兩開啟。',
-  'bm.t2.desc':'匿名買家懸賞求購珍陀酒、珈琲豆、琉球黑糖，須照單自密庫一次交清；交一張要一點行動，錢進私房錢。',
+  'bm.t2.desc':'匿名買家懸賞求購珍陀酒、珈琲豆、琉球黑糖，須照單自密庫一次交清；交一張要一點行動，錢進私房錢。做得越多，留下的惡行也越多。',
   'bm.t3.title':'🎯 三層·高危違禁品（匿名訂單）',
   'bm.t3.lock':'須黑市往來滿 {v} 兩開啟。',
-  'bm.t3.desc':'匿名買家高價求購火繩槍、鴉片，須照單自密庫一次交清，交一張要一點行動，錢進私房錢；利潤豐厚而風聲亦重。',
+  'bm.t3.desc':'匿名買家高價求購火繩槍、鴉片，須照單自密庫一次交清，交一張要一點行動，錢進私房錢；利潤豐厚而風聲亦重，做得越多，留下的惡行也越多。',
   'bm.t4.title':'🏯 四層·黑市頭目',
   'bm.t4.lock':'須黑市往來滿 {v} 兩且總資產達 {w} 兩，頭目才肯見你。',
   'bm.t4.ready':'聽說頭目跟大盤說得上話。他不收尋常賄賂，須替其辦成差事方增交情（每成一件好感 +30）；好感滿 60 即可開口請託。',
@@ -5923,6 +5955,9 @@ Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'bm.t4.stopSuspect':' {r}疑心是你暗中作梗，交情大跌！',
   'bm.t4.vipOk':'頭目點頭首肯：今後本城大盤進貨永久照內部批發價算！',
   'bm.t4.vipAlready':'已經享有大盤內部進貨價了。',
+  'wsLot.full':'工房倉已經滿了，收不下。',
+  'wsLot.done':'收下{g} × {q}，付了 {a} 兩，搬進工房倉。',
+  'wsLot.part':'工房倉只放得下{g} × {q}，付了 {a} 兩；其餘 {b} 件他帶回去了。',
   'bm.join.poor':'入會錢要私房錢 {a} 兩，手頭還不夠。',
   'bm.join.ok':'你繳了入會錢，裡巷深處的門從此為你開著。',
   'bm.join.no':'你沒有答應。闇商人說，上面的人不急，過一陣子再來問。',
@@ -6490,6 +6525,11 @@ const NEWS_TXT={
   "lit.slanderOffN":"📜【匿名落首】奉行所前出現諷刺{o}的落首，官場頗起微詞。",
   "lit.offMovedN":"🏛️【官場異動】{o}因風評受挫奉調離任，新官已抵本城接篆。",
   "lit.backfireN":"⚠️【筆禍牽連】官府追查落首案，{o}震怒反目，文人{n}遭拘訊數旬。",
+  "wsex.sign":"🏮【名物外銷】仲買人{n}牽線，貴號的{p}要銷到外地去了。",
+  "wsex.short":"🏮【外銷短交】這旬{p}沒交足，仲買人{n}臉色不好看（好感 −{a}）。",
+  "wsex.end":"🏮【外銷期滿】仲買人{n}經手的{p}外銷告一段落。",
+  "wsex.tmpGone":"🧺【短工散去】{p}的外銷告一段落，趕工的 {n} 位短工結了工錢，各自散去。",
+  "wsex.broken":"🏮【外銷中斷】仲買人{n}那邊出了變故，名物外銷就此中斷。",
   "bm.inviteN":"🏮【闇商人捎話】闇商人託人傳話，說上面的人想見你。",
   "bm.joinN":"🏮【裡巷黑市】你繳了入會錢，吉原後巷的茶屋從此為你開門。",
   "bm.rejoinN":"🏮【裡巷黑市】你重新繳了入會錢，黑市又讓你進門了。",
@@ -6586,6 +6626,12 @@ const CHANGELOG=[
     '裡巷黑市設定更新：交單要花行動；一層也收別行的貨，錢進公款，違禁品才進私房錢。',
     '文人設定更新：每城多了幾位文人，還有一兩位難得一見的名家；交情深了靠同行、花火、相撲與工房慢慢相熟；交情滿百時，每次拜訪他只肯答應兩件事。',
     '花街設定更新：送花魁自家奢侈品，要跟她有些交情才帶得起風潮，交情越深越轟動。',
+    '大盤制裁設定更新：停貨期間老主顧會慢慢流走，要比平常多出貨，或碰上上貢、專賣株、同業出事才留得住；沒撐過之後的一年，市佔只是漲得慢。',
+    '裡巷黑市設定更新：一層的單變少了，別行的單也是整批的大買賣；二、三層的違禁品做得越多，惡行也越重。',
+    '拜訪設定更新：商人見過的錢多，給錯了檔次就像白送，要聽出他想要多少；官員照舊。',
+    '工房設定更新：產品成了名物，仲買人會替你牽線銷到外地；工房升級後，他們也偶爾帶來便宜原料。',
+    '工房設定更新：外銷趕不出貨時可以雇短工趕工。',
+    '拜訪畫面更新：座敷換成榻榻米與床之間，官員官階越高、商人越有錢，擺設越講究。',
     '修正年底忘年會與文人來往可能讓遊戲出錯的問題。',
     '修改背景資料',
   ]},
@@ -7489,7 +7535,7 @@ function rivalSupply(c,m,first){
   if(isGoyo(c.name))return Math.round(m.D*R.base*(0.95+rnd()*0.1));   // 御用品：他行問屋的基準供給，不超賣、不參加協議   // 禁酒令：本城同業也不能出清酒（34_industry.js〔sake〕）                // 專賣株：本城同業與零星商家都不能出這項貨（29_favors.js〔favor8〕）
   if(own)shareFactor();
   const shares=own?G.share:marketShares(),sc=shares.rows;
-  const rivalShare=own&&tradeOK(c.name)?Math.max(0,1-(shares.me||0)):1;   // 你沒有交易許可的貨，同業補上你的份，照全城需求出貨（第二百四十九節）
+  const rivalShare=own&&tradeOK(c.name)?Math.max(0,1-(shares.me||0)-dpGapAdd()):1;   // 停貨流失不讓同業多出貨（第四百五十二節）   // 你沒有交易許可的貨，同業補上你的份，照全城需求出貨（第二百四十九節）
   const base=own?m.D*rivalShare*policySupplyRatio():m.D*R.base;
   if(!rv.length)return Math.round(base*(normal?1:R.lo+rnd()*(R.hi-R.lo)));
   const tot=sc.reduce((a,r)=>a+r.score,0),frac=1-R.otherShare;
@@ -7878,8 +7924,8 @@ function marketShares(){
   const known=named+me.score,scale=known>0?(1-otherShare)/known:0;
   rows.forEach(r=>r.share=r.score*scale);me.share=me.score*scale;
   shareAdjust(me,rows,otherShare);
-  shareDp(me,rows,otherShare);                     // 大盤停貨與冷卻期：市佔漲得慢、跌得快（第三百七十四節）
-  return {me:me.share,rows,mine:me,others:otherShare,factor:clamp(1+3*(me.share-0.05),0.85,1.5),turn:G.turn};
+  shareDp(me,rows,otherShare);                     // 大盤停貨流失與冷卻期漲得慢（第三百七十四、四百五十二節）
+  return {me:me.share,rows,mine:me,others:otherShare,factor:clamp(1+3*(me.share+dpGapAdd()-0.05),0.85,1.5),turn:G.turn};
 }
 /** 市佔修正（ODDS.shareShip）：
  *  一、沒出貨不加市佔：上一旬出貨未達配額一半（按基準價值），本旬舊算法的市佔不得高於上一旬。
@@ -7899,6 +7945,8 @@ function shareAdjust(me,rows,otherShare){
   }
   if(s!==me.share){const a=1-otherShare-me.share,b=1-otherShare-s;rows.forEach(r=>{if(a>0)r.share=r.share*b/a});me.share=s}
 }
+/** 這一旬被停貨流失壓掉的市佔（同業出貨與需求係數要加回去，免得形成歸零循環；第四百五十二節）。 */
+const dpGapAdd=()=>(G&&G.shareDp&&G.shareDp.turn===G.turn&&G.shareDp.gapNow)||0;
 /** 大盤制裁的市佔增跌幅（第三百七十四節）：
  *  - 懲罰期間若 raw 仍高於上旬懲罰後市佔（prev），代表只是近期出貨占比往 prev 收斂，不再重複乘 mul.down，避免正回饋死循環把市佔一路拖到 0%。
  *  - 僅在 raw 實質跌破 prev 且超過隨機波動死區（1.5%）時，超出部分才乘 mul.down；上漲時照 mul.up 緩漲；並設相對底線（至少保留 raw 的一半）以防止極端崩盤與救回舊存檔。
@@ -7906,11 +7954,13 @@ function shareAdjust(me,rows,otherShare){
  *  G.shareDp={turn,rawP,adjP,raw,adj,key}：同一旬重算多次結果一致。 */
 function shareDp(me,rows,otherShare){
   const K=G.shareDp||(G.shareDp={turn:G.turn,rawP:null,adjP:null,raw:null,adj:null,key:null});
-  if(K.turn!==G.turn){K.rawP=K.raw;K.adjP=K.adj;K.turn=G.turn}
+  if(K.turn!==G.turn){K.rawP=K.raw;K.adjP=K.adj;K.turn=G.turn;if(typeof dpGapTurn==='function')dpGapTurn()}
   const raw=me.share,mul=typeof dpShareMul==='function'?dpShareMul():null;
   const floor=Math.max(Math.min(raw,0.005),raw*0.5);
   let s=raw;
-  if(mul){
+  if(mul&&mul.k==='during'){                      // 停貨期間：原始市佔照實漲跌，另扣流失（下面）
+    K.key=mul.k;s=raw;
+  }else if(mul){
     if(K.key!==mul.k)K.key=mul.k;
     const prev=K.adjP!==null?clamp(K.adjP,floor,raw):raw;
     if(raw<prev){
@@ -7930,6 +7980,8 @@ function shareDp(me,rows,otherShare){
     }
   }
   K.raw=raw;K.adj=s;
+  const gap=typeof dpGapNow==='function'?dpGapNow():0,X=ODDS.dapan.drift;   // 停貨流失（第四百五十二節）：最低保留 X.min
+  const s2=gap>0?Math.max(Math.min(s,X.min),s-gap):s;K.gapNow=s-s2;s=s2;
   if(s!==me.share){const a=1-otherShare-me.share,b=1-otherShare-s;rows.forEach(r=>{if(a>0)r.share=r.share*b/a});me.share=s}
 }
 /** 推進前出貨結算後記下：本旬出貨（按基準價值）是否達配額一半；配額全為 0 時，有出貨就算。 */
@@ -14596,9 +14648,13 @@ const BT_HP=[20,50,120,300,750,1800];
 const BT_ROLE_TIER={guest:1,broker:1,manager:2,smuggler:2,literati:2,rival:3};
 /** 五六階官員類型（greedy／clean／plain）；不適用回 null。 */
 function highOffKind(n){return n&&n.pos&&n.pos.rank>=ODDS.highOff.rank?officialKind(n):null}
+/** 拜訪時算商人的角色（第四百五十三節）：旅商人、仲買人、差配人、闇商人、同業大手。 */
+const BT_MERCHANT=new Set(['guest','broker','manager','smuggler','rival']);
+const btIsMerchant=n=>!!(n&&!n.pos&&BT_MERCHANT.has(n.role));
 /** 某人的心防。 */
 function btHp(cid){
   const n=npc(cid),ho=highOffKind(n),r=G&&G.rel&&G.rel[cid];
+  if(btIsMerchant(n)){const M=ODDS.btMerchant;return n.role==='rival'?M.rivalHp:M.hp}   // 商人只分兩種：同業大手、其他
   const t=n&&(n.pos||n.litRank)?npcRank(n):(BT_ROLE_TIER[n&&n.role]||1);
   let hp=BT_HP[clamp(t,1,6)-1]*(n&&n.pos&&officialKind(n)==='greedy'?2:1);
   if(ho==='greedy'&&r&&r.aff>=ODDS.highOff.greedyAt)hp*=ODDS.highOff.greedyHpMul;
@@ -14606,7 +14662,7 @@ function btHp(cid){
 }
 /** 三檔出價（心防的四分之一、一半、三倍，取整到 5 兩）。 */
 const BT_TIER_X=[0.25,0.5,3];
-function btTiers(cid){const h=btHp(cid),r=v=>Math.max(5,Math.round(v/5)*5);return BT_TIER_X.map(x=>r(h*x))}
+function btTiers(cid){const h=btHp(cid),r=v=>Math.max(5,Math.round(v/5)*5);return (btIsMerchant(npc(cid))?ODDS.btMerchant.tier:BT_TIER_X).map(x=>r(h*x))}   // 商人：心防的 0.2／0.4／0.6
 /** 期待：各類人物心裡預設小／中／大的偏重；猜中傷害倍率；台詞暗示的準確度。 */
 const BT_EXPECT_W={greedy:[20,30,50],clean:[50,35,15],plain:[30,40,30],merchant:[30,40,30]};
 const BT_HIT_X=1.5,BT_HINT_ACC=0.7;
@@ -14615,7 +14671,7 @@ const btKind=cid=>{const n=npc(cid);return n&&n.pos?officialKind(n):'merchant'};
 /** 依偏重抽這一回合的期待（0 小、1 中、2 大）。 */
 function btRollExpect(cid){const w=BT_EXPECT_W[btKind(cid)];let x=rnd()*(w[0]+w[1]+w[2]);for(let i=0;i<3;i++){x-=w[i];if(x<0)return i}return 1}
 /** 暗示期待的台詞：七成照實，三成指向別檔。 */
-function btHint(cid,expect){const t=rnd()<BT_HINT_ACC?expect:pick([0,1,2].filter(i=>i!==expect));return btSay(cid,'hint.'+['small','mid','large'][t])}
+function btHint(cid,expect){const t=rnd()<(btIsMerchant(npc(cid))?ODDS.btMerchant.hintAcc:BT_HINT_ACC)?expect:pick([0,1,2].filter(i=>i!==expect));return btSay(cid,'hint.'+['small','mid','large'][t])}
 /** 人物適用的增補句庫（身份：官階帶或商邸身分；系統別；年齡層；女性）。 */
 function btGroups(cid){
   const n=npc(cid),c=CH(cid),L=LINES.battle,out=[];if(!c)return out;
@@ -14693,13 +14749,82 @@ function battleStart(cid,giftKey){
 }
 /** 臉紅程度（第三百四十三節）：送對禮物或好感 60 以上開場一階段，再猜中變二階段；送錯禮或公會長報告，猜中最多一階段。 */
 const btBlush=B=>B?(B.giftOk?1:0)+(B.hits>0?1:0):0;
+
+/* ---------- 拜訪場景背景：榻榻米與床之間（第四百五十八節） ----------
+ * 像素繪 180×71，放大鋪滿舞台；官員看官階、商人看本城番付身代排名、文人另一款，其他人用商人一般檔。
+ * kind：off 官員、mer 商人、lit 文人；tier 0／1／2。同一款只畫一次（BT_TOKO 快取）。 */
+const BT_TOKO={};
+const btTokoImg=(k,t)=>BT_TOKO[k+t]||(BT_TOKO[k+t]=btTokoPaint(k,t));
+/** 這個人的床之間：官員一二階／三四階／五六階；商人番付前三／前十／其餘（不在番付上的算其餘）。 */
+function btTokoOf(cid){
+  const n=npc(cid);if(!n)return {k:'mer',t:0};
+  if(n.pos){const r=n.pos.rank;return {k:'off',t:r>=5?2:r>=3?1:0}}
+  if(n.role==='literati')return {k:'lit',t:1};
+  if(n.role==='rival'||n.role==='guest'){
+    const L=bzPool().map(k=>({k,w:bzWorth(k)})).sort((a,b)=>b.w-a.w),i=L.findIndex(x=>x.k===cid);
+    return {k:'mer',t:i<0?0:i<3?2:i<10?1:0};
+  }
+  return {k:'mer',t:0};
+}
+function btTokoPaint(kind,tier){
+  const W=180,H=71,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const off=kind==='off',mer=kind==='mer',lit=kind==='lit',hi=tier>=2,mid=tier>=1,gold=off&&hi,rich=mer&&hi;
+  const wallC=off?'#eae4d4':'#efe3c6';
+  R(0,0,W,3,'#3a2a1c');R(0,3,W,1,'#5a4128');R(0,4,W,36,wallC);
+  R(0,8,W,2,'#6b4b2c');R(0,10,W,1,'#4a331f');                         // 長押
+  // 左：紙門（官員高階為金襖）
+  if(gold){R(0,11,70,29,'#d9b45a');for(let x=0;x<70;x+=8)R(x,11,1,29,'#c79f45');for(let y=11;y<40;y+=7)R(0,y,70,1,'#c79f45');
+    const pine=(px,py)=>{R(px,py,2,10,'#5b3b22');[[-5,0],[-2,-3],[1,-4],[4,-2],[-4,3],[3,3]].forEach(([dx,dy])=>{R(px+dx-2,py+dy,7,3,'#2f5a33');R(px+dx-1,py+dy-1,5,1,'#4f8a4a')})};pine(55,22);}
+  else{R(2,13,66,25,'#f6f0e0');for(let x=2;x<=68;x+=8)R(x,13,1,25,'#7a5a3a');for(let y=13;y<=38;y+=6)R(2,y,66,1,'#7a5a3a');R(35,13,1,25,'#4a331f')}
+  // 金屏風（商人前三名，左側）
+  if(rich){for(let i=0;i<4;i++){const x=40+i*7;R(x,15,7,24,i%2?'#d6ac4f':'#e6c066');R(x,15,1,24,'#8a6a2a')}R(40,15,28,1,'#5a3a1a');R(40,38,28,1,'#5a3a1a')}
+  // 床之間（落掛下移，上方留出小壁）
+  const tx=72,tw=54,top=11;
+  R(tx-2,8,2,32,'#6b4b2c');
+    R(tx,top,tw,18,gold?'#c9a34e':rich?'#e2c98e':off?'#e2dccb':'#ddd0ae');   // 床之間內壁
+  R(tx,top,tw,2,'#4a331f');                                           // 落掛
+  const pil=gold||rich?'#1e1612':'#8a6a42';R(tx+tw,8,3,32,pil);R(tx+tw+1,16,1,2,'#5a3f25');R(tx+tw+1,28,1,2,'#5a3f25');
+  R(tx,35,tw,3,'#a07a4a');R(tx,38,tw,2,gold||rich?'#1e1612':'#6b4b2c');
+  // 掛軸（較短）
+  const sx=tx+16,sw=12,mount=off?(hi?'#2f3f5a':'#4a5a6a'):mer?(hi?'#8a2a2a':'#7a5a3a'):'#5a6a4a';
+  R(sx-1,top+2,sw+2,1,'#5a4128');R(sx,top+3,sw,19,mount);R(sx+2,top+5,sw-4,15,'#f4efe2');
+  if(lit||(off&&mid)){R(sx+3,top+17,6,2,'#7a7a7a');R(sx+4,top+14,4,3,'#6a6a6a');R(sx+5,top+11,2,3,'#555');R(sx+6,top+7,2,2,'#b3261e')}
+  else{for(let i=0;i<4;i++){R(sx+5,top+6+Math.round(i*3.5),3,2,'#2b211d');R(sx+4,top+7+Math.round(i*3.5),1,1,'#2b211d')} if(mer)R(sx+3,top+19,1,1,'#b3261e')}
+  R(sx-1,top+22,sw+2,1,'#3a2a1c');
+  // 床板擺設
+  if(off){
+    if(hi){R(tx+3,28,2,7,'#1e1612');R(tx+11,28,2,7,'#1e1612');R(tx+2,29,13,1,'#2a2420');R(tx+2,32,13,1,'#2a2420');R(tx+5,28,1,2,'#c9a34e');R(tx+5,31,1,2,'#c9a34e');
+           R(tx+34,31,8,4,'#1e1612');R(tx+35,32,6,1,'#c9a34e')}
+    else if(mid){R(tx+4,31,6,4,'#6b5a2a');R(tx+5,30,4,1,'#8a7a3a');R(tx+6,27,1,3,'#cfc7b5');R(tx+34,32,6,3,'#4a6a8a')}
+    else R(tx+5,32,5,3,'#8a8a7a');
+  }else if(mer){
+    if(hi){R(tx+3,30,11,5,'#7a4b22');R(tx+3,31,11,1,'#c9a34e');R(tx+3,33,11,1,'#c9a34e');R(tx+8,30,1,5,'#c9a34e');
+           R(tx+33,26,5,9,'#8fbfa6');R(tx+34,25,3,1,'#7aa891');R(tx+32,23,2,3,'#c0392b');R(tx+37,22,2,3,'#e8a0a8');R(tx+34,22,1,4,'#3e7a3e')}
+    else if(mid){R(tx+4,31,4,4,'#5a4a3a');R(tx+5,27,1,4,'#3e7a3e');R(tx+3,25,2,2,'#c0392b');R(tx+6,24,2,2,'#e8c13a');R(tx+7,27,2,1,'#3e7a3e')}
+    else{R(tx+3,32,12,3,'#6b4b2c');for(let i=0;i<5;i++)R(tx+4+i*2,33,1,1,'#2b211d');R(tx+34,30,6,5,'#efe6c8');R(tx+34,30,6,1,'#2b211d')}
+  }else if(lit){R(tx+3,32,7,3,'#2b2b2b');R(tx+5,29,1,3,'#6b4b2c');R(tx+34,32,8,3,'#c9bfa0')}
+  R(tx+tw+3,11,W-tx-tw-3,29,wallC);
+  // 敷居
+  R(0,40,W,2,'#4a331f');R(0,42,W,1,'#7a5a3a');
+  // 榻榻米（疊緣淡色）
+  const s1=gold?'#d2c88e':'#cbc38c',s2=gold?'#c3b97f':'#c0b87f';
+  R(0,43,W,28,s1);for(let y=44;y<71;y+=2)R(0,y,W,1,s2);
+  const ec=gold?null:'#8f956c',ka=(i)=>i%3===0?'#efeadb':'#8a8578';
+  const hEdge=y=>{for(let x=0;x<W;x++)R(x,y,1,1,gold?ka(x):ec)};hEdge(43);hEdge(58);
+  const vEdge=(x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const x=Math.round(x0+(x1-x0)*i/n),y=Math.round(y0+(y1-y0)*i/n);R(x,y,2,1,gold?ka(i):ec)}};
+  vEdge(60,58,66,44);vEdge(54,70,60,59);vEdge(128,58,130,44);vEdge(124,70,127,59);
+  return c.toDataURL();
+}
+
 /** 對話框內容：過肩座敷對坐小舞台（前景左下男性主角背影、鏡頭在玩家右側、對手坐於右斜前方座布團）。 */
 function battleHtml(){
   const B=BT,cid=B.cid,n=npc(cid),t=btTiers(cid),left=3-B.round,ratio=B.hp>0?B.dmg/B.hp:0;
   const mood=ratio>=0.7?2:ratio>=0.3?1:0,g=GIFT_MAP[B.gift],isOff=!!(n&&n.pos);
   const roleTag=n&&n.pos?posTitle(n):(n?roleName(n.role):'');
   const dots=[0,1,2].map(i=>'<i class="bt-dot '+(i<B.round?'done':i===B.round?'now':'')+'"></i>').join('');
-  let h='<div class="bt-stage'+(isOff?' off':'')+'">'
+  const TK=B.toko||(B.toko=btTokoOf(cid));
+  let h='<div class="bt-stage toko'+(isOff?' off':'')+'" style="background:url('+btTokoImg(TK.k,TK.t)+') center/100% 100% no-repeat">'
     +'<div class="bt-me-info"><div class="bt-plate">'+esc(G.firm||UT('scene.shop'))+'</div>'
     +(g?'<div class="bt-gift'+(B.giftOk?' ok':'')+'">'+g.icon+' '+esc(g.name)+(B.giftOk?' · '+UT('bt.stage.giftOk'):'')+'</div>':'')
     +(B.spent?'<div class="bt-sub">'+UT('bt.battleHtml.4',{a:fmt(B.spent)}).replace(/^[·\s]+/,'')+'</div>':'')+'</div>'
@@ -14733,7 +14858,8 @@ function battleHit(amt,tier){
   let dmgMul=1;
   if(ho==='greedy'&&aff>=ODDS.highOff.greedyAt&&(tier===0||tier===1))dmgMul=ODDS.highOff.greedyLowMul;   // 五六階貪官好感 30 以上：中小額效果減半
   if(ho==='clean'&&aff>=ODDS.highOff.cleanCap)dmgMul=0;                                                  // 五六階清官好感 30 以上：不吃賄賂
-  payPublic('spend.bribe|'+B.cid,amt);B.spent+=amt;B.round++;B.dmg+=amt*B.mult*(hit?BT_HIT_X:1)*dmgMul;sfx.coin();
+  const mer=btIsMerchant(n)&&tier!==undefined;   // 商人：猜中才打掉心防的 0.2／0.4／0.6，沒猜中白給（第四百五十三節）
+  payPublic('spend.bribe|'+B.cid,amt);B.spent+=amt;B.round++;B.dmg+=mer?(hit?B.hp*ODDS.btMerchant.tier[tier]*B.mult:0):amt*B.mult*(hit?BT_HIT_X:1)*dmgMul;sfx.coin();
   if(n&&n.pos&&!B.heat){B.heat=true;if(B.mode!=='report')addHeat(officialKind(n)==='greedy'?ODDS.heat.visitGreedy:ODDS.heat.visit);G.life.gold+=1}   // 風聲：拜訪官員出過價，一場一次；貪官較多；公會長報告是公務，不加
   B.line=btLine(B.cid,B.dmg/B.hp);
 }
@@ -22022,17 +22148,18 @@ const dpSettleKey=()=>dpSt()==='stop2'?'dapanSettle2':'dapanSettle1';
 const dpKogiKey=()=>dpSt()==='stop2'?'dapanKogi2':'dapanKogi1';
 /** 制裁結束：冷卻一年，之後從敲打重新判定。 */
 function dpEnd(){const D=dpS(),P=DPO();
-  if(D.st==='stop1'||D.st==='stop2'){const p=P.pen[D.st];D.pen={st:D.st,up:p.up,down:p.down,until:G.turn+P.cool}}   // 停貨沒撐過（季末不成立、和解、公儀調停）：冷卻期間市佔漲得慢、跌得快（第三百七十四節）
+  if(D.st==='stop1'||D.st==='stop2'){const p=P.pen[D.st];D.pen={st:D.st,up:p.up,down:1,until:G.turn+P.cool}}   // 停貨沒撐過（季末不成立、和解、公儀調停）：冷卻期間市佔漲得慢（第三百七十四、四百五十二節）
   D.st=null;D.n=0;D.calm=0;D.streak=0;D.blk=null;D.cool=G.turn+P.cool}
 /** 市佔增跌幅倍數（第三百七十四節）：停貨一、二期間增幅減半跌幅加倍；沒撐過的冷卻期照 ODDS.dapan.pen；開了別家或沒有制裁時回 null。 */
 function dpShareMul(){
   const D=G&&G.dapan;if(!D||(typeof bekkeOn==='function'&&bekkeOn()))return null;
-  if(D.st==='stop1'||D.st==='stop2')return Object.assign({k:'during'},DPO().pen.during);
+  if(D.st==='stop1'||D.st==='stop2')return {k:'during',up:1,down:1};   // 停貨期間改為流失（dpGapNow）
   if(D.pen&&G.turn<D.pen.until)return {k:D.pen.st,up:D.pen.up,down:D.pen.down,left:D.pen.until-G.turn};
   return null;
 }
 function dpStart(st,log){
   const D=dpS(),P=DPO(),put=t=>{pushNews(t);log.push(t)};
+  if(st==='stop1'||!D.drift)D.drift={base:dpDriftBase(),gap:0,lastT:null};   // 停貨一記基準；停貨二接著扣
   D.st=st;D.n=0;D.all=true;D.calm=0;
   if(st==='stop1')put(NEWS('dp.stop1',{a:fmt(costOf('dapanSettle1'))}));
   else{
@@ -22091,7 +22218,50 @@ function dpEval(log){
     D.st='perm';D.n=0;put(NEWS('dp.gou',{f:G.firm}));
   }
 }
-{const _a=autoShip;autoShip=function(log){const r=_a.apply(this,arguments);dpEval(log);return r}}
+/* ---------- 停貨期間市佔流失（第四百五十二節） ---------- */
+const DPX=()=>ODDS.dapan.drift;
+/** 判定用的本業一般貨（同 dpEval）。 */
+const dpJudgeComms=()=>tradeComms().filter(c=>!c.luxury&&!tradeGrace(c.name)&&supplyLine(c.name)>0);
+/** 基準：此刻的穩定供貨線（照基準價合計）。 */
+function dpDriftBase(){return dpJudgeComms().reduce((a,c)=>a+c.base*supplyLine(c.name),0)}
+/** 這一旬有沒有推力：上貢、專賣株、本城同業出事（出事那一旬），或出貨（不含退貨）達門檻。 */
+function dpDriftPush(){
+  if(G.tribute||monoNow())return true;
+  if(rivalsHere().some(n=>{const m=msOf(n);return m.ev<1&&m.evT>=3}))return true;   // 本城同業失火、遭竊、船難：只算出事那一旬（事件持續 3 旬，五家同業若每旬都算會近六成時間不流失）
+  const D=G.dapan,X=DPX(),L=dpJudgeComms();
+  const shipV=L.reduce((a,c)=>a+c.base*((G.mk[c.name]&&G.mk[c.name].shipped)||0),0);
+  const capV=L.reduce((a,c)=>{const k=shipCap(c.name);return a+c.base*(isFinite(k)?k:0)},0);
+  const thr=Math.min(X.push*((D.drift&&D.drift.base)||0),X.capFrac*capV);
+  return thr>0&&shipV>=thr;
+}
+/** 每旬出貨後：停貨期間沒推力就流失（停貨一最多 cap1，兩段合計 cap）。 */
+function dpDriftStep(){
+  const D=G.dapan;if(!D||(D.st!=='stop1'&&D.st!=='stop2')||(typeof bekkeOn==='function'&&bekkeOn()))return;
+  const X=DPX(),Dr=D.drift||(D.drift={base:dpDriftBase(),gap:0,lastT:null});
+  if(Dr.lastT===G.turn)return;Dr.lastT=G.turn;
+  Dr.push=dpDriftPush();
+  if(Dr.push)return;
+  Dr.gap=Math.min(D.st==='stop1'?X.cap1:X.cap,(Dr.gap||0)+X.per);G.share=null;shareFactor();
+}
+/** 目前的流失量：停貨中看 D.drift.gap，停貨結束後看收回中的 D.dheal；開了別家就沒有。 */
+function dpGapNow(){
+  const D=G&&G.dapan;if(!D||(typeof bekkeOn==='function'&&bekkeOn()))return 0;
+  if((D.st==='stop1'||D.st==='stop2')&&D.drift)return D.drift.gap||0;
+  return D.dheal||0;
+}
+/** 換旬時：停貨已結束（沒撐過、和解、調停、成了豪商）就把流失轉成收回中，每旬收回一成。 */
+function dpGapTurn(){
+  const D=G&&G.dapan;if(!D)return;
+  if(D.drift&&D.st!=='stop1'&&D.st!=='stop2'){D.dheal=(D.dheal||0)+(D.drift.gap||0);delete D.drift}
+  if(D.dheal>0){D.dheal*=1-DPO().pen.heal;if(D.dheal<0.0005)D.dheal=0}
+  if(typeof bekkeOn==='function'&&bekkeOn()){D.dheal=0;if(D.drift)D.drift.gap=0}
+}
+{const _a=autoShip;autoShip=function(log){const r=_a.apply(this,arguments);try{dpDriftStep()}catch(e){console.error(e)}dpEval(log);return r}}
+/* 栽贓、闕所本城同業成功：停貨期間收回 1 個百分點 */
+{const _e=evilAdd;evilAdd=function(kind,cid,half){const r=_e.apply(this,arguments);try{
+  const D=G.dapan;if(!half&&D&&D.drift&&(D.st==='stop1'||D.st==='stop2')&&['frame','kessho'].includes(kind)){const n=npc(cid);
+    if(n&&n.role==='rival'&&(n.cityId===G.cityId||kind==='kessho')){D.drift.gap=Math.max(0,(D.drift.gap||0)-DPX().back);G.share=null}}
+}catch(e){console.error(e)}return r}}
 /** 日期前進之後（advanceTurn）：永久停貨時，每季例會旬勸你搬走。 */
 function dapanTick(log){if(dpSt()==='perm'&&isMeetingTurn()){const t=NEWS('dp.nudge');pushNews(t);log.push(t)}}
 
@@ -23588,7 +23758,7 @@ function wsTurn(log){
   const H=wsHands(),T=wsTalent(sp),rough=H.extra>H.fixed*0.5,q=(T.craft/100)*(rough?O.rough:1),lines=W.lines.length,share=(H.fam+H.extra)/lines;
   let free=Math.max(0,wsCapacity()-wsUsed()),idle=0;const bb=wsBantoBonus(),hb=wsHandBonus();
   W.lines.forEach(l=>{
-    const R=wsRec(l.r),sv=1-bb,qa=R.qa*sv,qb=R.qb*sv,bv=wsBatchVal(l.r)*sv,capVal=((l.nb||0)+share)*O.perHand*(typeof wsGloomMul==='function'?wsGloomMul():1);   // 這條線自己的街坊，加上平分的家人與派來的手代；工房番頭省料（每批用料少一點）
+    const R=wsRec(l.r),sv=1-bb,qa=R.qa*sv,qb=R.qb*sv,bv=wsBatchVal(l.r)*sv,capVal=((l.nb||0)+share+(typeof wsTmpHands==='function'?wsTmpHands(l.r):0))*O.perHand*(typeof wsGloomMul==='function'?wsGloomMul():1);   // 這條線自己的街坊，加上平分的家人與派來的手代；工房番頭省料（每批用料少一點）
     let want=capVal/bv+(l.cf||0),nb=Math.floor(want);l.cf=want-nb;
     const ra=wsAvail(R.a),rb=wsAvail(R.b),byMat=Math.min(Math.floor(ra/qa),Math.floor(rb/qb)),grow=R.y-((W.raw[R.a]?qa:0)+(W.raw[R.b]?qb:0)),bySpace=grow>0?Math.floor(free/grow):1e9;   // 用掉工房倉裡的原料會空出位子
     const n=Math.max(0,Math.min(nb,byMat,bySpace));
@@ -23612,7 +23782,7 @@ function wsTurn(log){
   });
   // 開銷
   const wage=W.lines.reduce((a,l)=>a+(l.nb||0)*(l.short?1-O.idleWage:1),0)*(sp.kind==='commoner'?O.wageCommoner:O.wage);   // 缺料那條線的街坊閒著，工錢付一半
-  run=Math.round(raw*O.fee*(1-bb)+wage+H.disp*O.overtime);   // 工房番頭也壓低加工費
+  run=Math.round(raw*O.fee*(1-bb)+wage+H.disp*O.overtime+(typeof wsTmpWage==='function'?wsTmpWage():0));   // 短工工錢（第四百五十七節）   // 工房番頭也壓低加工費
   // 敗家子從店頭拿錢
   (G.family.kids||[]).filter(k=>kidAge(k)>=16&&k.prodigal).forEach(k=>{if(rev>0&&chance(O.prodigalP)){const a=Math.round(rev*(O.prodigalCut[0]+rnd()*(O.prodigalCut[1]-O.prodigalCut[0])));rev-=a;const t=NEWS('ws.prodigal',{n:k.name,a:fmt(a)});pushNews(t);log.push(t)}});
   rev=Math.round(rev);G.silver+=rev;if(run>0)payPublic('cost:wsRun',run);
@@ -23753,7 +23923,7 @@ SHEETS.workshop=()=>{
       :ft==='famous'?'<span class="tag gold">⭐ '+NM('wsFame',ft)+'</span>'
       :ft==='talk'?'<span class="tag green">'+NM('wsFame',ft)+'</span>'
       :'<span class="tiny muted">'+NM('wsFame',ft)+'</span>';
-    h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div class="row"><div><b>'+esc(wsName(l.r))+'</b> '+fBadge+'</div><span class="tiny muted">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
+    h+='<div style="border-top:1px dashed #d8ccb2;margin-top:5px;padding-top:5px"><div style="display:flex;align-items:center;gap:4px;white-space:nowrap"><b style="flex:0 0 auto">'+esc(wsName(l.r))+'</b><span style="flex:0 1 auto;overflow:hidden;font-size:12px">'+fBadge+'</span><span class="tiny muted" style="margin-left:auto;flex:0 0 auto">'+UT('ws.lineStock',{s:l.st,sold:l.sold||0})+'</span></div>'
       +(typeof wsSeasonOf==='function'&&wsSeasonOf(l.r)?'<div class="tiny"><span style="color:'+(wsSeasonOf(l.r)>0?'#b3261e':'#1e7e34')+'">'+UT(wsSeasonOf(l.r)>0?'ws.season.on':'ws.season.off')+'</span></div>':'')
       +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px">'+['hi','mid','lo'].map(t=>'<span class="pill '+((l.tier||'mid')===t?'on':'')+'" style="margin:0;text-align:center" data-act="wsTier" data-i="'+i+'" data-t="'+t+'">'+UT('ws.tierPill',{t:NM('wsTier',t),p:fmt(wsTierPrice(l.r,t))})+'</span>').join('')+'</div></div>';
   });
@@ -24234,7 +24404,7 @@ function sgAdjust(r){
   s=Math.min(s,cap);
   if(gm==='me')s=Math.max(s,Math.min(O.gm.floor,cap));
   M.cur=s;if(s!==me.share)renorm(s);
-  r.me=me.share;r.factor=clamp(1+3*(me.share-0.05),0.85,1.5);
+  r.me=me.share;r.factor=clamp(1+3*(me.share+(typeof dpGapAdd==='function'?dpGapAdd():0)-0.05),0.85,1.5);
   return r;
 }
 {const _m=marketShares;marketShares=function(){const r=_m.apply(this,arguments);try{if(G&&G.cityId)sgAdjust(r)}catch(e){console.error(e)}return r}}
@@ -24733,8 +24903,8 @@ function bmMakeOrder(tier,forceOwn){
       const price=Math.max(1,Math.round(marketQuote(c.name)*mul*10)/10);
       return {id:B.ordSeq++,tier:1,own:true,buyer,item:c.name,qty,price,total:Math.round(qty*price),until};
     }
-    const c=pick(P.other),qty=rint(R.t1XQty[0],R.t1XQty[1]);
-    const price=Math.max(1,Math.round(c.base*(R.t1XMul[0]+rnd()*(R.t1XMul[1]-R.t1XMul[0]))*10)/10);
+    const c=pick(P.other),qty=Math.max(5,Math.round(cityD(homeCity(),c)*(R.t1Qty[0]+rnd()*(R.t1Qty[1]-R.t1Qty[0]))));   // 他行單：同本業單的算法（本城對這件貨的需求、基準價；第四百五十四節）
+    const price=Math.max(1,Math.round(c.base*(R.t1Mul[0]+rnd()*(R.t1Mul[1]-R.t1Mul[0]))*10)/10);
     return {id:B.ordSeq++,tier:1,own:false,buyer,item:c.name,qty,price,total:Math.round(qty*price),until};
   }
   const items=SMUG_ITEMS.filter(i=>tier===2?i.danger===1:i.danger>=2);
@@ -24758,18 +24928,20 @@ function bmRefreshOrders(){
     arr=arr.filter(o=>o&&o.until>=G.turn&&(t!==1||(COMM_MAP[o.item]&&!sakeBanned(o.item)&&(o.own===false||bmOwnGood(o.item)))));
     B.orders[t]=arr;
     if(t>lv)return;
+    const mx=t===1?R.t1Max:R.max;                         // 一層最多 3 張（第四百五十四節）
+    if(arr.length>mx)arr.length=mx;
     const first=!B.ordInit[t];
     if(first){
       B.ordInit[t]=true;
-      const want=rint(Math.max(R.min,2),Math.min(R.max,4));
+      const want=t===1?rint(1,mx):rint(Math.max(R.min,2),Math.min(mx,4));
       while(arr.length<want){const o=bmMakeOrder(t);if(!o)break;arr.push(o)}
     }else if(newTurn){
-      const add=arr.length<R.min?rint(R.min,Math.min(R.max,3)):rint(0,2);
-      for(let i=0;i<add&&arr.length<R.max;i++){const o=bmMakeOrder(t);if(o)arr.push(o)}
+      const add=arr.length<R.min?rint(R.min,Math.min(mx,3)):rint(0,t===1?1:2);
+      for(let i=0;i<add&&arr.length<mx;i++){const o=bmMakeOrder(t);if(o)arr.push(o)}
     }
     if(t===1&&!arr.some(o=>o.own!==false)){            // 一層至少一張本業單
       const o=bmMakeOrder(1,true);
-      if(o&&o.own){if(arr.length>=R.max)arr.splice(rint(0,arr.length-1),1);arr.push(o)}
+      if(o&&o.own){if(arr.length>=mx)arr.splice(rint(0,arr.length-1),1);arr.push(o)}
     }
   });
   if(newTurn)B.ordTurn=G.turn;
@@ -24838,6 +25010,7 @@ ACT.bmTakeOrder=el=>{
     C[o.item]-=o.qty;if(C[o.item]<=0)delete C[o.item];
     G.gold=(G.gold||0)+o.total;G.life.smuggled=(G.life.smuggled||0)+o.total;
     B.vol=(B.vol||0)+o.total;addHeat(tier===3?O.t3Heat:O.t2Heat);arr.splice(idx,1);bmActive();coinFx();
+    bmEvilAcc(o.total);                                 // 二三層違禁品：累計每滿一萬兩惡德 +1（第四百五十四節）
     toast(MSG('bm.ord.doneGold',{g:it.name,q:o.qty,a:fmt(o.total)}),5200);
   }
   save();UI.render();refreshSheet();
@@ -25246,6 +25419,11 @@ const smugCap=()=>bmMember()?(ODDS.smugFree.cap||20):Infinity;
 function bmActive(){if(!bmMember())return;const M=bmMem();M.lastT=G.turn;M.warnT=null}
 /** 跟闇商人脫手一次：累計往來額，賣過高危違禁品記下。 */
 function bmDealt(key,net){const B=bmS();B.smugVol=(B.smugVol||0)+net;const it=SMUG_BY[key];if(it&&it.danger>=2)B.hiSold=true}
+/** 黑市二三層違禁品的惡德：累計 G.bm.evilAcc，每滿 ODDS.evil.bmPer 兩記一筆（一層貨物單、闇商人脫手都不算）。 */
+function bmEvilAcc(amt){
+  const B=bmS(),P=ODDS.evil.bmPer;B.evilAcc=(B.evilAcc||0)+amt;
+  while(B.evilAcc>=P){B.evilAcc-=P;evilAdd('blackmarket',null)}
+}
 const bmEligible=()=>{const B=bmS();return (B.smugVol||0)>=BMJ().vol&&!!B.hiSold};
 /** 黑市狀態旁的一句：快被除名時提醒（不寫旬數）。 */
 function bmIdleNote(){
@@ -25379,6 +25557,150 @@ ACT.bmSueBribe=()=>{const m=bmSueResolve(true);if(m===null){toast(MSG('bm.sue.po
   try{const B=G&&G.bm;if(B&&!B.mem){const M=bmMem();if(B.opened){M.on=true;M.invited=true;M.lastT=G.turn}}}catch(e){}
   return r;
 }}
+
+/* ═════ [wsbroker] ═════ */
+'use strict';
+/* =====================================================================
+ * 仲買人與工房（第四百五十六節）：仲買人是工房的對外窗口。
+ *  - 名物外銷：工房有名物、仲買人好感 ≥ ex.aff、打贏拜訪 → 請託「名物外銷」，三個方案（每旬件數不同，單價都是店頭中檔的 ex.price）；
+ *    九旬內每旬在店頭零售之前先交貨（跟店頭搶同一批存貨），錢進公款、算進店頭帳；名物名聲照零售的算法再漲；交不足的那一旬他好感 −ex.shortAff。
+ *    取代第四百二十三節的「外地零售商直接來求批」。G.ws.ex：[{cid,r,q,u,left,start}]，同一位仲買人同時一張。
+ *  - 原料急售：工房二級以上，認識的仲買人（好感 ≥ lot.aff）偶爾上門（來訪 wsLot），帶一批工房用得到的他行原料，基準價七八折一次買斷；
+ *    工房倉放不下的他帶回去、不收錢。冷卻 lot.cd 旬。
+ * ===================================================================== */
+const WSX=()=>WSO().ex,WSL=()=>WSO().lot;
+const wsexList=()=>wsOn()?(G.ws.ex||(G.ws.ex=[])):[];
+const wsexOf=cid=>wsexList().find(o=>o.cid===cid);
+/** 一條產線滿產時每旬做得出幾件。 */
+const wsLineFull=r=>WSO().nbPer*WSO().perHand/wsBatchVal(r)*wsRec(r).y;
+/** 可以外銷的名物（還沒有別的仲買人在銷）。 */
+const wsexLines=()=>wsOn()?G.ws.lines.filter(l=>wsFameTier(l)==='famous'&&!wsexList().some(o=>o.r===l.r)):[];
+function wsexOffer(cid){
+  const n=npc(cid);if(!wsOn()||!n||n.role!=='broker')return null;
+  const L=wsexLines().sort((a,b)=>b.fame-a.fame);if(!L.length)return null;
+  const l=L[0],X=WSX(),u=Math.max(1,Math.round(wsTierPrice(l.r,'mid')*X.price*10)/10),full=wsLineFull(l.r);
+  const plans=X.plans.map(P=>{const q=Math.max(1,Math.round(full*P.q));return {k:P.k,q,u,per:Math.round(q*u)}});
+  return {cid,r:l.r,plans};
+}
+function wsexReq(cid){
+  if(!wsOn()||wsexOf(cid)||R(cid).aff<WSX().aff)return null;
+  const O=wsexOffer(cid);if(!O)return null;
+  return {k:'wsex',name:UT('wsex.req'),desc:UT('wsex.req.d',{p:wsName(O.r)})};
+}
+{const _d=dealerReqs;dealerReqs=function(cid){const L=_d.apply(this,arguments),n=npc(cid);if(n&&n.role==='broker'&&dealReady(cid)){const r=wsexReq(cid);if(r)return [r].concat(L)}return L}}
+function wsexPickHtml(cid){
+  const O=wsexOffer(cid);if(!O)return '<div class="notice">'+UT('wsex.none')+'</div>';
+  UI.s.wsexOffer=O;const T=WSX().turns;
+  let h='<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div><b>'+esc(nameOf(cid))+'</b> <span class="tag gray">'+esc(npcRoleLabel(npc(cid)))+'</span></div><div class="small" style="margin:5px 0">「'+esc(TX('wsex.pitch',{p:wsName(O.r)}))+'」</div></div>';
+  h+='<div class="tiny muted" style="margin:4px 0">'+UT('wsex.lead',{t:T})+'</div>';
+  O.plans.forEach(p=>{
+    h+='<div class="card" style="margin-top:4px"><div class="row"><b class="small">'+UT('wsex.plan.'+p.k)+'</b><b style="color:#9b2c3a">'+UT('wsq.per',{a:fmt(p.per)})+'</b></div>'
+      +'<div class="tiny" style="margin:3px 0">'+UT('wsq.item',{g:esc(wsName(O.r)),q:p.q,u:fmt1(p.u)})+'</div>'
+      +'<button class="pixel-btn btn-sm btn-gold" data-act="wsexTake" data-cid="'+cid+'" data-k="'+p.k+'">'+UT('btn.wsexTake')+'</button></div>';
+  });
+  return h+'<div style="margin-top:6px"><button class="pixel-btn btn-sm" data-act="kakePass">'+UT('btn.wsqPass')+'</button></div>';
+}
+{const _r=ACT.reqAsk;ACT.reqAsk=function(el){
+  if(el.dataset.k==='wsex'){BT=null;UI.showInfo(UT('wsex.pick.t',{a:nameOf(el.dataset.cid)}),wsexPickHtml(el.dataset.cid));return}
+  return _r.apply(this,arguments)}}
+ACT.wsexTake=el=>{
+  const O=UI.s.wsexOffer,cid=el.dataset.cid;if(!O||O.cid!==cid||!wsOn()||wsexOf(cid))return;
+  const p=O.plans.find(x=>x.k===el.dataset.k);if(!p)return;
+  const T=WSX().turns;UI.s.wsexOffer=null;
+  wsexList().push({cid,r:O.r,q:p.q,u:p.u,left:T,start:G.turn+1});
+  const r=R(cid);r.dealT=G.turn;r.met=true;addKnown(cid);
+  logRel(cid,UT('wsex.log',{p:wsName(O.r),q:p.q,t:T}));pushNews(NEWS('wsex.sign',{n:nameOf(cid),p:wsName(O.r)}));
+  UI.showInfo(UT('wsex.pick.t',{a:nameOf(cid)}),portraitHtml(cid,56)+'<div class="notice" style="margin-top:6px">'+esc(UT('wsex.signed',{n:nameOf(cid),p:wsName(O.r),q:p.q,t:T}))+'</div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>');
+  sfx.coin();UI.render();refreshSheet();
+};
+/** 每旬在店頭零售之前交外銷的貨。回傳這一旬外銷的收入。 */
+function wsexTick(log){
+  if(!wsOn())return 0;
+  const W=G.ws,X=WSX(),sp=G.family.spouse,q=sp?wsTalent(sp).craft/100:0.5;let rev=0;
+  W.ex=wsexList().filter(o=>{
+    const n=npc(o.cid),l=W.lines.find(x=>x.r===o.r),ok=n&&l&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
+    if(!ok){const t=NEWS('wsex.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);wsTmpGone(o,log);return false}
+    if(G.turn<o.start)return true;
+    const s=Math.min(l.st||0,o.q);l.st-=s;rev+=s*o.u;l.fame+=s*o.u*q;o.done=(o.done||0)+s;o.lastGive=s;o.lastShort=o.q-s;
+    if(s<o.q){const r=R(o.cid);setAff(r,Math.max(0,(r.aff||0)-X.shortAff));const t=NEWS('wsex.short',{n:nameOf(o.cid),p:wsName(o.r),a:X.shortAff});pushNews(t);log.push(t)}
+    o.left--;
+    if(o.left<=0){const t=NEWS('wsex.end',{n:nameOf(o.cid),p:wsName(o.r)});pushNews(t);log.push(t);wsTmpGone(o,log);return false}
+    return true;
+  });
+  rev=Math.round(rev);
+  if(rev>0){G.silver+=rev;W.revQ=(W.revQ||0)+rev}
+  W.exRev=rev;return rev;
+}
+{const _t=wsTurn;wsTurn=function(log){
+  let ex=0;try{if(wsOn()&&!G.ws.halt)ex=wsexTick(log)}catch(e){console.error(e)}
+  const r=_t.apply(this,arguments);
+  try{if(wsOn()&&G.ws.last){G.ws.last.ex=ex;if(ex>0){G.ws.last.rev+=ex;G.ws.last.net+=ex;if(TURNRP)TURNRP.wsRev=(TURNRP.wsRev||0)+ex}}}catch(e){console.error(e)}
+  return r}}
+/** 工房視窗：外銷單列在求批單後面。 */
+function wsexHtml(){
+  const L=wsexList();if(!L.length&&!wsexLines().length)return '';
+  let h='<div class="card"><b class="small">'+UT('wsex.sec')+'</b>';
+  h+=L.length?L.map(o=>wsexRowHtml(o)).join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('wsex.empty')+'</div>';
+  return h+'</div>';
+}
+{const _s=SHEETS.workshop;SHEETS.workshop=function(){const d=_s.apply(this,arguments);if(wsOn()){const x=wsexHtml();if(x){const i=d.html.indexOf('<div class="card"><b class="small">'+UT('ws.sec.staff'));if(i>=0)d.html=d.html.slice(0,i)+x+d.html.slice(i)}}return d}}
+
+/* ---------- 原料急售 ---------- */
+function wsLotTick(log){
+  if(!wsOn()||G.ws.halt||G.ws.lv<2||G.ws.lot)return;
+  const W=G.ws,P=WSL();
+  if(W.lotT!=null&&G.turn-W.lotT<P.cd)return;
+  if(!chance(P.p))return;
+  const B=cityNpcs(G.cityId,'broker').filter(n=>alive(n.cid)&&!n.hired&&!jailed(n)&&!isEnemy(n.cid)&&R(n.cid).met&&(R(n.cid).aff||0)>=P.aff);
+  const need=wsNeedGoods(),ks=Object.keys(need);
+  if(!B.length||!ks.length)return;
+  const n=pick(B),k=pick(ks),q=Math.max(5,Math.round(need[k]*rint(P.turns[0],P.turns[1])));
+  const u=Math.max(1,Math.round(COMM_MAP[k].base*(P.price[0]+rnd()*(P.price[1]-P.price[0]))*10)/10);
+  W.lot={cid:n.cid,k,q,u,turn:G.turn};W.lotT=G.turn;
+  queueFaceEvent({type:'wsLot',cid:n.cid,turn:G.turn});
+}
+{const _t=wsTurn;wsTurn=function(log){const r=_t.apply(this,arguments);try{wsLotTick(log)}catch(e){console.error(e)}return r}}
+FACE_TITLE.wsLot='wsLot.title';
+FACE_EXT.wsLot=(e,name)=>{
+  const L=wsOn()&&G.ws.lot;if(!L||L.cid!==e.cid||L.turn!==e.turn)return null;
+  const tot=Math.round(L.q*L.u);
+  return {line:TX('wsLot.line',{g:xName(L.k)}),effect:UT('wsLot.eff',{g:xName(L.k),q:L.q,u:fmt1(L.u),a:fmt(tot)}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="wsLotOk">'+UT('wsLot.yes',{a:fmt(tot)})+'</button><button class="pixel-btn btn-sm" data-act="wsLotNo">'+UT('wsLot.no')+'</button></div>'};
+};
+ACT.wsLotOk=()=>{
+  const L=wsOn()&&G.ws.lot;if(!L){UI.hideInfo();return}
+  const room=Math.max(0,wsCapacity()-wsUsed()),q=Math.min(L.q,room);
+  if(q<=0){toast(MSG('wsLot.full'));return}
+  const cost=Math.round(q*L.u);
+  G.ws.raw[L.k]=(G.ws.raw[L.k]||0)+q;payPublic('cost:wsBuy',cost);G.ws.lot=null;
+  logRel(L.cid,UT('wsLot.log',{g:xName(L.k),q}));
+  toast(MSG(q<L.q?'wsLot.part':'wsLot.done',{g:xName(L.k),q,a:fmt(cost),b:L.q-q}),4800);sfx.coin();UI.hideInfo();UI.render();refreshSheet();
+};
+ACT.wsLotNo=()=>{if(wsOn())G.ws.lot=null;sfx.tap();UI.hideInfo()};
+/* 沒回應的急售：下一旬作廢 */
+{const _t=wsTurn;wsTurn=function(log){if(wsOn()&&G.ws.lot&&G.ws.lot.turn<G.turn)G.ws.lot=null;return _t.apply(this,arguments)}}
+
+/* ---------- 外銷單的短工（第四百五十七節） ----------
+ * 有名物外銷單才能雇，一張單對應那樣名物的產線，每張最多 tmp.max 人；每人產量 tmp.hand、每旬工錢 tmp.wage（工房開銷）。
+ * 不算粗製、不佔場地、不扣店裡的手代；工房停擺時暫停、不收錢；單子期滿或中斷自動離開。o.tmp＝人數。 */
+const WSTMP=()=>WSX().tmp;
+/** 這條產線上的短工產量（人手數）。 */
+function wsTmpHands(r){return wsexList().filter(o=>o.r===r).reduce((a,o)=>a+(o.tmp||0),0)*WSTMP().hand}
+/** 這一旬短工的工錢（停擺時 wsTurn 不會走到開銷，自然不收錢）。 */
+function wsTmpWage(){return wsexList().reduce((a,o)=>a+(o.tmp||0),0)*WSTMP().wage}
+function wsTmpGone(o,log){if(!(o.tmp>0))return;const t=NEWS('wsex.tmpGone',{p:wsName(o.r),n:o.tmp});pushNews(t);if(log)log.push(t);o.tmp=0}
+/** 工房視窗裡的一張外銷單：剩幾旬、上旬做了／交了幾件、短工增減。 */
+function wsexRowHtml(o){
+  const l=G.ws.lines.find(x=>x.r===o.r),M=WSTMP(),n=o.tmp||0,i=wsexList().indexOf(o);
+  let h='<div style="border-top:1px dashed #d8ccb2;margin-top:4px;padding-top:4px"><div class="tiny">'+UT('wsex.row',{n:esc(nameOf(o.cid)),p:esc(wsName(o.r)),q:o.q,t:o.left})+'</div>';
+  if(o.lastGive!=null)h+='<div class="tiny muted">'+UT('wsex.last',{m:l?l.made||0:0,g:o.lastGive})+(o.lastShort>0?' <b style="color:#b3261e">'+UT('wsex.lastShort',{s:o.lastShort})+'</b>':'')+'</div>';
+  h+='<div class="row" style="margin-top:3px"><span class="tiny">'+UT('wsex.tmp',{n,a:fmt(n*M.wage)})+'</span><span>'
+    +'<button class="pixel-btn btn-sm" data-act="wsexTmp" data-i="'+i+'" data-d="-1" '+(n<=0?'disabled':'')+'>－</button> '
+    +'<button class="pixel-btn btn-sm btn-gold" data-act="wsexTmp" data-i="'+i+'" data-d="1" '+(n>=M.max?'disabled':'')+'>＋</button></span></div>';
+  return h+'</div>';
+}
+ACT.wsexTmp=el=>{const o=wsexList()[+el.dataset.i];if(!o)return;o.tmp=clamp((o.tmp||0)+(+el.dataset.d),0,WSTMP().max);sfx.tap();refreshSheet()};
+
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
