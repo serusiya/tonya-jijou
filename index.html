@@ -459,6 +459,12 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 .bt-resp{margin-top:5px;padding-top:5px;border-top:1px dashed #c8baa0;color:#6b3c22;font-weight:bold}
 .bt-hint{display:flex;align-items:baseline;gap:6px;background:#f4eef8;border:1.5px solid #9e87b5;border-radius:2px;padding:4px 8px;margin-bottom:6px;font-size:13px;line-height:1.5;color:#4a3460}
 .bt-hint .tag{flex:none;font-size:11px;padding:0 4px}
+/* 說謊露破綻（第四百六十四節）：頭像右上冒一滴汗，提示下方一句旁白 */
+.bt-pt-box{position:relative;display:inline-block;line-height:0}
+.bt-sweat{position:absolute;top:14px;right:7px;z-index:3;width:8px;height:11px;background:#8fd0f0;border:1.5px solid #2f6f99;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:inset 1px 1px 0 #e6f6ff;animation:btSweat 1.4s ease-in infinite}
+.bt-sweat::before{content:'';position:absolute;left:1px;top:-4px;width:0;height:0;border-left:2px solid transparent;border-right:2px solid transparent;border-bottom:4px solid #2f6f99}
+@keyframes btSweat{0%{transform:translateY(0);opacity:1}70%{transform:translateY(7px);opacity:1}100%{transform:translateY(9px);opacity:0}}
+.bt-tell{margin:-3px 0 6px;padding:2px 8px;font-size:12px;line-height:1.5;color:#2f5f80;background:#eef6fa;border-left:3px solid #6aaed6}
 
 /* ===== 拜訪過場：和風拉門特寫（13_scene.js visitFx） ===== */
 .vs-stage{position:relative;height:152px;overflow:hidden;border-bottom:3px solid var(--ink);background:linear-gradient(180deg,#efe3c6 0 68%,#c8b38a 68% 72%,#d9c79f 72% 100%)}
@@ -1144,7 +1150,8 @@ const ODDS={
   calm:{name:'巡見使口添：一般風聲不增加的旬數（重罪照加）',turns:9},
   out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費（私房錢）、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感；注文數量（第四百一十六節）：對方城市這項貨幾旬的需求、最少幾件、依友人身分的總金額上限（好感越高最多再加幾成）',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripGold:20,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDemT:[2,4],chumonMin:10,chumonCapV:{guest:3000,rival:5000,broker:6000,manager:8000},chumonCapAff:0.5,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
   kake:{name:'定約掛賣（31_trips.js〔kake〕）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產、三個方案的數量與價格倍率、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:60,selfAff:100,selfP:0.03,marks:[3,5],turns:9,frac:1/9,plans:[{k:'lo',q:1.2,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.8,p:1}],dep:0.2,worthCap:0.3,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,mining:{frac:1/5,worthCap:0.6}},
-  btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85},
+  btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85,friendAff:80,friendStart:0.5},
+  btTell:{name:'拜訪時對方說謊露出破綻（24_visit.js〔battle〕，第四百六十四節）：提示台詞是謊話時，露出破綻的機率；說謊時只要不選他說的那一檔都算猜中',p:0.5},
   evil:{name:'惡德（31_trips.js〔tripev2〕；判定與懲罰見 ODDS.komon）：闕所、暗殺、放火、栽贓、打壓、黑市違禁品（二三層每滿 bmPer 兩一次）；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,blackmarket:1,bmPer:10000,failMul:0.5},
   heat:{name:'風聲來源（只算與官員的往來與勾結）：拜訪官員出過價（visit 一般與清官、visitGreedy 貪官）、寄信給貪官、一般請託開口、賣捌口利、吉原夜宴有役人入席；own＝勾結類請託各有自己的風聲、不另加；none＝不加風聲的請託（壓風聲與正當申報）',visit:0.1,visitGreedy:0.15,favor:0.1,sellAid:0.5,feast:0.5,own:['sellAid','rconsignSea','rconsignLand','rkokusho','suspend','rwreck','rrobbed'],none:['hush','kogi','rvisit','fireAid','cargoAid','theftAid','rbuyRelief']},
   inspect:{name:'官吏查貨（每旬；跟風聲無關，袖之下期間不來。passP 沒有違禁品又公事公辦時出事的機率，其中 seizeP 改為扣走貨值最高的正貨 seizeLo～seizeHi 件，否則罰 fineLo～fineHi 兩；heldHeat 有違禁品時賄賂加的風聲；第四百零九節）',base:0.30,perFame:0.25,min:0.05,max:0.30,passP:0.25,seizeP:0.3,seizeLo:1,seizeHi:2,fineLo:20,fineHi:30,heldHeat:0.5},
@@ -1426,6 +1433,13 @@ const LINES={
     gateNoIntro:'門房上下打量你一番：「沒有引薦，主人不見外客。」'
   },
   /* —— 拜訪戰鬥：開場交禮、每回合反應（依進度與官員類型）、結局 —— */
+  /* —— 說謊露出的破綻（提示台詞是謊話時五成出現；24_visit.js〔battle〕 btTellLine；第四百六十四節）—— */
+  btTell:{
+    mer:['說這話時，撥算盤的手停了一下。','對方眼神往帳房那邊飄了飄。','對方乾笑兩聲，伸手摸了摸鼻子。','對方說完，低頭撥弄起煙管。'],
+    off:['說這話時，端茶的手頓了頓。','對方清了清嗓子，眼睛沒看著你。','對方說完，又整了整本來就很整齊的衣襟。','對方的指頭在膝上輕輕敲了幾下。'],
+    lit:['對方拿扇子遮了遮嘴角。','說這話時，對方的目光落到窗外去了。','對方說完，低頭端詳起自己的指甲。','對方笑得比平常快了半拍。'],
+    other:['說這話時，對方的眼神閃了一下。','對方說完，悄悄抿了抿嘴。','對方別過頭，假裝看庭院。','對方的笑容僵了一瞬。']
+  },
   /* —— 交情不到只肯聊兩句（五六階清官好感 30～59、黑市頭目好感未滿 60；第四百六十二節）—— */
   visitHold:['「聊兩句就行了，請回吧。」'],
   battle:{
@@ -2717,6 +2731,7 @@ const UI_TXT={
   'ppl.RES_TAB.3':'差配',
   'ppl.RES_TAB.4':'仲買',
   'ppl.RES_TAB.5':'闇商',
+  'ppl.RES_TAB.other':'其他',
   'ppl.h.11':'<div class="grid3 small" style="text-align:center"><div class="card" style="margin:0">倉庫<br><b>{a} 棟</b></div><div class="card" style="margin:0">容量<br><b>{b} / {c}</b></div><div class="card" style="margin:0">保鏢<br><b>{d} 名</b></div></div>',
   'ppl.warehouse':' <span class="tag red">易燃</span>',
   'ppl.warehouse.2':'<div class="tiny muted">空空如也</div>',
@@ -3231,7 +3246,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
   'wiki.WIKI_GUIDE.10':'派船長走海路、飛腳走陸路，帶著委託金到外地產地採買，價錢比相場便宜得多。要去的地區得先有入津御免或關所通行手形。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。每季各地區會有一個月「大口買付」，那個月出發的人買不到本業貨；平常要等人回來才知道，也可以向仲買人或交情深的外城友人探聽。受不了時可以當面向巡見使訴苦（買付苦情），他會下令那個地區半年內出發的採買不受買斷，還留三分之一給其他商人。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人別帳拿到五級可僱陸運番頭、六級再僱海運番頭；有了他們，飛腳、船長可以排進自動排程，每旬照設定自動出發，不必親自交代。拿到外地某個地區的入津御免與關所通行手形後，大番頭會建議把船和馬幫接起來，在那頭拉一條產地直達線，每旬固定送貨。名望四階、身家十萬兩後會被任命為年行司，每季寄合議定下一季的運輸與治安，也是結識外地高官的門路。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
-  'wiki.WIKI_GUIDE.12':'官員、同業、名士、花魁，都要一次次登門結識；沒有介紹人貿然拜訪，常吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。闇商人和浪人不掛招牌，只能在花街或路上碰見。每季最後一旬，瓦版會印出本城的商人番付：身代看家底，名望看名聲，同業與旅商一起排，各取前十名；歷期番付可在筆記的「紀錄」翻看；先擠進榜內，再往大關爬。另有一些花邊八卦，真真假假；同業、旅商見了你，也會拿來說上幾句。把他行貨賣給旅商，他轉手賺的錢也會把他往番付上推。船長、飛腳到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了可以寫信探聽他那個地區下一次的大口買付，也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
+  'wiki.WIKI_GUIDE.12':'官員、同業、名士、花魁，都要一次次登門結識；沒有介紹人貿然拜訪，常吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。闇商人和浪人不掛招牌，只能在花街或路上碰見。每季最後一旬，瓦版會印出本城的商人番付：身代看家底，名望看名聲，同業與旅商一起排，各取前十名；歷期番付可在筆記的「紀錄」翻看；先擠進榜內，再往大關爬。另有一些花邊八卦，真真假假；同業、旅商見了你，也會拿來說上幾句。把他行貨賣給旅商，他轉手賺的錢也會把他往番付上推。船長、飛腳到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了可以寫信探聽他那個地區下一次的大口買付，也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
   'wiki.WIKI_GUIDE.14':'丁稚替你跑腿；手代顧店頭，出貨價好一些；番頭管採購，能向相場多進貨；大番頭總管全店，還會替你問候人脈。船長、飛腳負責商路，陸運、海運番頭替你排定他們的行程，保鏢守倉庫、護你出門。手代、番頭與船長、飛腳可以互相改派，船長的船跟著人走。店員會長進，也會動手腳，偶爾還會惹上麻煩；平常待他們好，比事後查帳有用：交情淺時給點零用錢，交情深了要常找來閒聊，閒聊時也會聊起以前的事；真正的心腹，閒聊時才會說出肯替你做的事。每種人手都只能先雇一名，要多雇，得先向官府申請許可；熟識的人才，也可以請介紹人作保延攬進店。',
   'wiki.WIKI_GUIDE.15':'🏛️ 官府',
@@ -6648,6 +6663,10 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月10日',items:[
+    '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
+    '畫面調整：大店屋敷的仲買人與闇商人併到「其他」一頁。'
+  ]},
   {date:'2026年12月9日',items:[
     '裡巷黑市設定更新：只能由闇商人引薦入會，入了會要常有買賣，太久沒往來會被除名，舊帳也會有人上門來算；搬家可以重新做人。',
     '裡巷黑市設定更新：交單要花行動；一層也收別行的貨，錢進公款，違禁品才進私房錢。',
@@ -11370,12 +11389,16 @@ SHEETS.residences=()=>{
   /* 依類型排序（同業→座客→好手→掮客→私梟）；同類中能見的在前、見不到與仇人在後，再按好感高低 */
   const back=n=>isEnemy(n.cid)?2:cardLocked(n.cid)?1:0;
   const all=resident().sort((a,b)=>RES_ORDER.indexOf(a.role)-RES_ORDER.indexOf(b.role)||back(a)-back(b)||R(b.cid).aff-R(a.cid).aff);
-  const tab=UI.s.resTab||'all',list=tab==='all'?all.slice().sort((a,b)=>R(b.cid).aff-R(a.cid).aff):all.filter(n=>n.role===tab);
-  const tabs=[['all',UT('ppl.yamen.2'),all.length]].concat(RES_ORDER.map(k=>[k,RES_TAB[k],all.filter(n=>n.role===k).length]));
+  let tab=UI.s.resTab||'all';if(RES_OTHER.includes(tab))tab='other';   // 仲買人、闇商人人數少，併成「其他」一個索引（第四百六十五節）
+  const inTab=(n,k)=>k==='other'?RES_OTHER.includes(n.role):n.role===k;
+  const list=tab==='all'?all.slice().sort((a,b)=>R(b.cid).aff-R(a.cid).aff):all.filter(n=>inTab(n,tab));
+  const tabs=[['all',UT('ppl.yamen.2'),all.length]].concat(RES_TABS.map(k=>[k,RES_TAB[k],all.filter(n=>inTab(n,k)).length]));
   return {title:UT('ppl.residences'),html:UT('ppl.residences.3',{a:'',b:tabPills(tabs,tab,'resTab'),c:list.map(n=>personBlock(n.cid,'res')).join('')||UT('ppl.residences.2')})};
 };
 /** 名門商邸的類型順序與標籤名稱。 */
-const RES_ORDER=['rival','guest','manager','broker','smuggler'],RES_TAB={rival:UT('ppl.RES_TAB'),guest:UT('ppl.RES_TAB.2'),manager:UT('ppl.RES_TAB.3'),broker:UT('ppl.RES_TAB.4'),smuggler:UT('ppl.RES_TAB.5')};
+const RES_ORDER=['rival','guest','manager','broker','smuggler'],RES_TAB={rival:UT('ppl.RES_TAB'),guest:UT('ppl.RES_TAB.2'),manager:UT('ppl.RES_TAB.3'),broker:UT('ppl.RES_TAB.4'),smuggler:UT('ppl.RES_TAB.5'),other:UT('ppl.RES_TAB.other')};
+/** 索引頁籤：同業、座客、好手各一頁，仲買人與闇商人併成「其他」。 */
+const RES_OTHER=['broker','smuggler'],RES_TABS=['rival','guest','manager','other'];
 ACT.resTab=el=>{UI.s.resTab=el.dataset.k;refreshSheet()};
 /** 碼頭倉庫面板。 */
 SHEETS.warehouse=()=>{
@@ -14720,6 +14743,14 @@ const btKind=cid=>{const n=npc(cid);return n&&n.pos?officialKind(n):'merchant'};
 function btRollExpect(cid){const w=BT_EXPECT_W[btKind(cid)];let x=rnd()*(w[0]+w[1]+w[2]);for(let i=0;i<3;i++){x-=w[i];if(x<0)return i}return 1}
 /** 暗示期待的台詞：七成照實，三成指向別檔。 */
 function btHint(cid,expect){const t=rnd()<(btIsMerchant(npc(cid))?ODDS.btMerchant.hintAcc:BT_HINT_ACC)?expect:pick([0,1,2].filter(i=>i!==expect));return btSay(cid,'hint.'+['small','mid','large'][t])}
+/** 擲這一回合的期待與提示（第四百六十四節）：記下提示指的檔（hintT）、是不是謊話（lie）；說謊時五成露出破綻（tell，頭像冒汗加一句旁白）。 */
+function btRollRound(B){
+  const cid=B.cid,e=btRollExpect(cid),t=rnd()<(btIsMerchant(npc(cid))?ODDS.btMerchant.hintAcc:BT_HINT_ACC)?e:pick([0,1,2].filter(i=>i!==e));
+  B.expect=e;B.hintT=t;B.lie=t!==e;B.hint=btSay(cid,'hint.'+['small','mid','large'][t]);
+  B.tell=B.lie&&rnd()<ODDS.btTell.p?btTellLine(cid):'';
+}
+/** 破綻旁白：商人、官員、文人、其他各一組。 */
+function btTellLine(cid){const n=npc(cid),T=LINES.btTell;return pick(n&&n.pos?T.off:btIsMerchant(n)?T.mer:n&&n.role==='literati'?T.lit:T.other)}
 /** 人物適用的增補句庫（身份：官階帶或商邸身分；系統別；年齡層；女性）。 */
 function btGroups(cid){
   const n=npc(cid),c=CH(cid),L=LINES.battle,out=[];if(!c)return out;
@@ -14790,7 +14821,8 @@ function battleStart(cid,giftKey){
   if(!friend&&g&&g.k==='plaque')G.life.charity++;
   BT={cid,gift:giftKey,mult,hp:btHp(cid),dmg:0,round:0,spent:0,heat:false,done:false,hits:0,lastHit:false,giftOk:friend||hit,
     open:btSay(cid,friend?'openFriend':hit?'openHit':'openMiss',{g:g?g.name:UT('bt.battleStart')}),line:''};
-  BT.expect=btRollExpect(cid);BT.hint=btHint(cid,BT.expect);          // 開場就透露第一回合的期待
+  if(btIsMerchant(npc(cid))&&r.aff>=ODDS.btMerchant.friendAff){BT.head=BT.hp*ODDS.btMerchant.friendStart;BT.dmg=BT.head}   // 好感 80 以上的商人：開場心防先去一半（第四百六十四節）
+  btRollRound(BT);          // 開場就透露第一回合的期待
   musicWant('visit');                                   // 拜訪戰鬥換成《登門囃子》
   logRel(cid,friend?UT('bt.battleStart.2'):UT('bt.battleStart.5',{a:g?g.name:UT('bt.battleStart'),b:hit?UT('bt.battleStart.3'):UT('bt.battleStart.4')}));
   battleShow();
@@ -14878,10 +14910,10 @@ function battleHtml(){
     +(B.spent?'<div class="bt-sub">'+UT('bt.battleHtml.4',{a:fmt(B.spent)}).replace(/^[·\s]+/,'')+'</div>':'')+'</div>'
     +'<div class="bt-me-wrap">'+(typeof portraitPlayerBack==='function'?portraitPlayerBack(96):'')+'</div>'
     +'<div class="bt-mid">'+(B.lastHit?'<div class="bt-stamp">'+UT('bt.stage.hit')+'</div>':'')+'<div class="bt-dots">'+dots+'</div><div class="bt-mood m'+mood+'">'+UT('bt.stage.mood.'+mood)+'</div></div>'
-    +'<div class="bt-foe-wrap">'+portraitHtml(cid,64,{blush:btBlush(B)})+'<div class="bt-zabuton"></div><div class="bt-plate">'+esc(nameOf(cid))+'</div>'+(roleTag?'<div class="bt-sub">'+esc(roleTag)+'</div>':'')+'</div>'
+    +'<div class="bt-foe-wrap">'+'<span class="bt-pt-box">'+portraitHtml(cid,64,{blush:btBlush(B)})+(B.tell?'<i class="bt-sweat"></i>':'')+'</span>'+'<div class="bt-zabuton"></div><div class="bt-plate">'+esc(nameOf(cid))+'</div>'+(roleTag?'<div class="bt-sub">'+esc(roleTag)+'</div>':'')+'</div>'
     +'</div>';
   h+='<div class="bt-bubble"><div>'+esc(B.open)+'</div>'+(B.line?'<div class="bt-resp">'+esc(B.line)+'</div>':'')+'</div>';
-  if(B.hint)h+='<div class="bt-hint"><span class="tag purple">'+UT('bt.stage.hintLbl')+'</span><span>'+esc(B.hint)+'</span></div>';
+  if(B.hint)h+='<div class="bt-hint"><span class="tag purple">'+UT('bt.stage.hintLbl')+'</span><span>'+esc(B.hint)+'</span></div>'+(B.tell?'<div class="bt-tell">'+esc(B.tell)+'</div>':'');
   h+='<div class="tiny muted" style="margin-bottom:4px">'+(left>=3?UT('bt.battleHtml'):left===2?UT('bt.battleHtml.2'):UT('bt.battleHtml.3'))+'</div>';
   if(B.ordRound!==B.round){B.ordRound=B.round;B.order=stressTier()>=1?shuffle([0,1,2]):[0,1,2]}   // 疲憊以上：每回合小中大的位置打亂（30_life.js〔stress〕）
   const LB=[UT('bt.battleHtml.5'),UT('bt.battleHtml.6'),UT('bt.battleHtml.7')];
@@ -14896,11 +14928,12 @@ ACT.btOffer=el=>{
   const amt=btTiers(B.cid)[+el.dataset.i];
   if(G.silver<amt){toast(MSG('buyGoods.5',{cost:fmt(amt)}));return}
   battleHit(amt,+el.dataset.i);
-  if(B.dmg>=B.hp||B.round>=3)battleEnd();else{B.expect=btRollExpect(B.cid);B.hint=btHint(B.cid,B.expect);battleShow()}
+  if(B.dmg>=B.hp||B.round>=3)battleEnd();else{btRollRound(B);battleShow()}
 };
 /** 造成傷害（丁稚代送也走這裡）。 */
 function battleHit(amt,tier){
-  const B=BT,n=npc(B.cid),hit=tier!==undefined&&tier===B.expect,ho=highOffKind(n),aff=(G.rel[B.cid]&&G.rel[B.cid].aff)||0;
+  const B=BT,n=npc(B.cid),hit=tier!==undefined&&(tier===B.expect||(B.lie&&tier!==B.hintT)),   // 說謊時只要不選他說的那檔都算猜中（第四百六十四節）
+   ho=highOffKind(n),aff=(G.rel[B.cid]&&G.rel[B.cid].aff)||0;
   B.lastHit=!!hit;
   if(hit)B.hits++;
   let dmgMul=1;
@@ -14922,7 +14955,7 @@ function battleEnd(){
     const ef=escortFail(cid,'snub');                                 // 同行朋友的引見落空（29_favors.js〔escort〕）
     UI.render();refreshSheet();UI.showInfo(UT('bt.battleShow',{a:nameOf(cid)}),'<div style="display:flow-root">'+portraitHtml(cid,56,{gray:true})+'<div class="small">'+esc(btSay(cid,'snub')+ef)+'</div></div>');BT=null;return;   // 不善言辭：頭像變灰（第三百三十八節）
   }
-  let gain=(win?10+btBondBonus(r)+Math.min(5,Math.floor((B.dmg-B.hp)/B.hp*10)):Math.floor(5*B.dmg/B.hp))+B.hits;
+  let gain=(win?10+btBondBonus(r)+Math.min(5,Math.floor((B.dmg-B.hp)/B.hp*10)):Math.floor(5*(B.dmg-(B.head||0))/B.hp))+B.hits;   // 開場先去的一半不算好感（第四百六十四節）
   const ho=highOffKind(n);
   if(ho==='plain'&&r.aff>=ODDS.highOff.plainCap)gain=0;                    // 五六階一般官員 60 以上：不再吃賄賂加好感（仍可請託）
   if(ho==='clean'&&r.aff>=ODDS.highOff.cleanCap)gain=0;                    // 五六階清官 30 以上：不吃賄賂
