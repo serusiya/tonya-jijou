@@ -1247,8 +1247,9 @@ const ODDS={
   ,mty:{name:'年行司寄合（35_late_game.js〔mty〕，第三百六十八節）：任命的名望階與淨資產、寄合月份（上旬）、決議作用旬數、運量倍數、遇險倍數、旅商人改投你那一邊的好感門檻與機率、連續缺席幾次卸任與扣的知名度、卸任後幾旬不再任命、引見時好感至少',tier:4,worth:100000,months:[2,5,8,11],turns:9,cap:1.2,riskCut:0.5,swayAff:60,sway:0.5,miss:3,missFame:3,cool:36,introAff:30}
   ,kura:{name:'御藏納（33_orders.js〔kura〕，第四百節）：協議成員專屬官方物資採買；連交旬數、例會後隨機發布窗口（第幾旬到第幾旬）、每旬件數佔穩定供貨線比例、單價（當旬牌價倍數）、整張合約總價上限',turns:3,winLo:1,winHi:5,mulLo:0.5,mulHi:0.8,priceLo:1.30,priceHi:1.35,maxVal:5000}
   ,kanbune:{name:'御船年寄借（35_late_game.js〔kanbune〕，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位船奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官船固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
+  ,dochu:{name:'花魁道中（35_late_game.js〔dochu〕，第三百八十六節、第四百六十六節）：遣手上門的總資產門檻、遊行名伶的最低好感、依名伶身價三檔出資、知名度（大事件）、名伶好感、花街其他名伶好感、減壓、看到道中的文人人數與好感、奢侈品風潮延長旬數；好色權貴登門 guest（第四百六十七節）：道中後幾旬內來、最多幾位、第一位在幾旬後、之後每幾旬一位、依官階三檔的安排費、他的好感、初見好感',need:30000,minAff:30,cost:[2000,3500,5000],fame:3,aff:15,affOther:3,relief:10,lit:[1,2],litAff:8,trendExt:9,guest:{win:9,n:3,first:[1,3],gap:3,cost:{hi:[800,1000],mid:500,lo:300},aff:15,introAff:10}}
   ,hanabi:{name:'川開大花火（35_late_game.js〔hanabi〕，第三百六十四節）：大番頭提議的現款門檻、三檔出資、知名度（大事件）、七月中旬全城買氣加成',need:50000,cost:[1000,3000,5000],fame:[1,2,3],demand:[0.1,0.2,0.3]}
-  ,villa:{name:'別邸（35_late_game.js〔villa〕，第三百六十節）：興建與三次改建的現款門檻、每次費用、別邸設宴費用與好感倍數（依階段）、客人最低官階、外地遠國奉行所官員來的機率、整場風聲',need:[100000,150000,200000,250000],cost:8000,feast:[500,750,1000,1250],mult:[1,1.3,1.6,1.9],rank:4,far:0.1,heat:0.1}
+  ,villa:{name:'別邸（35_late_game.js〔villa〕，第三百六十節）：興建與三次改建的現款門檻、每次費用、別邸設宴費用與好感倍數（依階段）、客人最低官階、外地遠國奉行所官員來的機率、整場風聲；好美酒官員借邸小酌 guest（第四百六十八節）：落成後第幾旬上門、他的好感、初見好感（費用照別邸設宴）',need:[100000,150000,200000,250000],cost:8000,feast:[500,750,1000,1250],mult:[1,1.3,1.6,1.9],rank:4,far:0.1,heat:0.1,guest:{first:[1,3],aff:15,introAff:10}}
   ,kenjo:{name:'帝都獻上（35_late_game.js〔kenjo〕，第三百一十九、三百三十三節）：觸發的知名度、交滿幾組起每年正月新增珍品產地、交滿幾組可以遷居京畿',fame:150,newOrigin:4,kinki:5}
   ,goyo:{name:'帝都御用品（35_late_game.js〔kenjo〕，第三百三十四節）：最多選幾項、相場進貨上限（本城需求的幾成，再乘番頭加成）',max:2,buy:0.1}
   ,reassign:{name:'改派（27_staff.js〔reassign〕，第三百三十六節）：好感門檻、冷卻旬數、上岸直接當番頭所需年資；能力門檻沿用 enlist.stat',aff:50,cool:9,bantoTenure:24}
@@ -2034,6 +2035,7 @@ LINES.hanabi={
 };
 /** 別邸（35_late_game.js〔villa〕）：大番頭建議、設宴開場、貴客的話。 */
 LINES.villa={
+  guest:['聽說貴號別邸落成了。本官別無所求，只想借貴寶地小酌一杯，酒要好的。','咳，今日不談公事。那座新樓上看月色想必不錯……若有好酒，就更好了。','聞說貴號樓上藏了好酒？本官這張嘴挑剔，一般的可入不了口。','不必張揚，就你我二人，開一罈好的，喝到盡興就走。'],
   ask:['東家，帳上的銀子已經堆過十萬兩了。不如在店頂加蓋一層別邸，紙窗格子，往後招待高官也體面。','十萬兩擺在帳上不會生崽。小的斗膽建議，在店頂加蓋一層樓，請貴客上來飲宴。'],
   open:['店頂別邸點起燈，紙窗一片金黃，貴客拾級而上。','席設三樓，推開格子窗看得見半座城，樓下市聲隱隱傳上來。'],
   thank:['想不到鬧市裡還有這等清幽，貴號有心了。','在這上頭喝酒，連城樓都看得見，今晚痛快。','這間座敷布置得雅，改日本官再來叨擾。','酒好、景好、主人更好，這份情本官記下了。','難得一夜清閒，多謝款待。']
@@ -2077,6 +2079,13 @@ LINES.kura=[
 LINES.bm={
   invite:['上面的人說，貴號挺有意思。碰過那種燙手貨還能全身而退的，不多。想不想往裡頭走一步？','我只是跑腿的。上面那位看了你這陣子的買賣，說可以讓你進後巷那間茶屋。規矩只有一條：別斷了往來。','後巷那邊有人想見你。進了門，買賣大，路子也寬；只是進去容易，出來難。'],
   sue:['你那些舊帳，本官這裡都記著。別以為不跟那些人來往，就算乾淨了。','聽說你最近跟後巷那邊斷了往來？那就沒人替你說話了。以前的事，該算一算。','本官手上有人供出你從前的買賣。你說，這事要公辦，還是私了？']
+};
+/** 花魁道中（35_late_game.js〔dochu〕，第四百六十六節）：遣手捎來的口信（{n} 名伶）、道中那一旬主角的心聲（{r} 出資的同業）。 */
+LINES.dochu={
+  ask:['今年四月中旬的花魁道中，想請貴店出資，由{n}壓軸。她說，這排場想讓你看看。','遣手陪著笑：四月的道中還缺個出資的大店，{n}點名想請你。','櫻花要開了。遣手說今年的道中若由貴號出資，{n}願意走在最前頭。'],
+  me:['今天整條街都在看{n}的道中，燈籠上掛的是咱家的紅。','那把長柄傘下，就是{n}。這筆錢花得值。','高下駄一步一晃，看得人都忘了做生意。'],
+  guest:['前些日子那場道中，看得我心神不寧。{n}那邊，能不能請貴號代為引見？在揚屋喝一杯就好。','咳，今日來不為公事。道中走在前頭的{n}……貴號跟她說得上話吧？','這話本不該由我來說。只是那天看了道中，總想再見{n}一面。','聽說燈籠上掛的是貴號的紅。{n}那邊，還請行個方便。'],
+  rival:['今年的道中是{r}出的錢。燈籠的顏色，看著就不順眼。','{r}出資的道中，街上的人都在誇他們家。','明年的道中，非得搶回來不可。']
 };
 /** 文人上門說的兩句話（35_late_game.js〔literati〕，第四百五十節）：放花火、大相撲、工房題字（{p} 工房名物），依身分。 */
 LINES.litSay={
@@ -2374,6 +2383,19 @@ const UI_TXT={
   'top.age':'{n} {a} 歲',
   /* 川開大花火（35_late_game.js〔hanabi〕，第三百六十四節） */
   'hb.ask.t':'🎆 大番頭的建議',
+  /* 花魁道中（35_late_game.js〔dochu〕，第四百六十六節） */
+  'dc.ask.t':'🌸 遣手捎來口信',
+  'dc.ask.eff':'出資 {a} 兩，四月中旬由她走道中。那一旬知名度、她與花街名伶的好感都會上升，心情也會好不少；道中前送過她自家奢侈品的話，風潮會更盛。',
+  'btn.dcPay':'出資 {a} 兩',
+  'btn.dcNo':'婉拒',
+  'dc.someone':'別家大店',
+  'dc.g.t':'🌸 貴客登門',
+  'dc.g.eff':'花 {a} 兩替他在揚屋安排：他好感 +{b}，軟肋也摸清了。',
+  'btn.dcgPay':'替他安排（{a} 兩）',
+  'btn.dcgNo':'婉拒',
+  'dc.g.bond':'道中之緣',
+  'dc.g.log':'看了道中，登門託你在花街牽線',
+  'dc.g.logPay':'替他在揚屋安排了一場',
   'hb.ask.eff':'七月中旬川開，出資放花火：小檔知名度 +1、全城買氣 +10%；中檔 +2、+20%；大檔 +3、+30%。買氣只在放花火那一旬。',
   'btn.hanabi.1':'小檔（{a} 兩）',
   'btn.hanabi.2':'中檔（{a} 兩）',
@@ -2402,6 +2424,13 @@ const UI_TXT={
   'villa.log':'別邸設宴，好感 +{a}',
   'villa.gain':'好感 +{a}',
   'villa.fresh':'初次結識',
+  'vg.t':'🍶 借邸小酌',
+  'vg.eff':'在別邸開好酒請他，花 {a} 兩、扣 1 行動：他好感 +{b}，軟肋也摸清了。',
+  'btn.vgPay':'開好酒請他（{a} 兩）',
+  'btn.vgNo':'婉拒',
+  'vg.bond':'別邸之緣',
+  'vg.log':'聽說別邸落成，登門想借地小酌',
+  'vg.logPay':'在別邸開好酒請他喝了一場',
   'villa.far':'外地',
   'villa.result':'🏯 別邸設宴（{a} 位貴客）',
   /* 取得名號的演出（35_late_game.js〔title〕，第三百五十六節）；{f}＝屋號 */
@@ -3163,7 +3192,7 @@ const UI_TXT={
   'flower.feast.2':'吉原夜宴上結識，好感 +{a}。',
   'flower.feast.3':'{a}</span> <span class="tag green">好感 +{b}</span><div class="small" style="margin-top:3px">「{c}」</div></div>',
   'flower.feast.4':'🏮 花金夜宴·{a} 位賓客',
-  'flower.h.2':'<div class="notice tiny">吉原花街是官商私相授受的隱秘之地。夜宴可廣結官商，指名花魁則是長線投資——好感滿了還能贖身。<b>在吉原花的錢每累計 200 兩，知名度 -0.5</b>（目前累計 {a}／{b}）。</div>',
+  'flower.h.2':'<div class="notice tiny">吉原花街是官商私相授受的隱秘之地。夜宴可廣結官商，指名花魁則是長線投資——好感滿了還能贖身。家業大了，每年三月遣手會來請你出資四月的花魁道中。<b>在吉原花的錢每累計 200 兩，知名度 -0.5</b>（目前累計 {a}／{b}）。</div>',
   'flower.flower':'<div class="card"><b>🏮 包場花金夜宴</b><div class="tiny muted">{a}，不耗行動點數，每旬一次。席間 1～3 位役人或商人與你結識，好感 +3～5；席間有役人時，風聲稍緊。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-gold btn-sm" data-act="feast" {b}',
   'flower.flower.2':'<div class="tiny muted">今夜無花魁出席。</div>',
   'flower.flower.3':'<div class="small bold" style="margin:4px 0">🌸 今旬在席花魁（{a}／本城 {b} 位）</div>{c}',
@@ -3744,8 +3773,11 @@ const UI_TXT={
   'spend.gmLevy':'御用金',
   'spend.retail':'零售商賠償',
   'spend.hanabi':'川開花火出資',
+  'spend.dochu':'花魁道中出資',
+  'spend.dcGuest':'揚屋安排',
   'spend.villa':'別邸工事',
   'spend.villaFeast':'別邸設宴',
+  'spend.villaGuest':'別邸小酌',
   'spend.gmMediate':'調停同業糾紛',
   'gmeet.meetTalkHtml':'仇人',
   'gmeet.meetTalkHtml.2':'同業',
@@ -4218,6 +4250,7 @@ const UI_TXT={
   'stress.k.fest':'節慶',
   'stress.k.party':'忘年會',
   'stress.k.famwalk':'闔家同遊',
+  'stress.k.dochu':'花魁道中',
   'stress.k.temple':'寺社參拜',
   'stress.k.gift':'捐香油錢',
   'stress.k.company':'有人作伴',
@@ -5366,6 +5399,12 @@ function UT(key,vars){
 const MSG_TXT={
   /* —— 川開大花火（第三百六十四節） —— */
   'hb.short':'現款不足，這一檔要 {a} 兩。',
+  'dc.short':'現款不足，出資要 {a} 兩。',
+  'dc.paid':'出資 {a} 兩，四月中旬由{n}走花魁道中。',
+  'dc.no':'婉拒了。遣手說，那就去找別家問問。',
+  'dc.g.short':'現款不足，安排要 {a} 兩。',
+  'dc.g.paid':'在揚屋替{g}安排了一場（好感 +{b}）。',
+  'dc.g.no':'婉拒了。{g}笑笑，說是隨口一提。',
   'hb.paid':'出資 {a} 兩，七月中旬川開放花火。',
   /* —— 別邸（35_late_game.js〔villa〕，第三百六十節） —— */
   'villa.need':'現款要滿 {a} 兩才能動工。',
@@ -5374,6 +5413,10 @@ const MSG_TXT={
   'villa.feastDone':'這一旬已經在別邸設過宴了。',
   'villa.short':'現款不足，別邸設宴要 {a} 兩。',
   'villa.none':'本城眼下沒有四階以上的官員請得來。',
+  'vg.short':'現款不足，開好酒要 {a} 兩。',
+  'vg.busy':'這一旬別邸已經設過宴了。',
+  'vg.paid':'在別邸陪{g}喝到深夜（好感 +{b}）。',
+  'vg.no':'婉拒了。{g}擺擺手，說改日再說。',
   'villa.fx':'貴客登上店頂別邸……',
   'villa.fxTitle':'別邸設宴',
   /* —— buyGoods —— */
@@ -6508,11 +6551,20 @@ const NEWS_TXT={
   "kj.openN":"👑【帝都獻上】普請方的「{n}」大人上門：帝都有意廣蒐天下名品，各行的上等貨湊齊一組就能呈上。",
   "kj.giveN":"👑【帝都獻上】貴號向帝都呈上{s}的名品：{a}。",
   "hb.payN":"🎆【川開】{f}出資 {a} 兩，七月中旬川開要放大花火。",
+  "dc.payN":"🌸【花街】{f}出資 {a} 兩，四月中旬由{n}走花魁道中。",
+  "dc.showN":"🌸【花街】【{c}】{f}出資的花魁道中，{n}踩著高下駄走過仲之町，滿街的人都出來看（知名度 +{b}）。",
+  "dc.histN":"{f}出資花魁道中，由{n}壓軸",
+  "dc.rivalN":"🌸【花街】今年的花魁道中由{r}出資，{n}走過仲之町，街上議論紛紛。",
+  "dc.delayN":"🌸【花街】城裡出了事，今年的花魁道中延到下一旬。",
+  "dc.litN":"🖌️【文人】{l}看了道中，直說貴號有眼光（好感 +{a}）。",
+  "dc.guestN":"🌸【花街】{f}在揚屋替{g}安排了一場，{n}作陪（好感 +{b}）。",
+  "dc.trendN":"🌸【花街】{n}戴著{g}走完道中，整條仲之町都在學她戴。",
   "hb.showN":"🎆【川開】【{c}】川開大花火，{f}出資 {a} 兩，夜空滿是煙火，全城出門看熱鬧（知名度 +{b}）。",
   "hb.histN":"「{f}」出資 {a} 兩放川開大花火",
   "villa.startN":"🏯【別邸】{f}請來工匠，在店頂加蓋一層別邸。",
   "villa.reStartN":"🏯【別邸】{f}的店頂別邸又動工改建了。",
   "villa.doneN":"🏯【別邸】{f}店頂的別邸落成，屋頂撒下年糕，街坊擠滿了門前。",
+  "villa.guestN":"🍶【別邸】{f}的別邸昨夜燈火到三更，據說{g}獨自上樓，喝得盡興才走。",
   "villa.reN":"🏯【別邸】{f}的別邸改建完工（{a}），屋頂又撒了一回年糕。",
   "villa.histN":"「{f}」在店頂加蓋別邸",
   "villa.reHistN":"「{f}」改建店頂別邸",
@@ -6609,7 +6661,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_HIDE：旬報「本旬大事」不重列（另有卡片或來訪視窗）。NEWS_MOVE：旬報優先列出的人事異動。
  *  NEWS_SEA／NEWS_LAND：忘年會上優先由船長／飛腳開口的話題。 */
 const NEWS_CAT={
-  firm:["hb.showN","villa.doneN","villa.reN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
+  firm:["hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
   market:["kinai.prod","sg.open.heir","sg.open.famous","sg.open.frame","sg.open.suppress","sg.open.assassin","sg.open.kessho","sg.open.kesshoTop","sg.open.qgm","sg.open.qmty","sg.open.qbig","sg.open.qkyo","kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["fast.start","fast.end","sake.banStart","sake.banEnd","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
@@ -6665,7 +6717,9 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
 const CHANGELOG=[
   {date:'2026年12月10日',items:[
     '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
-    '畫面調整：大店屋敷的仲買人與闇商人併到「其他」一頁。'
+    '畫面調整：大店屋敷的仲買人與闇商人併到「其他」一頁。',
+    '新增花魁道中：家業大了，每年三月遣手會來請你出資四月的道中；出了錢，你熟識的花魁走過店前大街，名聲、花街與文人的交情都跟著來；不出錢，就看別家的燈籠走過去。道中過後，迷上花魁的官員會登門託你牽線，替他安排就多一分交情。',
+    '新增借邸小酌：別邸落成或改建之後，好杯中物的官員會上門，想借你的新樓喝一場好酒；陪他喝到盡興，交情自然深一層。'
   ]},
   {date:'2026年12月9日',items:[
     '裡巷黑市設定更新：只能由闇商人引薦入會，入了會要常有買賣，太久沒往來會被除名，舊帳也會有人上門來算；搬家可以重新做人。',
@@ -9478,7 +9532,8 @@ function drawScene(now){
   sceneSync();stepEnts(dt);
   drawBackdrop(c,now);
   const fest=festScene();if(fest){festSync(now);festStep(dt);festFireworks(c,now)}   // 節慶當旬（13_scene.js〔festscene〕）
-  const dmy=daimyoScene();if(dmy)dmySync(now);                                        // 大名行列過境當旬（13_scene.js〔daimyoscene〕）
+  const dc=dochuScene();if(dc)dcSync(now);                                           // 花魁道中那一旬（13_scene.js〔dochuscene〕）
+  const dmy=daimyoScene()&&!dc;if(dmy)dmySync(now);                                        // 大名行列過境當旬（13_scene.js〔daimyoscene〕）
   drawTree(c,12,58,season(),now);drawTree(c,308,62,season(),now);
   drawHouse(c,102,40,now,season());
   villaDraw(c,now);                                                                    // 別邸、店面翻修、竹架、撒年糕（13_scene.js〔villa_scene〕）
@@ -9499,8 +9554,9 @@ function drawScene(now){
   if(!quiet)villaPeople(now).forEach(x=>list.push(x));                               // 落成撒年糕的街坊（13_scene.js〔villa_scene〕）
   if(fest&&!quiet){festPeople().forEach(x=>list.push(x));const m=festMikoshi(now,dt);if(m)list.push(m)}
   if(dmy&&!quiet)dmyPeople(now,dt).forEach(x=>list.push(x));
+  if(dc)dcPeople(now,dt).forEach(x=>list.push(x));                                  // 道中行列與圍觀的人（別邸夜宴那一旬也照走）
   list.sort((a,b)=>a.y-b.y).forEach(x=>x.draw(c));
-  drawFence(c);drawParts(c,now,dt);drawTint(c);if(fest)festTint(c);{const hb=hanabiLv();if(hb){c.fillStyle='#08102cd0';c.fillRect(0,0,320,180)}villaNight(c,now,hb);if(hb){hanabiDraw(c,now,hb);doorLanterns(c)}}   // 別邸夜宴、川開花火（13_scene.js〔villa_scene〕、13_scene.js〔hanabi_scene〕）
+  drawFence(c);drawParts(c,now,dt);drawTint(c);if(fest)festTint(c);{const hb=hanabiLv();if(hb){c.fillStyle='#08102cd0';c.fillRect(0,0,320,180)}else if(dc){c.fillStyle='#1c143080';c.fillRect(0,0,320,180)}villaNight(c,now,hb||dc);if(hb){hanabiDraw(c,now,hb);doorLanterns(c)}if(dc){dcGlow(c,now);dcPetals(c,dt);if(!hb)doorLanterns(c)}}   // 別邸夜宴、川開花火（13_scene.js〔villa_scene〕、13_scene.js〔hanabi_scene〕）
 }
 /** 場景每秒 30 格（像素畫看不出差別，運算量減半）。 */
 const SCENE_FRAME=1000/30;
@@ -10249,6 +10305,106 @@ function dmyUnit(c,k,cx,y,f,fl){
   R_(c,x-5,y-27-bob,10,5,'#e8dcc4');                    // 簾窗
   R_(c,x-10,y-33-bob,20,3,'#1a1612');R_(c,x-10,y-33-bob,20,1,'#e5a93b');   // 屋頂與金邊
 }
+/* ═════ [dochuscene] ═════ */
+/* ======================= 花魁道中那一旬的宅邸場景（第四百六十六節） =======================
+ *  - 只在遊行那一旬畫（35_late_game.js〔dochu〕 的 dochuNow）；比照大名行列：行列從畫面一端慢慢走到另一端，走完隔幾秒再來一趟。
+ *  - 由前到後：金棒引、兩盞提燈、兩個禿、花魁（高下駄、外八文字左右晃）、撐長柄傘的人、兩名新造、妓樓夥計。
+ *  - 畫面轉成傍晚；提燈與門口燈籠發光，櫻花瓣飄落。提燈顏色：你出資是紅色，同業出資是靛色。
+ *  - 圍觀的人站在路邊，不走動；都不能點。 */
+const DC={key:'',proc:null,next:0,crowd:[],petals:[],glow:[]};
+const dochuScene=()=>!!(G&&typeof dochuNow==='function'&&dochuNow());
+const DC_TRAIN=[['kana',12],['lamp',12],['lamp',12],['kamuro',10],['kamuro',10],['oiran',20],['kasa',12],['shinzo',11],['shinzo',11],['young',11]];
+const DC_LOOK={kana:{cloth:'#3a3a44',cloth2:'#d8c8a8'},lamp:{cloth:'#2a2a30',cloth2:'#d8c8a8'},kasa:{cloth:'#2a2a30',cloth2:'#d8c8a8'},young:{cloth:'#4a3a2a',cloth2:'#e8dcc4'},
+  kamuro:{woman:true,small:true,cloth:'#d8334a',obi:'#e5b84a'},shinzo:{woman:true,cloth:'#b65a8e',obi:'#2a3a7a'}};
+/** 換旬時重排圍觀的人與花瓣。 */
+function dcSync(now){
+  const key='c'+G.turn;if(DC.key===key)return;
+  DC.key=key;DC.proc=null;DC.next=now+1200;DC.crowd=[];DC.petals=[];
+  const n=7+Math.floor(Math.random()*3);
+  for(let i=0;i<n;i++)DC.crowd.push({x:20+i*(280/n)+Math.random()*20,y:126+Math.random()*10,left:Math.random()<0.5,v:i,
+    look:{cloth:FEST_CLOTH[(i*3)%FEST_CLOTH.length],woman:Math.random()<0.5,small:Math.random()<0.15}});
+  for(let i=0;i<26;i++)DC.petals.push({x:Math.random()*320,y:Math.random()*180,vx:6+Math.random()*8,vy:9+Math.random()*9,ph:Math.random()*6.3});
+}
+/** 行列、圍觀的人：畫進院子的人物排序。 */
+function dcPeople(now,dt){
+  const out=DC.crowd.map(p=>({y:p.y,draw:c=>drawPerson(c,p.x,p.y,Object.assign({faceLeft:p.left,variant:p.v,pt:now+p.v*300},p.look))}));
+  const len=DC_TRAIN.reduce((a,u)=>a+u[1],0);
+  DC.glow=[];
+  if(!DC.proc&&now>=DC.next){const dir=Math.random()<0.5?1:-1;DC.proc={x:dir>0?-10:330,dir,frame:0,ft:0}}
+  const P=DC.proc;if(!P)return out;
+  P.x+=P.dir*10*dt/1000;P.ft+=dt;if(P.ft>320){P.ft=0;P.frame++}
+  if(P.dir>0?P.x-len>340:P.x+len<-30){DC.proc=null;DC.next=now+5000+Math.random()*5000;return out}
+  const y=154,D=dochuNow(),col=D&&D.by==='me'?'#d8352a':'#2f5aa8';let off=0;
+  DC_TRAIN.forEach(([k,w],i)=>{
+    const cx=P.x-P.dir*(off+w/2),fr=P.frame+i;off+=w;
+    if(cx<-40||cx>360)return;
+    if(k==='lamp')DC.glow.push({x:cx+(P.dir<0?-5:5),y:y-21,col});
+    out.push({y,draw:c=>dcUnit(c,k,cx,y,fr,P.dir,col,now)});
+  });
+  return out;
+}
+/** 畫行列中的一個單位。d＝行進方向（1 往右、-1 往左）。 */
+function dcUnit(c,k,cx,y,f,d,col,now){
+  const x=Math.round(cx),fl=d<0;
+  if(k==='oiran'){dcOiran(c,x,y,f,d);return}
+  drawPerson(c,x,y,Object.assign({frame:f,moving:true,faceLeft:fl,variant:f%3},DC_LOOK[k]));
+  if(k==='kana'){                                       // 金棒：頂端掛鐵環，走一步響一下
+    const px=x+(fl?-4:3),j=f%2;R_(c,px,y-27,1,24,'#55555c');R_(c,px-1,y-29-j,3,2,'#c9c9cf');R_(c,px-2,y-27-j,1,2,'#c9c9cf');R_(c,px+2,y-27-j,1,2,'#c9c9cf');
+  }else if(k==='lamp'){                                 // 提燈：竿子往前伸，燈籠掛在竿頭
+    const px=x+(fl?-5:5);R_(c,Math.min(x,px),y-26,Math.abs(px-x)+1,1,'#6b4a2a');R_(c,px-2,y-25,5,1,'#1a1612');R_(c,px-2,y-24,5,7,col);R_(c,px-2,y-17,5,1,'#1a1612');R_(c,px,y-22,1,2,'#f4ece1');
+  }else if(k==='kasa'){                                 // 長柄傘：竿子斜斜伸到花魁頭上
+    const hx=x+d*16;for(let i=0;i<=10;i++){R_(c,Math.round(x+d*(2+i*1.4)),y-15-i*2,1,2,'#6b4a2a')}
+    R_(c,hx-12,y-36,25,2,'#7a1018');R_(c,hx-10,y-38,21,2,'#b8202c');R_(c,hx-7,y-40,15,2,'#b8202c');R_(c,hx-3,y-41,7,1,'#c9343e');R_(c,hx,y-42,1,1,'#201b1a');
+    for(let i=-11;i<=11;i+=5)R_(c,hx+i,y-35,1,1,'#e5b84a');
+  }
+}
+/** 花魁：高下駄、拖曳打掛、大前帶、橫兵庫髮與放射髮簪；3/4 側身緩步外八文字。 */
+function dcOiran(c,x,y,f,d){
+  const st=f%4,bob=st===1?-1:0,lift=st===1?-1:0,blift=st===3?-1:0,tr=st===2?-1:0,ink='#201b1a';
+  const P=(ox,oy,w,h,col)=>R_(c,d>0?x+ox:x-ox-w,y+oy+bob,w,h,col);
+  // 腳底陰影（配合拖曳下襬略往後延）
+  R_(c,d>0?x-8:x-6,y-1,14,2,'#0004');
+  // 三枚歯高下駄與白足袋（外八文字交替微露）
+  R_(c,d>0?x-4:x+1,y-4+blift,3,3,'#1a1514');R_(c,d>0?x-3:x+1,y-5+blift,2,1,'#f4ece1');
+  R_(c,d>0?x+1:x-4,y-4+lift,3,3,'#1a1514');R_(c,d>0?x+1:x-4,y-4+lift,3,1,'#3a2a28');R_(c,d>0?x+1:x-3,y-5+lift,2,1,'#f4ece1');
+  // 軀幹與拖曳打掛：#201b1a 圓角描邊
+  P(-3,-17,6,2,ink);P(-4,-15,8,5,ink);P(-6,-11,10,5,ink);P(-8+tr,-6,12-tr,3,ink);P(-8+tr,-4,5,2,ink);
+  // 打掛層次（深紅背褶、緋紅前身、金繡下襬與花紋）
+  P(-2,-16,4,2,'#8e1b2a');P(-3,-15,6,5,'#9e2132');P(-5,-10,5,6,'#7a1624');
+  P(-7+tr,-5,10-tr,2,'#7a1624');P(-1,-10,4,6,'#b82c3c');
+  P(-7+tr,-4,10-tr,1,'#e5b84a');P(-7+tr,-3,4,1,'#68121f');
+  P(-4,-9,1,1,'#e5b84a');P(-2,-7,1,1,'#f0cc6a');P(-5,-6,1,1,'#e5b84a');P(-3,-13,1,1,'#e5b84a');
+  // 頸部、白半衿與金重領
+  P(-1,-17,2,2,'#f7ece2');P(0,-16,2,2,'#f4ece1');P(1,-15,1,2,'#e5b84a');
+  // 大前帶（俎板帶：靛藍金織）
+  P(0,-12,4,5,ink);P(0,-12,3,5,'#253770');P(0,-12,3,1,'#e5b84a');P(1,-10,1,1,'#f0cc6a');P(0,-8,3,1,'#d4a238');
+  // 寬振袖與手
+  P(-2,-13,3,5,ink);P(-2,-13,2,4,'#b82c3c');P(-2,-10,2,1,'#e5b84a');P(1,-11,1,1,'#f7ece2');
+  // 頭部（對齊 drawPerson 6×5 圓角比例，上白粉、畫眼與紅唇）
+  P(-3,-23,6,7,ink);P(-4,-22,8,5,ink);
+  P(-3,-22,6,5,'#f7ece2');
+  P(-3,-23,6,2,'#1b1615');P(-3,-22,2,4,'#1b1615');
+  P(1,-20,1,1,'#241b18');P(0,-19,1,1,'#f0c4c2');P(2,-18,1,1,'#c82b3b');
+  // 橫兵庫髮髻（圓潤蓬鬢、高髻與髮絲高光）
+  P(-5,-24,3,4,'#1b1615');P(-6,-23,1,2,'#1b1615');P(3,-23,2,3,'#1b1615');
+  P(-4,-25,7,2,'#1b1615');P(-3,-27,5,2,'#1b1615');
+  P(-2,-26,3,1,'#362c29');P(-4,-23,1,2,'#362c29');
+  // 玳瑁櫛、緋紅髮帶與放射狀花簪
+  P(-2,-24,4,1,'#e5b84a');P(-3,-25,2,1,'#d63348');
+  P(-6,-26,2,1,'#f0cc6a');P(-7,-24,2,1,'#e5b84a');P(-5,-28,1,2,'#f0cc6a');
+  P(-1,-29,1,2,'#f0cc6a');P(2,-28,1,2,'#e5b84a');
+  P(4,-25,2,1,'#f0cc6a');P(5,-23,1,1,'#e5b84a');
+  P(-4,-26,1,1,'#f26a82');P(3,-24,1,1,'#f26a82');
+}
+/** 傍晚的光：提燈發光（色調之後再畫一次燈籠本身）。 */
+function dcGlow(c,now){
+  DC.glow.forEach(g=>{const fl=1+Math.sin(now/180+g.x)*0.08;c.fillStyle='#ffb03a40';c.beginPath();c.arc(g.x,g.y,11*fl,0,6.3);c.fill();R_(c,Math.round(g.x)-2,g.y-3,5,7,g.col);R_(c,Math.round(g.x)-1,g.y-2,3,5,'#ffd27a')});
+}
+/** 櫻花瓣飄落。 */
+function dcPetals(c,dt){
+  DC.petals.forEach(p=>{p.ph+=dt/500;p.x+=(p.vx+Math.sin(p.ph)*6)*dt/1000;p.y+=p.vy*dt/1000;if(p.y>182||p.x>324){p.y=-3;p.x=Math.random()*340-20}
+    R_(c,Math.round(p.x),Math.round(p.y),Math.sin(p.ph)>0?2:1,1,Math.sin(p.ph*1.3)>0?'#f6c1d0':'#ffe6ee')});
+}
 /* ═════ [yard] ═════ */
 /* ★主畫面院子小景（第三百二十一節）：
  *  - 荷車：讀上一份旬報，有進貨（大盤到貨、委託採買歸來）就有人足推車進倉，有出貨（相場出貨）就推車從倉裡出來；車上的貨依行業畫。
@@ -10284,7 +10440,7 @@ function yardCart(flow,idx,delay){
 }
 /** 推進荷車、馬隊、飛腳。 */
 function yardStep(now,dt){
-  const P=YARD.plan,calm=!(typeof daimyoScene==='function'&&daimyoScene()),fest=typeof festScene==='function'&&festScene();
+  const P=YARD.plan,calm=!(typeof daimyoScene==='function'&&daimyoScene())&&!(typeof dochuScene==='function'&&dochuScene()),fest=typeof festScene==='function'&&festScene();
   if(G.turn!==YARD.turn){YARD.turn=G.turn;YARD.nextCart=now+1500;YARD.nextHorse=now+3000;YARD.nextRunner=now+2500;YARD.nextShop=now+2000;YARD.nextDl=now+1000;YARD.nextPatrol=now+5000;YARD.gap=0}
   if(!calm){YARD.carts=[];YARD.horses=[];YARD.runner=null;YARD.shop=[];YARD.patrol=null}
   /* 一次只演一組路過的人（第三百五十節）：荷車、零售商、馬隊、飛腳輪流；院子空下來稍等一下，再挑等最久的那一組上場 */
@@ -10507,7 +10663,7 @@ function villaNight(c,t,dark){
   {const g=c.createRadialGradient(x+53,y-10,6,x+53,y-10,70);g.addColorStop(0,'#ffb43a55');g.addColorStop(1,'#ffb43a00');c.fillStyle=g;c.fillRect(x-30,y-50,170,90)}
   R_(c,x+6,y-19,94,15,'#ffd35e');
   for(let i=0;i<24;i++)R_(c,x+6+i*4,y-19,1,15,'#d9952e');
-  const n=Math.min(5,V.lv+1),GX=[13,31,49,67,85],sx='#5a3408';
+  const n=V.feastSolo===G.turn?2:Math.min(5,V.lv+1),GX=[13,31,49,67,85],sx='#5a3408';
   for(let i=0;i<n;i++){const hx=x+GX[i]+Math.round(Math.sin(t/800+i*1.7)*1.5);R_(c,hx+2,y-17,5,5,sx);R_(c,hx+3,y-18,3,1,sx);R_(c,hx+1,y-12,7,1,sx);R_(c,hx,y-11,9,6,sx);R_(c,hx-1,y-8,11,3,sx);if(i%2)R_(c,hx+9,y-14+Math.round(Math.sin(t/300+i)),2,4,sx)}
   R_(c,x+6,y-19,94,1,C.n);R_(c,x+6,y-5,94,1,C.n);[x+4,x+36,x+68,x+100].forEach(px=>R_(c,px,y-21,2,19,C.n));
   if(!dark)doorLanterns(c);
@@ -23045,6 +23201,58 @@ ACT.villaFeast=()=>{
     sfx.gift();save();UI.showInfo(UT('villa.result',{a:guests.length}),h);UI.render();sceneSync&&sceneSync(true);
   },1000);
 };
+/* ---- 依軟肋找本地區官員（好色權貴登門、借邸小酌共用） ----
+ *  本城三系與本地區遠國奉行所的官員（商人不算；清官也算），活著、沒下獄、沒被僱、不是仇人、沒出巡；ex 是已經來過的人。
+ *  挑人：五六階優先，再三四階，再一二階；同一檔隨機。 */
+function weakOffPool(weak,ex){
+  const hr=homeRegion();ex=ex||[];
+  return Object.values(G.world.npcs).filter(n=>n.role==='official'&&n.pos&&alive(n.cid)&&!jailed(n)&&!n.hired&&!ex.includes(n.cid)&&CH(n.cid).weakness===weak&&!isEnemy(n.cid)&&!awayNow(n)
+    &&(n.pos.court==='region'?regOfNpc(n)===hr:n.cityId===G.cityId));
+}
+const weakOffBand=n=>n.pos.rank>=5?0:n.pos.rank>=3?1:2;
+function weakOffPick(L){const b=Math.min(...L.map(weakOffBand));return pick(L.filter(x=>weakOffBand(x)===b))}
+/** 他上門時沒見過就當場結識。 */
+function weakOffMeet(cid,label,aff){const r=R(cid);if(r.bond)return;addKnown(cid);r.met=true;r.seen=true;r.bond={mult:0.8,label,introId:null};setAff(r,Math.max(r.aff,aff));if(!r.fameGot){r.fameGot=true;addFame(0.8)}}
+
+/* ---- 借邸小酌（第四百六十八節）：別邸興建或改建落成後 1～3 旬，一位「好美酒佳釀」的本地區官員上門，想借別邸喝一場好酒 ----
+ *  一次落成來一位（一座城最多四次）；同一座城來過的人不再來。施工中、遠島時順延一旬；遷居時別邸清掉，一併取消；沒有合適的人就不來。
+ *  答應：當場付現款（照別邸設宴這一階的費用）、扣 1 行動，佔掉這一旬的別邸設宴；他好感 +15、軟肋證實。不加風聲。婉拒沒事、軟肋不證實。
+ *  畫面沿用別邸夜宴，窗後只映出兩個人影（feastSolo）。狀態 G.villa.wgq（還沒來的位數）、wgDue（下一位上門的旬）、wg{cid,t,done}（這一位）、wgs（來過的人）。 */
+const VGO=()=>VLO().guest;
+{const _v=villaTick;villaTick=function(log){
+  const r=_v.apply(this,arguments);
+  const V=G&&G.villa;if(!V||G.ended)return r;
+  const Q=VGO(),nextDue=()=>G.turn+rint(Q.first[0],Q.first[1]);
+  if(V.joto===G.turn&&V.lv>=1){V.wgq=(V.wgq||0)+1;if(V.wgDue===undefined||V.wgDue===null)V.wgDue=nextDue()}   // 落成一次排一位；前一位還沒來時接在後面
+  if(V.wgq>0&&G.turn>=V.wgDue){
+    if(V.work||(G.exile||0)>0||moving()){V.wgDue=G.turn+1;return r}
+    V.wgq--;V.wgDue=V.wgq>0?nextDue():null;
+    const L=weakOffPool('wine',V.wgs||[]);
+    if(!L.length)return r;
+    const n=weakOffPick(L);V.wg={cid:n.cid,t:G.turn,done:false};(V.wgs=V.wgs||[]).push(n.cid);
+    weakOffMeet(n.cid,UT('vg.bond'),VGO().introAff);logRel(n.cid,UT('vg.log'));
+    queueFaceEvent({type:'villaGuest',cid:n.cid,turn:G.turn});
+  }
+  return r;
+}}
+FACE_TITLE.villaGuest='vg.t';
+FACE_EXT.villaGuest=e=>{
+  const V=G.villa,W=V&&V.wg;if(!W||W.cid!==e.cid||W.t!==e.turn||W.done||!V.lv)return null;
+  const c=villaFeastCost(),ok=G.silver>=c&&V.feastT!==G.turn&&!V.work;
+  return {line:TX('villa.guest'),effect:UT('vg.eff',{a:fmt(c),b:VGO().aff}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="vgPay"'+(ok?'':' disabled')+'>'+UT('btn.vgPay',{a:fmt(c)})+'</button><button class="pixel-btn btn-sm" data-act="vgNo">'+UT('btn.vgNo')+'</button></div>'};
+};
+ACT.vgPay=()=>{
+  const V=G.villa,W=V&&V.wg;if(!W||W.done||W.t!==G.turn||!V.lv||V.work)return;
+  if(V.feastT===G.turn){toast(MSG('vg.busy'));return}
+  const c=villaFeastCost();if(G.silver<c){toast(MSG('vg.short',{a:fmt(c)}));return}
+  if(!spendAP())return;
+  W.done=true;V.feastT=G.turn;V.feastAp=G.ap;V.feastSolo=G.turn;payPublic('spend.villaGuest',c);
+  const r=R(W.cid);setAff(r,clamp(r.aff+VGO().aff,0,100));r.verified=true;logRel(W.cid,UT('vg.logPay'));
+  pushNews(NEWS('villa.guestN',{f:moveYago(),g:nameOf(W.cid)}));
+  sfx.gift();toast(MSG('vg.paid',{g:nameOf(W.cid),b:VGO().aff}),4200);save();UI.hideInfo();UI.render();sceneSync&&sceneSync(true);
+};
+ACT.vgNo=()=>{const W=G.villa&&G.villa.wg;if(!W||W.done)return;W.done=true;toast(MSG('vg.no',{g:nameOf(W.cid)}),3600);save();UI.hideInfo();UI.render()};
 /* 遷居：別邸不能帶走，新城從頭來 */
 {const _m=moveClearCity;moveClearCity=function(){const r=_m.apply(this,arguments);G.villa=null;return r}}
 
@@ -23087,6 +23295,125 @@ ACT.hanabiPick=el=>{
   pushNews(NEWS('hb.payN',{f:moveYago(),a:fmt(amt)}));
   sfx.coin();toast(MSG('hb.paid',{a:fmt(amt)}),4200);save();UI.hideInfo();UI.render();
 };
+
+/* ═════ [dochu] ═════ */
+/* ======================= 花魁道中（第三百八十六節、第四百六十六節） =======================
+ *  - 每年三月下旬：總資產 ≥ 3 萬兩、不在遠島或遷居籌備、本城有好感 ≥ 30 的名伶時，遣手代那位名伶上門（來訪卡 dochuAsk）請你出資；
+ *    名伶挑好感最高的（同分看身價），出資照她的身價三檔。婉拒、沒選、條件不到，那年改由本城一位同業大手出資。
+ *  - 四月中旬遊行（每年都有，城裡出了大火、疫病或打毀就順延到下一旬）：
+ *    你出資時知名度 +3（大事件）、她好感 +15、花街其他熟識名伶 +3、壓力 −10；道中前送過她自家奢侈品、風潮還在的話，風潮升到最盛一檔、再延 9 旬；
+ *    本城 1～2 位已結識、好感未滿 100 的文人看了道中，好感 +8（全都不認識就沒有）。同業出資時你什麼都沒有。
+ *  - 畫面在 13_scene.js〔dochuscene〕：遊行那一旬主畫面轉成傍晚，行列在店前街上來回走（大名行列的做法）。
+ *  狀態 G.dochu{y,by('me'／'rival'／''),oid,rid,t,cost}；數值 ODDS.dochu；文字 dc.*、LINES.dochu。 */
+const DCO=()=>ODDS.dochu;
+/** 遊行那一旬：回傳這年的道中資料，不是就 null。 */
+const dochuNow=()=>{const D=G&&G.dochu;return D&&D.y===G.year&&D.t===G.turn?D:null};
+/** 挑走道中的名伶：本城已結識、好感 ≥ 門檻、不是仇人，好感最高（同分看身價）。 */
+function dochuPick(){
+  const L=oiranAll().filter(n=>{const r=G.rel[n.cid];return r&&r.bond&&r.aff>=DCO().minAff&&!isEnemy(n.cid)});
+  if(!L.length)return null;
+  L.sort((a,b)=>R(b.cid).aff-R(a.cid).aff||oiranTier(b.cid)-oiranTier(a.cid));return L[0].cid;
+}
+const dochuCost=cid=>DCO().cost[clamp(oiranTier(cid),1,3)-1];
+/** 改由同業出資：本城同業大手隨機一位；名伶沒定就隨機挑一位。 */
+function dochuToRival(D){
+  D.by='rival';const L=cityNpcs(G.cityId,'rival');D.rid=L.length?pick(L).cid:null;
+  if(!D.oid||!npc(D.oid)||npc(D.oid).role!=='oiran'){const O=oiranAll();D.oid=O.length?pick(O).cid:null}
+}
+/** 這一旬城裡出了事，道中順延：大火、疫病、打毀。 */
+const dochuBad=()=>!!((typeof disasterNow==='function'&&disasterNow()&&['fire','plague'].includes(G.disaster.type))||G.dcRiotT===G.turn);
+{const _r=riot;riot=function(){if(G)G.dcRiotT=G.turn;return _r.apply(this,arguments)}}
+function dochuTick(log){
+  if(!G||G.ended)return;
+  const O=DCO();let D=G.dochu;
+  dcgTick();
+  if(G.month===3&&G.cycle===3&&(!D||D.y!==G.year)){
+    D=G.dochu={y:G.year,by:'',oid:null,rid:null,t:-1};
+    const oid=netWorth()>=O.need&&!((G.exile||0)>0)&&!moving()?dochuPick():null;
+    if(oid){D.oid=oid;queueFaceEvent({type:'dochuAsk',cid:oid,turn:G.turn})}
+    else dochuToRival(D);
+    return;
+  }
+  if(!D||D.y!==G.year||D.t>=0||G.month<4||(G.month===4&&G.cycle<2))return;
+  if(!D.by)dochuToRival(D);   // 遣手來過卻沒回話
+  if(!oiranAll().length){D.t=-2;return}
+  if(dochuBad()){const t=NEWS('dc.delayN');pushNews(t);log.push(t);return}
+  if(!D.oid||!npc(D.oid)||npc(D.oid).role!=='oiran'||npc(D.oid).cityId!==G.cityId){D.oid=dochuPick()||pick(oiranAll()).cid}   // 原定的名伶贖身或離開了
+  D.t=G.turn;
+  if(D.by!=='me'){const t=NEWS('dc.rivalN',{r:D.rid?nameOf(D.rid):UT('dc.someone'),n:nameOf(D.oid)});pushNews(t);log.push(t);return}
+  const ct=homeCity(),f=addFame(O.fame,'major');
+  const r=R(D.oid);setAff(r,clamp(r.aff+O.aff,0,100));
+  oiranAll().forEach(n=>{if(n.cid===D.oid)return;const q=G.rel[n.cid];if(q&&q.bond)setAff(q,clamp(q.aff+O.affOther,0,100))});
+  addStress('dochu',-O.relief);
+  {const Q=O.guest,f0=G.turn+rint(Q.first[0],Q.first[1]);D.gt=[];for(let i=0;i<Q.n;i++){const x=f0+i*Q.gap;if(x<=G.turn+Q.win)D.gt.push(x)}D.gs=[]}   // 好色權貴登門的旬（第四百六十七節）
+  let t=NEWS('dc.showN',{f:moveYago(),c:ct.name,n:nameOf(D.oid),b:f});pushNews(t);log.push(t);
+  G.cityHist=G.cityHist||{};(G.cityHist[ct.id]=G.cityHist[ct.id]||[]).push({year:G.year,title:NEWS('dc.histN',{f:moveYago(),n:nameOf(D.oid)})});
+  if(luxTrendOn()&&G.luxTrend.by===D.oid){   // 道中前送過她自家奢侈品：戴著遊行，風潮升到最盛、再延長
+    G.luxTrend.hi=true;G.luxTrend.until+=O.trendExt;
+    t=NEWS('dc.trendN',{n:nameOf(D.oid),g:COMM_MAP[G.luxTrend.name].short});pushNews(t);log.push(t);
+  }
+  const L=cityNpcs(G.cityId,'literati').filter(n=>{const q=G.rel[n.cid];return q&&q.bond&&q.aff<100&&!isEnemy(n.cid)});
+  if(L.length){
+    const k=Math.min(L.length,rint(O.lit[0],O.lit[1])),pk=L.map(n=>[rnd(),n]).sort((a,b)=>a[0]-b[0]).slice(0,k).map(x=>x[1]);
+    pk.forEach(n=>{const q=R(n.cid);setAff(q,clamp(q.aff+O.litAff,0,100))});
+    t=NEWS('dc.litN',{l:pk.map(n=>nameOf(n.cid)).join('、'),a:O.litAff});pushNews(t);log.push(t);
+  }
+}
+{const _k=kenjoTick;kenjoTick=function(log){const r=_k.apply(this,arguments);dochuTick(log);return r}}
+{const _m=moveClearCity;moveClearCity=function(){if(G)G.dochu=null;return _m.apply(this,arguments)}}
+FACE_TITLE.dochuAsk='dc.ask.t';
+FACE_EXT.dochuAsk=()=>{
+  const D=G.dochu;if(!D||D.y!==G.year||D.by||!D.oid)return null;
+  const a=dochuCost(D.oid),ok=G.silver>=a;
+  return {line:TX('dochu.ask',{n:nameOf(D.oid)}),effect:UT('dc.ask.eff',{a:fmt(a)}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="dochuPay"'+(ok?'':' disabled')+'>'+UT('btn.dcPay',{a:fmt(a)})+'</button><button class="pixel-btn btn-sm" data-act="dochuNo">'+UT('btn.dcNo')+'</button></div>'};
+};
+ACT.dochuPay=()=>{
+  const D=G.dochu;if(!D||D.y!==G.year||D.by||!D.oid)return;
+  const a=dochuCost(D.oid);if(G.silver<a){toast(MSG('dc.short',{a:fmt(a)}));return}
+  payPublic('spend.dochu',a);D.by='me';D.cost=a;
+  pushNews(NEWS('dc.payN',{f:moveYago(),a:fmt(a),n:nameOf(D.oid)}));
+  sfx.coin();toast(MSG('dc.paid',{a:fmt(a),n:nameOf(D.oid)}),4200);save();UI.hideInfo();UI.render();
+};
+ACT.dochuNo=()=>{const D=G.dochu;if(!D||D.y!==G.year||D.by)return;dochuToRival(D);toast(MSG('dc.no'),3600);save();UI.hideInfo();UI.render()};
+/** 道中那一旬，主角心聲多半在說道中。 */
+/* ---- 好色權貴登門（第四百六十七節）：你出資的道中之後九旬內，最多三位、約每三旬一位 ----
+ *  只有本地區「沉迷吉原」軟肋的官員（本城三系與本地區遠國奉行所；清官也來，商人不來），五六階優先、再三四階、再一二階。
+ *  官員是偷偷來的，講完就走。沒見過的當場結識。替他安排：照官階三檔付現款，他好感 +15、軟肋證實，到此結束；婉拒沒事、軟肋不證實。
+ *  狀態 G.dochu.gt（登門的旬）、gs（來過的人）、g（這一位）。 */
+const DCG=()=>DCO().guest;
+const dcgPool=()=>weakOffPool('courtesan',(G.dochu&&G.dochu.gs)||[]);
+function dcgCost(n){const C=DCG().cost,b=weakOffBand(n);return b===0?Math.round(rint(C.hi[0],C.hi[1])/50)*50:b===1?C.mid:C.lo}
+function dcgTick(){
+  const D=G.dochu;if(!D||D.y!==G.year||D.by!=='me'||!D.gt||!D.gt.includes(G.turn))return;
+  if((G.exile||0)>0||moving())return;
+  const L=dcgPool();if(!L.length)return;
+  const n=weakOffPick(L),cid=n.cid;
+  D.gs.push(cid);D.g={cid,t:G.turn,cost:dcgCost(n),done:false};
+  weakOffMeet(cid,UT('dc.g.bond'),DCG().introAff);
+  logRel(cid,UT('dc.g.log'));
+  queueFaceEvent({type:'dochuGuest',cid,turn:G.turn});
+}
+/** 陪酒的名伶：遊行那位還在本城花街就是她，否則挑好感最高的一位。 */
+function dcgOiran(){const D=G.dochu,n=D&&D.oid&&npc(D.oid);if(n&&n.role==='oiran'&&n.cityId===G.cityId&&alive(D.oid))return D.oid;const p=dochuPick();return p||null}
+FACE_TITLE.dochuGuest='dc.g.t';
+FACE_EXT.dochuGuest=e=>{
+  const D=G.dochu,g=D&&D.g;if(!g||g.cid!==e.cid||g.t!==e.turn||g.done)return null;
+  const Q=DCG(),o=dcgOiran(),ok=G.silver>=g.cost;
+  return {line:TX('dochu.guest',{n:o?nameOf(o):UT('dc.someone')}),effect:UT('dc.g.eff',{a:fmt(g.cost),b:Q.aff}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="dcgPay"'+(ok?'':' disabled')+'>'+UT('btn.dcgPay',{a:fmt(g.cost)})+'</button><button class="pixel-btn btn-sm" data-act="dcgNo">'+UT('btn.dcgNo')+'</button></div>'};
+};
+ACT.dcgPay=()=>{
+  const D=G.dochu,g=D&&D.g;if(!g||g.done||g.t!==G.turn)return;
+  if(G.silver<g.cost){toast(MSG('dc.g.short',{a:fmt(g.cost)}));return}
+  const Q=DCG(),r=R(g.cid),o=dcgOiran();
+  payPublic('spend.dcGuest',g.cost);g.done=true;
+  setAff(r,clamp(r.aff+Q.aff,0,100));r.verified=true;logRel(g.cid,UT('dc.g.logPay'));
+  pushNews(NEWS('dc.guestN',{f:moveYago(),g:nameOf(g.cid),n:o?nameOf(o):UT('dc.someone'),b:Q.aff}));
+  sfx.coin();toast(MSG('dc.g.paid',{g:nameOf(g.cid),b:Q.aff}),4200);save();UI.hideInfo();UI.render();
+};
+ACT.dcgNo=()=>{const g=G.dochu&&G.dochu.g;if(!g||g.done)return;g.done=true;toast(MSG('dc.g.no',{g:nameOf(g.cid)}),3600);save();UI.hideInfo();UI.render()};
+{const _t=thought;thought=function(){const D=dochuNow();if(D&&D.oid&&chance(0.7))return D.by==='me'?TX('dochu.me',{n:nameOf(D.oid)}):TX('dochu.rival',{r:D.rid?nameOf(D.rid):UT('dc.someone')});return _t.apply(this,arguments)}}
 
 /* ═════ [dline] ═════ */
 /* ======================= 產地直達線（第三百五十九節第一段、第三百六十三節；上線見第三百六十八節） =======================
