@@ -1260,6 +1260,8 @@ const ODDS={
     news:{shop:['invUpkeep.1','thieves.2','holdTheft.1','holdTheft.2','riot.1','riot.2','seize.1','rush.fineNews','urge.fine','komon.judge','inspection.2','dp.stop1','dp.stop2','evalCartel.1','evalCartel.2',
       'kake.fail','kake.fail.banto','cm.fail','so.short','gov.s.fail','gov.w.fail','kura.fail','pt.fail','heika.Fail','urge.kyusaiFail'],
       captain:['bandit.home.sea','smugTick.1','bandit.smugRobbed'],courier:['bandit.home.land'],guard:['rollAmbush.1','rollAmbush.2','rollAmbush.3','ronin.rescue'],ws:['wsex.short']}}
+  ,rating:{name:'員工評價星數（20_sheets.js ratingStars，第四百七十四節）：誤差基數（乘介紹人信任的差距）、雇進來後誤差縮到幾旬就幾乎準確、最少剩幾成誤差',amp:40,learn:36,floor:0.05}
+  ,empBio:{name:'無名冊員工的年紀（35_late_game.js〔staffcard〕）：依職位的雇用年齡範圍',age:{apprentice:[11,13],clerk:[18,26],shopHand:[18,30],banto:[25,36],wsBanto:[25,36],landBanto:[25,38],seaBanto:[25,38],chief:[35,46],captain:[25,40],courier:[18,30],guard:[22,36]}}
   ,jailLong:{name:'店員長期關押（35_late_game.js〔staffjail〕，第四百六十九至四百七十一節）：刑期旬數、第幾旬再判定供出、送過牢飯／沒管他的供出倍數與上限、辭退時的倍數與上限、供出者刑滿請辭機率、牢飯好感、吟味方請託扣的好感與冷卻、黑市贖人價（依罪名，剛關進去時）與最低幾成',
     turns:36,recheck:18,mealMul:0.5,ignMul:2,cap:0.95,fireMul:3,fireCap:0.9,confessQuit:0.8,mealAff:5,
     fav:{meal:{drop:10,cd:3},cut:{drop:20,cd:12},free:{drop:30,cd:12}},ransom:{smug:3000,lesson:3000,arson:5000,assassin:8000},ransomMin:0.2}
@@ -2044,6 +2046,10 @@ LINES.hanabi={
   ask:['東家，七月中旬就是川開了。今年要不要出資放幾發花火？煙火一亮，全城都知道是貴號出的錢。','川開將近，各家大戶都在籌花火的錢。貴號要不要也出一份？煙火一放，街上的人都出門了，買氣也跟著旺。']
 };
 /** 別邸（35_late_game.js〔villa〕）：大番頭建議、設宴開場、貴客的話。 */
+LINES.empBio={
+  apprentice:['{c}近郊佃農家的三男，被送來學做生意。','{c}海邊漁家的孩子，父親出海沒回來，母親託人送來。','{c}一家小雜貨鋪的次子，爹說家裡的店養不起兩個兒子。','{c}的寺子屋先生推薦來的，字寫得比同年的孩子好。','{c}一家染坊學徒的弟弟，哥哥託人說情才進了店。','{c}一帶的孤兒，在寺裡長大，住持替他找了這條出路。','{c}一戶木匠家的孩子，手巧，算盤卻打得慢。','{c}碼頭挑夫的兒子，從小跟著父親在碼頭上跑。'],
+  adult:['跟著東家從小鋪子一路做起的老夥計。','{c}出身，早年在別家問屋做過，鋪子倒了才來投靠。','{c}一位浪人的兒子，不願舞刀弄劍，改行做買賣。','{c}一戶商家的庶子，分不到家產，自己出來闖。']
+};
 LINES.villa={
   guest:['聽說貴號別邸落成了。本官別無所求，只想借貴寶地小酌一杯，酒要好的。','咳，今日不談公事。那座新樓上看月色想必不錯……若有好酒，就更好了。','聞說貴號樓上藏了好酒？本官這張嘴挑剔，一般的可入不了口。','不必張揚，就你我二人，開一罈好的，喝到盡興就走。'],
   ask:['東家，帳上的銀子已經堆過十萬兩了。不如在店頂加蓋一層別邸，紙窗格子，往後招待高官也體面。','十萬兩擺在帳上不會生崽。小的斗膽建議，在店頂加蓋一層樓，請貴客上來飲宴。'],
@@ -2814,6 +2820,34 @@ const UI_TXT={
   'ppl.noteCard':'態度：<span class="tag {a}',
   'ppl.noteCard.2':'<span class="muted">聽聞其人，尚未往來</span>',
   'ppl.noteCard.3':'<b style="color:#b3261e">⏰ 逾期</b>',
+  'rate.why.commerce':'評價看他做生意的本事。',
+  'rate.why.charm':'評價看他待人接物、招呼客人的本事。',
+  'rate.why.crew':'評價看他的膽識，懂不懂生意也算一點。',
+  'rate.why.courage':'評價看他的膽識。',
+  'rate.acc.new':'剛來不久，多半是介紹人的說法，未必準確；他在店裡待得越久，你看得越準。',
+  'rate.acc.old':'在店裡待了一年多，你已經把他看得很清楚。',
+  'emp.wage':'月例 {b} 兩／旬·{c}',
+  'emp.affRate':'<span>好感 {a}／100</span><span class="tiny">評價 {s}</span>',
+  'emp.infoAge':'{a} 歲',
+  'emp.infoBio':'<details open><summary class="small bold">出身</summary><div class="tiny" style="margin-top:2px">{a}</div></details>',
+  'emp.infoLog':'<details open><summary class="small bold">往來實錄（{a}）</summary><div class="tiny">{b}</div></details>',
+  'emp.infoLogNone':'還沒有什麼值得記的事。',
+  'emp.infoNote':'<div class="small bold" style="margin-top:6px">備註</div>',
+  'emp.noteBio':'自幼收養，無名冊記載',
+  'emp.kidTag':'東家的孩子',
+  'emp.noteBioA':'無名冊記載',
+  'emp.kidBio':'東家的孩子，在自家店裡做事。',
+  'el.hire':'進店當{r}',
+  'el.promote':'升為{r}',
+  'el.auditClean':'查帳，帳目清白',
+  'el.auditFound':'查帳查出私吞',
+  'el.auditWrong':'查帳時被冤枉',
+  'el.sevPay':'家裡出事，東家出錢幫忙',
+  'el.sevNo':'家裡出事，東家沒有過問',
+  'el.jail':'下獄（{c}）',
+  'el.out':'出獄回店',
+  'el.freed':'被救了出來',
+  'el.come':'聽說東家開店，從{c}來投奔',
   'ppl.noteCard.4':'<br><b style="color:#b3261e">疑似私吞 {a} 兩</b>',
   'ppl.noteCard.5':'<div class="notice" style="margin-top:5px"><b>任職：{a}</b>　月例 {b} 兩／旬·任職 {c} 旬·評價 {d}{e}',
   'ppl.noteCard.6':'<details class="fold" open><summary>① 出身</summary><div>{a}',
@@ -6814,7 +6848,8 @@ const CHANGELOG=[
     '新增藪入：每年七月上旬，大番頭會提議多發一個月工錢讓大家回家看看。大番頭不在時，由最資深的番頭代理。',
     '店員被抓不再一去不回：走私、放火、行刺被查到的人改判關押一年，關到一半可能撐不住招出你；可以託吟味方打點、減刑、放人，入了黑市也能花錢贖人。',
     '走私設定更新：要派哪位船長出海，先跟他聊聊；好感滿的才肯走私，持唐船割符時誰都肯跑。河岸藏改成看密庫存貨。',
-    '產地直達線可以換人；人不在店裡時不能給零用錢、閒聊。'
+    '產地直達線可以換人；人不在店裡時不能給零用錢、閒聊。',
+    '員工卡重新排版，點頭像就能看人物資料；評價星數照職位看本事，新來的人看不準，相處一年就清楚了。沒有名冊的夥計也有出身與往來紀錄；開店時的老夥計是從各地來投奔的人。'
   ]},
   {date:'2026年12月10日',items:[
     '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
@@ -10188,8 +10223,8 @@ function portraitHtml(cid,px,opt){
 /** 無名冊少年員工：同一員工外貌固定，升職時換上對應衣裝。 */
 function portraitEmp(e,px){
   if(e.cid)return portraitHtml(e.cid,px);
-  const key='edo4|emp|'+e.id+'|'+e.rank;
-  const o={seed:e.id,gender:'m',age:14,role:e.rank,rank:0,st:e.stats,cloth:RANK_LOOK[e.rank]&&RANK_LOOK[e.rank].cloth};
+  const ag=typeof empAge==='function'?empAge(e):14,key='edo4|emp|'+e.id+'|'+e.rank+'|'+Math.floor(ag/4);   // 頭像跟著實際年齡長大（第四百七十四節）
+  const o={seed:e.id,gender:'m',age:ag,role:e.rank,rank:0,st:e.stats,cloth:RANK_LOOK[e.rank]&&RANK_LOOK[e.rank].cloth};
   const size=px||48;
   return '<img class="pt" src="'+(PT_CACHE[key]||(PT_CACHE[key]=ptDraw(o)))+'" width="'+size+'" height="'+size+'" alt="" aria-hidden="true">';
 }
@@ -11742,7 +11777,7 @@ function renderNotes(){
   if(f==='guest')h+='<div>'+[''].concat(GTRADES).map(k=>'<span class="pill '+((UI.s.notesG||'')===k?'on':'')+'" data-act="ngt" data-k="'+k+'">'+(k?NM('gtrade',k):UT('opt.ngt_all'))+'</span>').join('')+'</div>';
   if(overdue)h+=UT('ppl.renderNotes.2');
   const apps=f==='emp'?G.emps.filter(e=>!e.cid&&(!q||e.name.includes(q)||rankName(e.rank).includes(q))):[];
-  const appH=apps.map(e=>'<div class="card emp-card"><div class="row"><div><b>'+esc(e.name)+'</b> <span class="tag red">'+UT('ppl.appH',{a:rankName(e.rank),b:e.wage,c:G.turn-e.since,d:ratingStars(e.stats)})+'</div></div>').join('');
+  const appH=apps.map(e=>empNoteCard(e)).join('');   // 無名冊員工：頭像可點開（35_late_game.js〔staffcard〕）
   h+='<div style="margin-top:4px">'+(noteListHtml(list,f)+appH||'<div class="notice">'+(f==='emp'?UT('ppl.renderNotes.3'):UT('ppl.renderNotes.4'))+'</div>')+'</div></div>';
   $('#view-notes').innerHTML=h;
 }
@@ -11756,7 +11791,7 @@ function noteCard({id,c,n,r},pop){
   const lv=noteLevel(r);
   h+='<div data-act="none">';
   const em=G.emps.find(x=>x.cid===id);
-  if(em)h+=UT('ppl.noteCard.5',{a:rankName(em.rank),b:em.wage,c:G.turn-em.since,d:ratingStars(id),e:em.flag?UT('ppl.noteCard.4',{a:fmt(em.flag)}):''})+'<div class="tiny muted">'+(SPECIAL.includes(em.rank)?SPECIAL_DESC[em.rank]:'')+'</div></div>';
+  if(em)h+=UT('ppl.noteCard.5',{a:rankName(em.rank),b:em.wage,c:G.turn-em.since,d:ratingStars(em),e:em.flag?UT('ppl.noteCard.4',{a:fmt(em.flag)}):''})+'<div class="tiny" style="margin-top:3px">'+rateNote(em)+'</div><div class="tiny muted">'+(SPECIAL.includes(em.rank)?SPECIAL_DESC[em.rank]:'')+'</div></div>';
   h+=UT('ppl.noteCard.6',{a:esc(c.family_summary)})+'</div></details>';
   h+=UT('ppl.noteCard.9',{a:r.log.length,b:r.log.slice().reverse().map(l=>'<div style="margin-top:2px">• '+UT('ppl.noteCard.7',{a:yearStr(l.y),b:l.m,c:CYCLE_NAMES[l.c-1],d:esc(l.t)})+'</div>').join('')||UT('ppl.noteCard.8'),c:promiseLines(id)})+'</div></details>';
   const rumors=rumorsOf(id);
@@ -11803,19 +11838,37 @@ CHG.noteText=el=>{R(el.dataset.cid).note=el.value.slice(0,200);save()};
 document.addEventListener('input',e=>{if(e.target.id==='notes-q'){UI.s.notesQ=e.target.value;const p=e.target.selectionStart;renderNotes();const n=$('#notes-q');n.focus();n.setSelectionRange(p,p)}});
 
 /* ======================= 私宅 ======================= */
-/** 員工評價星數（受介紹人信任影響，不見得準確）。 */
-function ratingStars(src){
-  const st=typeof src==='string'?(CH(src)?CH(src).derived_stats:null):src;
+/** 評價看哪一項本事（第四百七十四節）：工房手代看如才，船長飛腳看膽識為主、商才為輔（約三比一，比照遇險風險），保鏢看膽識，其他看商才。 */
+function rateValue(st,rank){
+  if(rank==='shopHand')return st.diplomacy_charm;
+  if(rank==='guard')return st.audacity_courage;
+  if(rank==='captain'||rank==='courier')return st.audacity_courage*0.75+st.commerce_skill*0.25;
+  return st.commerce_skill;
+}
+/** 員工評價星數（不見得準確）：誤差跟著人固定，大小看介紹人好感；雇進來後隨任職縮小，滿一年幾乎準確。
+ *  src：名冊人物 id、能力表，或店員本身；rank：照哪個職位評（店員預設看自己的職位）。 */
+function ratingStars(src,rank){
+  let st=null,id='',e=null;
+  if(src&&typeof src==='object'&&src.id&&src.rank){e=src;st=statsOfEmp(e);id=e.cid||e.id}
+  else if(typeof src==='string'){st=CH(src)?CH(src).derived_stats:null;id=src;e=(G.emps||[]).find(x=>x.cid===src)||null}
+  else if(src){st=src;id=JSON.stringify(src)}
   if(!st)return '<span class="stars">☆☆☆☆☆</span>';
-  const tf=trustFactor(G.introId?R(G.introId).aff:0);const rd=seeded('rate'+JSON.stringify(st)+G.turn);
-  const v=st.commerce_skill+(rd()-0.5)*2*(40*(1.6-tf));
+  if(e&&!rank)rank=e.rank;
+  const tf=trustFactor(G.introId?R(G.introId).aff:0),O=ODDS.rating;
+  const amp=O.amp*(1.6-tf)*(e?Math.max(O.floor,1-(G.turn-e.since)/O.learn):1);
+  const v=rateValue(st,rank)+(seeded('rate'+id)()-0.5)*2*amp;
   const n=clamp(Math.round(v/20),1,5);return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>';
+}
+/** 人物卡「任職」格裡的評價說明（照職位、照相處多久）。 */
+function rateNote(e){
+  const k=e.rank==='shopHand'?'charm':e.rank==='guard'?'courage':(e.rank==='captain'||e.rank==='courier')?'crew':'commerce';
+  return UT('rate.why.'+k)+UT((G.turn-e.since)>=ODDS.rating.learn?'rate.acc.old':'rate.acc.new');
 }
 /** 私宅畫面：介紹人、員工、物色人才、家族、退隱。 */
 /** 私宅店員卡（工房視窗也用；第四百三十一節）。 */
 function empCardHtml(e){
       if(e.flag&&!e.caught)e.caught=e.flag;                                  // 舊存檔：已查出的私吞改為待處置
-      return '<div class="card '+(e.caught?'warn':'')+'" style="display:flow-root">'+UT('ppl.renderEstate.17',{a:portraitEmp(e,56),b:rankName(e.rank),c:esc(e.name)})+'</b> '+staffTags(e)+(typeof wsStaffTag==='function'?wsStaffTag(e):'')+'<div class="tiny muted">'+UT('ppl.renderEstate.18',{a:e.cid?'':UT('ppl.renderEstate.16'),b:e.wage,c:staffTenure(e),d:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e)+'<div class="row" style="margin-top:3px;justify-content:flex-start;gap:4px;flex-wrap:wrap">'+auditBtns(e)+(e.rank!=='chief'&&!SPECIAL.includes(e.rank)&&!TBANTO.includes(e.rank)&&e.rank!==WSBANTO?'<button class="pixel-btn btn-sm btn-green" data-act="promote" data-id="'+e.id+'">'+UT('btn.promote')+'</button>':'')+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fire" data-id="'+e.id+'">'+UT('btn.fire')+'</button></div></div>';
+      return staffCard(e,{promote:e.rank!=='chief'&&!SPECIAL.includes(e.rank)&&!TBANTO.includes(e.rank)&&e.rank!==WSBANTO,fireAct:'fire'});   // 新版型（35_late_game.js〔staffcard〕，第四百七十四節）
 }
 function renderEstate(){
   const sp=G.family.spouse,kids=G.family.kids;
@@ -12871,7 +12924,7 @@ function applyStartBoost(idx,sysKey){
       addKnown(cid);G.intros.push({cid});G.introId=cid;logRel(cid,UT('duty2.applyStartBoost.2'));
     }
   }
-  if(idx>=2){hireEmp(null,'clerk');hireEmp(null,'apprentice')}
+  if(idx>=2){hireEmp(startPick('clerk'),'clerk');hireEmp(null,'apprentice')}   // 手代從全國名冊隨機挑（35_late_game.js〔staffcard〕）
   if(idx>=3){
     const fn=NAMES.spouse;
     G.family.spouse={name:UT('duty2.applyStartBoost.3',{a:pick(fn)}),kind:'commoner',birthYear:G.year-20};
@@ -12880,14 +12933,12 @@ function applyStartBoost(idx,sysKey){
   }
   if(idx>=4){
     grantSea(homeCity().region_id);
-    const cap=hireEmp(null,'captain');cap.stats=Object.assign(cap.stats,{audacity_courage:Math.max(cap.stats.audacity_courage,60)});
+    const pc=startPick('captain'),cap=hireEmp(pc,'captain');if(!pc)cap.stats=Object.assign(cap.stats,{audacity_courage:Math.max(cap.stats.audacity_courage,60)});
     {const dl=destList('sea',true)[0];if(dl)sendVoyage(cap.id,800,dl.ct.id,'sea',true)}   // 一趟已在途的委託採買（委託金由開局贈與）
   }
   if(idx>=5)setFame(Math.max(G.fame||0,ODDS.fame.tiers[idx>=6?2:1]));   // 第六等級名望三階，第七等級四階（交易許可見 startTrade）
   if(idx>=6){                                      // 大番頭：從城中適任的經營好手裡聘一位
-    const pool=talentPool().filter(n=>suitableEmpRanks(n.cid).includes('chief')&&!introOf(n.cid));
-    const m=pool.sort((a,b)=>CH(b.cid).derived_stats.integrity_loyalty-CH(a.cid).derived_stats.integrity_loyalty)[0];
-    hireEmp(m?m.cid:null,'chief');
+    hireEmp(startPick('chief'),'chief');            // 從全國名冊隨機挑（第四百七十四節）
   }
 }
 
@@ -13129,7 +13180,7 @@ function voyagePanel(){
   const maxB=Math.max(100,Math.min(5000,cash));
   R_.budget=clamp(Math.round((R_.budget||500)/50)*50,100,maxB);
   const cap=caps.find(e=>e.id===R_.capt);
-  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e.cid||statsOfEmp(e))+'</span>').join('')})+'</div>';
+  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e)+'</span>').join('')})+'</div>';
   {const row=x=>'<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="'+(x.blocked?'none':'vDest')+'" data-id="'+x.ct.id+'"'+(x.blocked?' style="opacity:.55"':'')+'><div><b class="small">'+esc(x.ct.name)+'</b> <span class="tag green">'+esc(x.ct.region_name)+'</span>'+(x.blocked?UT('voy.buyoutTag'):'')+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,mode)*100)})+'%</div></div><div style="text-align:right" class="tiny">'+UT('voy.voyagePanel.13',{a:x.blocked?UT('voy.buyoutUnavailable'):x.own.length?UT('voy.voyagePanel.10',{a:esc(x.own.slice(0,2).map(n=>COMM_MAP[n].short.slice(0,5)).join(UT('voy.voyagePanel.9'))),b:x.own.length>2?'…':''})+'</b>':UT('voy.voyagePanel.11'),b:x.oth.length});
    const g1=dl.filter(x=>x.own.length),g2=dl.filter(x=>!x.own.length);
    if(!R_.oth&&g2.some(x=>x.ct.id===R_.dest)){const f=g1.find(x=>!x.blocked);if(f)R_.dest=f.ct.id;else R_.oth=true}   // 選中的目的地在收合的那一區：改選第一個有本業貨的地方；沒有可去的就展開
@@ -13938,7 +13989,7 @@ function dockCrewHtml(){
     if(!cs.length)return h+'<div class="notice tiny">'+none+'</div>'+(rk==='captain'?smugVaultCard():'');
     return h+(rk==='captain'?smugVaultCard():'')+cs.map(e=>{
       const busy=G.ships.some(s=>s.capt===e.id)||(G.smug||[]).some(v=>v.capt===e.id),dl=dlCrewOf(e),out=busy||dl||empAway(e);   // 跑直達線、借出、關押、放假也不在（第四百七十三節）
-      return '<div class="card'+(out?' locked':'')+'" style="display:flow-root">'+UT('loyal.block',{a:portraitEmp(e,56),b:rankName(rk),c:esc(e.name)})+'</b> '+UT('loyal.block.2',{a:busy?'<span class="tag gray">'+away+'</span>':dl?'<span class="tag gray">'+UT('dl.tagCrew')+'</span>':empAway(e)?'':'<span class="tag green">'+home+'</span>',b:e.wage,c:staffTenure(e)})+'</div>'+UT('loyal.block.3',{a:staffTags(e),b:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e,'dock')+'<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">'+auditBtns(e)+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fireDock" data-id="'+e.id+'">'+UT('btn.fireDock')+'</button></div></div>';
+      return staffCard(e,{locked:out,status:busy?'<span class="tag gray">'+away+'</span>':dl?'<span class="tag gray">'+UT('dl.tagCrew')+'</span>':empAway(e)?'':'<span class="tag green">'+home+'</span>',fireAct:'fireDock',fireLabel:UT('btn.fireDock')});   // 跟私宅員工卡同一個版型（第四百七十四節）
     }).join('');
   };
   return block('captain','⚓',UT('loyal.dockCrewHtml'),UT('loyal.dockCrewHtml.2'),UT('loyal.dockCrewHtml.3'))+block('courier','🐎',UT('loyal.dockCrewHtml.4'),UT('loyal.dockCrewHtml.5'),UT('loyal.dockCrewHtml.6'));
@@ -17737,7 +17788,7 @@ SHEETS.enlist=rank=>{
   if(!slotFree(rank))return {title:UT('enl.sheetTitle',{r:rankName(rank)}),html:h+UT('enl.full')};
   h+=enlistList(rank).map(n=>{
     const cid=n.cid,c=CH(cid),a=R(cid).aff;
-    return '<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+'<div class="text-brief muted">'+UT('ppl.recruit.4',{a:esc(c.family_summary.slice(0,36)),b:ratingStars(cid)})+'<br>'+UT('enl.aff',{c:a>=need?'green':'red',a:Math.round(a)})+'</div></div><div style="margin-top:4px"><button class="pixel-btn btn-sm" data-act="enlist" data-cid="'+cid+'" data-rk="'+rank+'">'+UT('btn.enlist',{r:rankName(rank)})+'</button></div></div>';
+    return '<div class="card" style="display:flow-root">'+portraitHtml(cid,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+'<div class="text-brief muted">'+UT('ppl.recruit.4',{a:esc(c.family_summary.slice(0,36)),b:ratingStars(cid,rank)})+'<br>'+UT('enl.aff',{c:a>=need?'green':'red',a:Math.round(a)})+'</div></div><div style="margin-top:4px"><button class="pixel-btn btn-sm" data-act="enlist" data-cid="'+cid+'" data-rk="'+rank+'">'+UT('btn.enlist',{r:rankName(rank)})+'</button></div></div>';
   }).join('')||UT('enl.empty');
   return {title:UT('enl.sheetTitle',{r:rankName(rank)}),html:h};
 };
@@ -26568,6 +26619,81 @@ function smugVaultCard(){
   const items=ks.map(k=>SMUG_BY[k].icon+' '+SMUG_BY[k].name+' × '+contra()[k]).join('　');
   return '<div class="card" style="background:#1f1a24;color:#e8dcc4;border-color:#5b4a70"><div class="row"><div><b>'+UT('smug.vault.t',{q,c:CONTRA_CAP})+'</b><div class="tiny" style="color:#b9a8d0">'+UT('smug.vault.sub',{n})+((G.exile||0)>0?UT('smug.smuggleButton'):'')+'</div>'
     +'<div class="tiny" style="margin-top:2px">'+(items||UT('smug.vault.empty'))+'</div><div class="tiny" style="color:#b9a8d0;margin-top:2px">'+UT('smug.vault.how')+'</div></div><button class="pixel-btn btn-sm btn-gold" data-act="smugOpen">'+UT('btn.smugOpen')+'</button></div></div>';
+}
+
+/* ═════ [staffcard] ═════ */
+'use strict';
+/* ======================= 員工卡新版型、人物資訊、無名冊員工資料、開局夥計（第四百七十四節） =======================
+ *  - 員工卡（私宅、工房、河岸藏共用 staffCard）：職位姓名／狀態標籤／月例與任職／好感數字與評價／按鈕（零用錢在最前）。
+ *  - 頭像可點：名冊人物開人物卡（personInfo），無名冊員工開 empInfo（出身、年紀、任職與評價說明、往來實錄、備註）。
+ *  - 無名冊員工雇進來時補出身一句（LINES.empBio）、出生年（e.age0）、往來實錄（e.log）；頭像照實際年齡畫。
+ *  - 開局的手代、船長、大番頭從全國名冊隨機挑（startPick），搬到本城；真的沒人才生成無名冊。 */
+/** 零用錢按鈕（人不在店裡、這旬給過都灰掉）。 */
+function allowBtn(e){
+  if(empAway(e))return '<button class="pixel-btn btn-sm" disabled>'+UT('btn.away')+'</button>';
+  if(e.allowT===G.turn)return '<button class="pixel-btn btn-sm" disabled>'+UT('btn.allowDone')+'</button>';
+  return '<button class="pixel-btn btn-sm" data-act="allow" data-id="'+e.id+'">'+UT('btn.allow',{c:costBtn('allowance')})+'</button>';
+}
+/** 可點的員工頭像。 */
+const empPortraitBtn=(e,px)=>e.cid?portraitBtn(e.cid,px):'<span class="pt-btn" data-act="empInfo" data-id="'+e.id+'" title="人物資訊">'+portraitEmp(e,px)+'</span>';
+/** 員工卡。opt：status（狀態標籤 html）、locked、promote（顯示升遷）、fireAct、fireLabel。 */
+function staffCard(e,opt){
+  opt=opt||{};
+  return '<div class="card'+(e.caught?' warn':'')+(opt.locked?' locked':'')+'" style="display:flow-root">'+empPortraitBtn(e,56)
+    +'<div><b>【'+rankName(e.rank)+'】'+esc(e.name)+'</b></div>'
+    +'<div style="margin-top:2px">'+(opt.status||'')+staffTags(e)+(typeof wsStaffTag==='function'?wsStaffTag(e):'')+'</div>'
+    +'<div class="tiny muted" style="margin-top:2px">'+UT('emp.wage',{b:e.wage,c:staffTenure(e)})+'</div>'
+    +'<div class="row small" style="clear:both;margin-top:4px">'+UT('emp.affRate',{a:Math.round(empAff(e)),s:ratingStars(e)})+'</div>'
+    +'<div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:3px">'+allowBtn(e)+auditBtns(e)
+    +(opt.promote?'<button class="pixel-btn btn-sm btn-green" data-act="promote" data-id="'+e.id+'">'+UT('btn.promote')+'</button>':'')
+    +reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="'+(opt.fireAct||'fire')+'" data-id="'+e.id+'">'+(opt.fireLabel||UT('btn.fire'))+'</button></div></div>';
+}
+/* ---- 無名冊員工的資料 ---- */
+/** 年紀（名冊人物照名冊；無名冊照出生年）。 */
+function empAge(e){if(e.cid)return ageOf(e.cid);if(e.kidId){const k=(G.family.kids||[]).find(x=>x.id===e.kidId);if(k&&k.birthYear)return G.year-k.birthYear}if(!e.age0)e.age0=G.year-12;return Math.max(10,G.year-e.age0)}
+/** 本局某個城的名字（出身用）。 */
+const bioCity=rd=>{const L=(G.activeIds||[]).map(CITY).filter(Boolean);return L.length?L[Math.floor(rd()*L.length)].name:homeCity().name};
+/** 補出身與年紀（雇進來時一次；舊存檔用到時補）。 */
+function empBioFill(e,start){
+  if(e.cid||e.bio)return;
+  if(e.kidId){e.bio=UT('emp.kidBio');return}
+  const rd=seeded('bio'+e.id),A=ODDS.empBio.age[e.rank]||[18,30],ap=e.rank==='apprentice';
+  if(!e.age0||!ap&&G.year-e.age0<A[0])e.age0=G.year-(A[0]+Math.floor(rd()*(A[1]-A[0]+1)));
+  const L=LINES.empBio[ap?'apprentice':'adult'];
+  e.bio=(start&&!ap?L[0]:L[Math.floor(rd()*L.length)]).replace('{c}',bioCity(rd));
+}
+/** 記一筆往來實錄（名冊人物記在人物紀錄裡）。 */
+function empLog(e,t){if(!e)return;if(e.cid){logRel(e.cid,t);return}(e.log=e.log||[]).push({y:G.year,m:G.month,c:G.cycle,t})}
+{const _h=hireEmp;hireEmp=function(cid,rank){const e=_h.apply(this,arguments);if(e&&!e.cid){if(rank==='apprentice'){const A=ODDS.empBio.age.apprentice;e.age0=G.year-rint(A[0],A[1])}empBioFill(e,G.turn===0);empLog(e,UT('el.hire',{r:rankName(rank)}))}return e}}
+{const _p=promoteEmp;promoteEmp=function(id){const r=_p.apply(this,arguments);if(r&&r.ok){const e=(G.emps||[]).find(x=>x.id===id);if(e&&!e.cid)empLog(e,UT('el.promote',{r:rankName(e.rank)}))}return r}}
+{const _a=auditEmp;auditEmp=function(id){const r=_a.apply(this,arguments);const e=(G.emps||[]).find(x=>x.id===id);if(e&&!e.cid&&r&&r.ok)empLog(e,UT(r.found?'el.auditFound':e.wronged?'el.auditWrong':'el.auditClean'));return r}}
+{const _s=sevResolve;sevResolve=function(pay){const S=G.staffEv,e=S&&!S.done?(G.emps||[]).find(x=>x.id===S.empId):null;const r=_s.apply(this,arguments);if(e&&!e.cid&&G.emps.includes(e))empLog(e,UT(pay?'el.sevPay':'el.sevNo'));return r}}
+{const _j=jailLongStart;jailLongStart=function(e,crime){const r=_j.apply(this,arguments);if(e&&e.jail)empLog(e,UT('el.jail',{c:UT('jl.tag.'+crime)}));return r}}
+{const _j=jailRelease;jailRelease=function(e){const r=_j.apply(this,arguments);empLog(e,UT('el.freed'));return r}}
+/** 人物資訊（無名冊員工）。 */
+function empInfoHtml(e){
+  empBioFill(e);
+  const L=(e.log||[]).slice().reverse().map(l=>'<div style="margin-top:2px">• '+UT('ppl.noteCard.7',{a:yearStr(l.y),b:l.m,c:CYCLE_NAMES[l.c-1],d:esc(l.t)})+'</div>').join('')||UT('emp.infoLogNone');
+  return '<div class="card" style="display:flow-root">'+portraitEmp(e,56)+'<div><b>'+esc(e.name)+'</b> <span class="tag gray">'+rankName(e.rank)+'</span></div><div class="tiny muted">'+UT('emp.infoAge',{a:empAge(e)})+'·'+UT(e.kidId?'emp.kidTag':e.rank0==='apprentice'?'emp.noteBio':'emp.noteBioA')+'</div>'
+    +UT('ppl.noteCard.5',{a:rankName(e.rank),b:e.wage,c:G.turn-e.since,d:ratingStars(e),e:''})+'<div class="tiny" style="margin-top:3px">'+rateNote(e)+'</div></div>'
+    +UT('emp.infoBio',{a:esc(e.bio||'')})+UT('emp.infoLog',{a:(e.log||[]).length,b:L})
+    +UT('emp.infoNote')+'<textarea class="note-in" rows="2" data-chg="empNote" data-id="'+e.id+'">'+esc(e.note||'')+'</textarea></div>';
+}
+ACT.empInfo=el=>{const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(!e)return;UI.pushInfo('👤 '+e.name,empInfoHtml(e));sfx.tap()};
+CHG.empNote=el=>{const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(e){e.note=el.value.slice(0,200);save()}};
+/** 筆記員工分頁裡的無名冊員工。 */
+function empNoteCard(e){
+  empBioFill(e);
+  return '<div class="card" style="display:flow-root">'+empPortraitBtn(e,56)+'<div><b>'+esc(e.name)+'</b> <span class="tag gray">'+rankName(e.rank)+'</span></div><div class="tiny muted">'+esc((e.bio||'').slice(0,36))+'</div><div class="tiny" style="margin-top:2px">'+UT('emp.wage',{b:e.wage,c:staffTenure(e)})+'·評價 '+ratingStars(e)+'</div></div>';
+}
+/* ---- 開局夥計：全國隨機從名冊挑 ---- */
+/** 適任此職、在世、沒被雇、沒有官職、不是介紹人的名冊人物（本局全國）；挑一位搬到本城。找不到回 null（生成無名冊）。 */
+function startPick(rank){
+  const L=Object.values(G.world.npcs).filter(n=>ENLIST_ROLES.includes(n.role)&&alive(n.cid)&&!n.hired&&!n.raided&&!jailed(n)&&!n.pos&&ageOf(n.cid)>=18&&ageOf(n.cid)<=62&&!G.intros.some(i=>i.cid===n.cid)&&suitableEmpRanks(n.cid).includes(rank));
+  if(!L.length)return null;
+  const n=pick(L),from=n.cityId;
+  if(from&&from!==G.cityId){n.cityId=G.cityId;const c=CITY(from);logRel(n.cid,UT('el.come',{c:c?c.name:''}))}
+  return n.cid;
 }
 
 
