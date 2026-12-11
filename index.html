@@ -2917,6 +2917,7 @@ const UI_TXT={
   'ppl.banquetCard.2':'<div class="card"><b>🍶 宴會</b><div class="tiny muted">在私宅設宴，介紹人全數出席（好感 +{a}），另有 {b} 名員工作陪（好感 +{c}）。每旬一次，花 {d}、行動 1 次。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-gold btn-sm" data-act="banquet" {e}',
   'ppl.banquet':'應邀赴宴，好感 +{a}。',
   'ppl.banquet.2':'{a}</b> <span class="tag gray">介紹人</span> <span class="tag green">好感 +{b}',
+  'st.banquetEase':'壓力 −1 級',
   'ppl.banquet.3':'{a}</span> <span class="tag green">好感 +{b}',
   'ppl.banquet.4':'🍶 宴會·{a} 人入席',
   'ppl.recruit':'人才',
@@ -6852,7 +6853,8 @@ const CHANGELOG=[
     '走私設定更新：要派哪位船長出海，先跟他聊聊；好感滿的才肯走私，持唐船割符時誰都肯跑。河岸藏改成看密庫存貨。',
     '產地直達線可以換人；人不在店裡時不能給零用錢、閒聊。',
     '員工卡重新排版，點頭像就能看人物資料；評價星數照職位看本事，新來的人看不準，相處一年就清楚了。沒有名冊的夥計也有出身與往來紀錄；開店時的老夥計是從各地來投奔的人。',
-    '公會長報告設定更新：交情夠的清官與一般官員不收你的禮，聊兩句就請你回去，報告照樣算數；貪官和交情還淺的人照舊要打點。'
+    '公會長報告設定更新：交情夠的清官與一般官員不收你的禮，聊兩句就請你回去，報告照樣算數；貪官和交情還淺的人照舊要打點。',
+    '私宅設宴時，作陪的夥計能鬆一口氣，壓力降一級；出門在外的人不會來赴宴。'
   ]},
   {date:'2026年12月10日',items:[
     '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
@@ -11927,7 +11929,7 @@ ACT.banquet=()=>{
   if(!spendAP())return;
   spend('befriend');G.banquetT=G.turn;
   const intros=G.intros.map(i=>i.cid).filter(cid=>CH(cid)&&alive(cid)&&!isEnemy(cid));
-  const emps=shuffle(G.emps.filter(e=>!intros.includes(e.cid))).slice(0,rint(BANQUET_EMPN[0],BANQUET_EMPN[1]));
+  const emps=shuffle(G.emps.filter(e=>!intros.includes(e.cid)&&!empAway(e))).slice(0,rint(BANQUET_EMPN[0],BANQUET_EMPN[1]));
   playFx('walk',MSG('banquet.fx'),MSG('banquet.fxTitle'),()=>{
     let h='<div class="notice tiny">'+esc(TX('banquet.open'))+'</div>';
     const lines=shuffle(Ls('banquet.intro').slice());   // 介紹人台詞不重複（人多時才循環）
@@ -11937,7 +11939,8 @@ ACT.banquet=()=>{
     });
     emps.forEach(e=>{
       const g=rint(BANQUET_EMP[0],BANQUET_EMP[1]);e.aff=Math.min(100,empAff(e)+g);
-      h+='<div class="card" style="display:flow-root">'+portraitEmp(e,40)+'<b>'+esc(e.name)+'</b> <span class="tag red">'+UT('ppl.banquet.3',{a:esc(rankName(e.rank)),b:g})+'</span><div class="small" style="margin-top:3px">'+esc(TX('banquet.emp.'+e.rank)||TX('banquet.emp.clerk'))+'</div></div>';
+      const eased=stBanquetEase(e);   // 作陪的人壓力降一級（第四百七十六節）
+      h+='<div class="card" style="display:flow-root">'+portraitEmp(e,40)+'<b>'+esc(e.name)+'</b> <span class="tag red">'+UT('ppl.banquet.3',{a:esc(rankName(e.rank)),b:g})+'</span>'+(eased?' <span class="tag green">'+UT('st.banquetEase')+'</span>':'')+'<div class="small" style="margin-top:3px">'+esc(TX('banquet.emp.'+e.rank)||TX('banquet.emp.clerk'))+'</div></div>';
     });
     sfx.gift();UI.showInfo(UT('ppl.banquet.4',{a:intros.length+emps.length}),h);UI.render();
   },1000);
@@ -26424,7 +26427,18 @@ function stCats(e){
   return c;
 }
 /** 壓力等級 1～4（不算壓力的人回 0）。 */
-function stLv(e){if(!G||!stIn(e))return 0;const c=stCats(e);return Math.min(4,stBase(e)+(c.shop?1:0)+(c.role?1:0)+(c.self?1:0))}
+function stLv(e){if(!G||!stIn(e))return 0;const c=stCats(e),b=stBase(e),v=Math.min(4,b+(c.shop?1:0)+(c.role?1:0)+(c.self?1:0));return (e.stEase||0)>G.turn?Math.max(b,v-1):v}
+/** 設宴作陪（第四百七十六節）：壓力降一級，最低回到平常。先清掉一類事件來源（本人→職務→全店）；
+ *  只剩持續條件（年底、遠島、新上任、代理等）時，改為三旬內少算一級（e.stEase）。回傳有沒有降。 */
+function stBanquetEase(e){
+  if(!G||!stIn(e))return false;
+  const lv=stLv(e);if(lv<=stBase(e))return false;
+  const S=e.stS||{},t=G.turn;
+  for(const k of [['self','sev'],['role'],['shop']]){
+    if(k.some(x=>(S[x]||0)>t)){const before=lv;k.forEach(x=>{delete S[x]});if(stLv(e)<before)return true}
+  }
+  e.stEase=t+ST_O().turns;return stLv(e)<lv;
+}
 /** 加成倍數：平常 1 乘 0.8、平常 2 乘 1.2；4 級再減半。不算壓力的人為 1。 */
 function stPerf(e){if(!G||!stIn(e))return 1;const O=ST_O();return O.mul[stBase(e)]*(stLv(e)>=4?O.lv4:1)}
 /** 保鏢算幾個人。 */
