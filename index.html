@@ -1278,7 +1278,7 @@ const ODDS={
   ,shareGate:{name:'市佔關卡（35_late_game.js〔sharegate〕，第四百三十七節）：三道關卡；離關卡多近算到頂；到頂後漲幅再乘幾；市佔超過幾成時漲幅乘幾（上一旬市佔由低到高）；有資格時每旬出現轉單卡的機率；公會長（不論是誰）市佔分數倍數、玩家任公會長的會長份（本城需求的比例，穩定供貨線與相場進貨上限）、任內保底',caps:[0.30,0.40,0.50],zone:0.03,wallMul:0.25,grow:[[0.20,0.5],[0.30,1/3]],cardP:1/6,gm:{mul:1.25,bonus:0.03,floor:0.15}}
   ,charity:{name:'開倉施粥壓打毀（第三百一十六節）：米鹽價超過打毀門檻時，打毀的連續旬數減幾旬、幾旬一次',riotCut:1,cd:3}
   ,shipReturn:{name:'超量出貨退貨：全城最大吸收量（當旬有效需求倍數）、退貨額外折損比例',mult:1.3,loss:0.05}
-  ,highOff:{name:'五六階官員新規（貪官 30 以上心防再加倍且中小額減半；一般官員 60 以上不吃賄賂加好感；清官 30 以上不吃賄賂）',rank:5,greedyAt:30,greedyHpMul:2,greedyLowMul:0.5,plainCap:60,cleanCap:30}
+  ,highOff:{name:'五六階官員新規（貪官 30 以上心防再加倍且中小額減半；一般官員 60 以上不吃賄賂加好感；清官 30 以上不吃賄賂）',rank:5,greedyAt:30,greedyHpMul:2,greedyLowMul:0.5,plainCap:60,cleanCap:30}   /* 公會長報告：清官 ≥cleanCap、一般官員 ≥plainCap 不出價，聊兩句就算報告完（第四百七十五節） */
   ,literati:{name:'文人雅集與遊廓奢侈品風潮：每城人數、賄賂降速門檻與增益、動筆門檻與扣分、偶遇機率（一般／70以上）與增益、吹捧官員好感（一般／清官）、吹捧貨品倍率與旬數與知名度、詆毀同業倍率與旬數、詆毀官員旬數與調走機率與筆禍機率、花魁贈奢侈品好感與風潮旬數與美人繪連動',
     // 第四百五十節：每城 6～7 位（名家 1～2 位，比照四階）；60 以上賄賂只 +1，出遊與花金夜宴有 compP 機率一位同行 +compGain；
     // 放花火、大相撲當旬 1～2 位上門 +eventGain；工房文人題字 +wsGain。請託：好感 100 打贏拜訪後照身分加權抽 reqDraw 種。
@@ -1929,6 +1929,7 @@ const LINES={
     canvassLose:['抱歉，這回我還是投「{o}」。','話是好話，可我已經答應「{o}」了。'],
     reportOpen:['公會長來了。把這期的菓子折送進來吧。這是公務，話沒說完就走，要以失職論處。'],
     reportOk:['嗯，公會的心意本官收到了。回去吧。','很好，公會長辦事妥當。'],
+    reportHold:['公會的事本官知道了。聊兩句就行了，回去吧。','嗯，帳目本官心裡有數。沒別的事就回去吧。','公會長辛苦了。這點事說清楚就好，不必多禮。'],
     reportFail:['話都說不清楚，這事本官只能照規矩辦了。','公會長如此敷衍，本官也只好秉公處理。']
   },
   /* 官府督促（32_works.js〔urge〕） */
@@ -3826,6 +3827,7 @@ const UI_TXT={
   'gm.log.voteAgainst':'公會改選時沒投他',
   'gm.log.canvassWin':'公會改選時登門拉票，說動了他（花 {a} 兩）',
   'gm.log.canvassLose':'公會改選時登門拉票，沒說動他（花 {a} 兩）',
+  'gm.log.reportHold':'向他報告菓子折，大人聽完就請你回去',
   'gm.log.reportOk':'向他報告菓子折（花 {a} 兩）',
   'gm.log.reportFail':'報告菓子折沒能說完（花 {a} 兩）',
   'gm.log.bribe':'公會改選前送來 {a} 兩',
@@ -6849,7 +6851,8 @@ const CHANGELOG=[
     '店員被抓不再一去不回：走私、放火、行刺被查到的人改判關押一年，關到一半可能撐不住招出你；可以託吟味方打點、減刑、放人，入了黑市也能花錢贖人。',
     '走私設定更新：要派哪位船長出海，先跟他聊聊；好感滿的才肯走私，持唐船割符時誰都肯跑。河岸藏改成看密庫存貨。',
     '產地直達線可以換人；人不在店裡時不能給零用錢、閒聊。',
-    '員工卡重新排版，點頭像就能看人物資料；評價星數照職位看本事，新來的人看不準，相處一年就清楚了。沒有名冊的夥計也有出身與往來紀錄；開店時的老夥計是從各地來投奔的人。'
+    '員工卡重新排版，點頭像就能看人物資料；評價星數照職位看本事，新來的人看不準，相處一年就清楚了。沒有名冊的夥計也有出身與往來紀錄；開店時的老夥計是從各地來投奔的人。',
+    '公會長報告設定更新：交情夠的清官與一般官員不收你的禮，聊兩句就請你回去，報告照樣算數；貪官和交情還淺的人照舊要打點。'
   ]},
   {date:'2026年12月10日',items:[
     '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
@@ -16803,10 +16806,27 @@ ACT.gmReport=el=>{
   if(apLeft()<=0){toast(MSG('go.2'));return}
   if(!spendAP())return;
   gmMeet(cid,'gm.bondLabelReport');                 // 報告等同一次拜訪：不認識的也就此結識
+  if(gmReportHoldOk(cid)){gmReportHold(cid);return}  // 清官 ≥30、一般官員 ≥60：聊兩句就算報告完（第四百七十五節）
   battleStart(cid,null);
   BT.mode='report';BT.court=gmReportCourt(cid);BT.mult=1;BT.giftOk=false;BT.open=TX('gm.reportOpen');
   battleShow();
 };
+
+/** 報告不必出價（第四百七十五節）：六階清官好感 ≥30、一般官員好感 ≥60；貪官一律照常出價。 */
+function gmReportHoldOk(cid){const n=npc(cid),ho=highOffKind(n),a=(G.rel[cid]&&G.rel[cid].aff)||0;return ho==='clean'&&a>=ODDS.highOff.cleanCap||ho==='plain'&&a>=ODDS.highOff.plainCap}
+/** 聊兩句就送客：報告算通過，不花錢、不加好感、不加風聲；好感 ≥60 且有可請託的事，接著談請託。行動值在 ACT.gmReport 已扣。 */
+function gmReportHold(cid){
+  const D=G.gmDue,k=gmReportCourt(cid),P=gmParts(D);
+  if(!k||!P||!P[k]||P[k].done)return;
+  P[k].done=true;P[k].ok=true;
+  const t0=UT('gm.title.'+k),left=gmPartsLeft(D).length;gmDueSync(D);
+  const nw=NEWS(left?'gm.reportedPart':'gm.reported',{a:fmt(D.amt),t:t0,n:left});pushNews(nw);GM_LOG.push(nw);
+  const r=R(cid);r.lastOk=true;logRel(cid,UT('gm.log.reportHold'));
+  const msg=TX('gm.reportHold');
+  refreshSheet();UI.render();
+  if(r.aff>=FRIEND_AFF&&reqList(cid).length){UI.showInfo(UT('bt.battleEnd.7',{a:nameOf(cid)}),requestHtml(cid,msg,1));return}
+  UI.showInfo(UT('bt.battleShow',{a:nameOf(cid)}),'<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="small">'+esc(msg)+'</div></div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>');
+}
 
 /* ---------- 例會：公會長不能退出協議；散會提醒；大盤頁顯示現任 ---------- */
 {const _c=ACT.cartel;ACT.cartel=function(el){if(gmIsMe()&&el&&el.dataset.s==='none'){toast(MSG('gm.noQuit'));return}return _c.apply(this,arguments)}}
