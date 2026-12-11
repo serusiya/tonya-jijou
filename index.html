@@ -1253,6 +1253,16 @@ const ODDS={
   ,kenjo:{name:'帝都獻上（35_late_game.js〔kenjo〕，第三百一十九、三百三十三節）：觸發的知名度、交滿幾組起每年正月新增珍品產地、交滿幾組可以遷居京畿',fame:150,newOrigin:4,kinki:5}
   ,goyo:{name:'帝都御用品（35_late_game.js〔kenjo〕，第三百三十四節）：最多選幾項、相場進貨上限（本城需求的幾成，再乘番頭加成）',max:2,buy:0.1}
   ,reassign:{name:'改派（27_staff.js〔reassign〕，第三百三十六節）：好感門檻、冷卻旬數、上岸直接當番頭所需年資；能力門檻沿用 enlist.stat',aff:50,cool:9,bantoTenure:24}
+  ,staffStress:{name:'店員壓力（35_late_game.js〔staffstress〕，第四百七十一節）：一次事件持續旬數、新上任／升遷／遷居持續旬數、天生緊繃（平常 2）的主性格、平常 1／2 的加成倍數、4 級時的倍數、保鏢算幾人、4 級每旬出事的機率、出事種類權重（病倒、請辭、偶發事件；好感高低改權重）、放假與病倒旬數、藪入（月、旬、加發幾旬工錢、好感增減）、運輸番頭加基礎運力幾成；各類事件靠新聞鍵登記（全店、船長、飛腳、保鏢、工房）',
+    turns:3,longTurns:12,base2:['timid','suspicious','strict','protective'],mul:{1:0.8,2:1.2},lv4:0.5,guardW:{1:1,2:1.2},
+    incP:0.25,incW:{sickHi:3,sickMid:1,quitLo:2,quitMid:0.5,sev:2},affHi:60,affLo:30,affMid:50,leave:3,
+    yabu:{month:7,cycle:1,wageTurns:3,aff:3,noAff:3},tbCap:0.2,
+    news:{shop:['invUpkeep.1','thieves.2','holdTheft.1','holdTheft.2','riot.1','riot.2','seize.1','rush.fineNews','urge.fine','komon.judge','inspection.2','dp.stop1','dp.stop2','evalCartel.1','evalCartel.2',
+      'kake.fail','kake.fail.banto','cm.fail','so.short','gov.s.fail','gov.w.fail','kura.fail','pt.fail','heika.Fail','urge.kyusaiFail'],
+      captain:['bandit.home.sea','smugTick.1','bandit.smugRobbed'],courier:['bandit.home.land'],guard:['rollAmbush.1','rollAmbush.2','rollAmbush.3','ronin.rescue'],ws:['wsex.short']}}
+  ,jailLong:{name:'店員長期關押（35_late_game.js〔staffjail〕，第四百六十九至四百七十一節）：刑期旬數、第幾旬再判定供出、送過牢飯／沒管他的供出倍數與上限、辭退時的倍數與上限、供出者刑滿請辭機率、牢飯好感、吟味方請託扣的好感與冷卻、黑市贖人價（依罪名，剛關進去時）與最低幾成',
+    turns:36,recheck:18,mealMul:0.5,ignMul:2,cap:0.95,fireMul:3,fireCap:0.9,confessQuit:0.8,mealAff:5,
+    fav:{meal:{drop:10,cd:3},cut:{drop:20,cd:12},free:{drop:30,cd:12}},ransom:{smug:3000,lesson:3000,arson:5000,assassin:8000},ransomMin:0.2}
   ,staffChat:{name:'店員閒聊與零用錢（32_works.js〔staffchat〕）：好感門檻（以下靠零用錢、以上靠閒聊）、好感增幅、貪欲高的門檻、往事最多記幾件、同一件最多提幾次、改講往事的機率',affAt:80,gain:[3,5],greed:70,memMax:6,memUse:2,memP:0.5}
   ,chanceMeet:{name:'拜訪巧遇（29_favors.js〔chancemeet〕）：機率、好感增幅、優先挑同類的機率',p:0.1,gainMin:5,gainMax:10,sameKind:0.7}
   ,escort:{name:'陪同·朋友請你引薦官員（29_favors.js〔escort〕）：機率、冷卻、官員官階上限與好感門檻、朋友與官員好感增減、婉拒與失約扣好感、貪欲門檻、牽連機率與旬數、風聲',p:0.2,cd:12,maxRank:3,offAff:60,friendHi:10,friendLo:5,offHiMin:2,offHiMax:3,offBad:5,offCost:1,decline:10,skip:5,greedy:65,riskP:0.25,riskMin:6,riskMax:18,riskHeat:1}
@@ -2228,7 +2238,13 @@ const UI_TXT={
   'btn.sellAll':'全賣',
   'btn.sellN':'賣 {n}',
   'btn.skim':'偷一筆',
-  'btn.smugGo':'出海（行動 -1）',
+  'btn.smugGo':'走私出海（行動 -1）',
+  'btn.tallyGo2':'唐船割符出海（行動 -1）',
+  'btn.smugAsk':'請他走私',
+  'btn.away':'人不在店裡',
+  'btn.dlSwapC':'換船長',
+  'btn.dlSwapF':'換飛腳',
+  'btn.dlSwapPick':'換他上',
   'btn.smugOpen':'進入',
   'btn.vAdd':'加入出運清單',
   'btn.vGoAll':'全部出發',
@@ -2316,6 +2332,12 @@ const UI_TXT={
   'fav.sellAid.d':'官府沒收的一批貨交給你處理，賣得的錢歸你（需倉位，再請旅商人代售）。',
   'fav.blind':'袖之下',
   'fav.blind.d':'十二旬內官差不上門查貨。',
+  'fav.jailMeal':'牢裡打點',
+  'fav.jailMeal.d':'替關在牢裡的店員送飯打點，讓他好過些，也比較守得住口。',
+  'fav.jailCut':'減刑',
+  'fav.jailCut.d':'關在牢裡的店員刑期減半。',
+  'fav.jailFree':'放人',
+  'fav.jailFree.d':'把關在牢裡的店員放出來。',
   'fav.lessen':'御赦免狀',
   'fav.lessen.d':'下一次被定罪時，刑罰減輕一等。最多持有一張。',
   'fav.hush':'噂差止',
@@ -3011,6 +3033,14 @@ const UI_TXT={
   'smug.doRaid.14':'搜出大宗禁物，罪證確鑿，奉行所判你<b>處刑</b>。',
   'smug.raidCard':'<div class="rp-sec">🚨 奉行所搜查</div><div class="card {a}',
   'smug.smuggleButton':'·⛓️遠島中',
+  'smug.vault.t':'🔒 密庫（{q} / {c}）',
+  'smug.vault.sub':'在途 {n} 艘',
+  'smug.vault.empty':'密庫是空的。',
+  'smug.vault.how':'要派人出海，先跟好感滿格的船長聊聊。',
+  'smug.needCapt':'要派人出海，先跟好感滿格的船長閒聊，再請他走私。持有唐船割符時，跟任何空閒的船長聊過都能派。',
+  'smug.capGone':'這位船長現在走不開。',
+  'smug.who':'這趟由{n}出海。',
+  'smug.whoTally':'這趟由{n}持唐船割符出海；他好感還沒滿，不肯走私。',
   'smug.smuggleButton.2':'<div class="card" style="background:#1f1a24;color:#e8dcc4;border-color:#5b4a70"><div class="row"><div><b>🏴‍☠️ 走私</b><div class="tiny" style="color:#b9a8d0">在途 {a} 艘·密庫 {b} 單位{c}',
   'smug.lv':'無',
   'smug.lv.2':'低',
@@ -3775,6 +3805,7 @@ const UI_TXT={
   'spend.hanabi':'川開花火出資',
   'spend.dochu':'花魁道中出資',
   'spend.dcGuest':'揚屋安排',
+  'spend.yabuiri':'藪入盤纏',
   'spend.villa':'別邸工事',
   'spend.villaFeast':'別邸設宴',
   'spend.villaGuest':'別邸小酌',
@@ -3974,6 +4005,38 @@ const UI_TXT={
   'sev.label.frame':'保釋金',
   'spend.staffEv':'店員急事：{n}',
   'staff.jailed':'<span class="tag red">⛓ 關押中·{a} 旬</span>',
+  'st.tag.1':'<span class="tag green">從容</span>',
+  'st.tag.2':'<span class="tag">平常</span>',
+  'st.tag.3':'<span class="tag gold">忙碌</span>',
+  'st.tag.4':'<span class="tag red">快撐不住</span>',
+  'st.tag.leave':'<span class="tag">放假中·{a} 旬</span>',
+  'st.tag.sick':'<span class="tag red">病倒休養·{a} 旬</span>',
+  'st.tag.owed':'<span class="tag gold">受過恩</span>',
+  'st.tag.acting':'<span class="tag gold">代理大番頭</span>',
+  'st.mood.0':'店裡上下都還從容。',
+  'st.mood.1':'店裡有人忙不過來。',
+  'st.mood.2':'有人快撐不住了，得留意。',
+  'st.mood.3':'店裡上下都累壞了。',
+  'st.away':'人不在店裡。',
+  'st.leaveAsk':'他看起來累壞了。可以讓他放假一個月，回家歇一歇。',
+  'st.leaveChief':'東家不在店裡，這時候大番頭走不開。',
+  'st.leaveActing':'這段期間由{n}代理大番頭。',
+  'btn.stLeave':'讓他放假一個月',
+  'yb.t':'🎎 藪入',
+  'yb.line':'七月了，該讓大家回家看看。照例多發一個月的工錢，讓他們帶點東西回去，東家看如何？',
+  'yb.eff':'加發全店一個月工錢，共 {a} 兩：大家壓力回到平常，好感 +{b}。不發，好感 −{c}。',
+  'btn.ybPay':'照例發（{a} 兩）',
+  'btn.ybNo':'今年不發',
+  'jl.tag.smug':'走私案',
+  'jl.tag.arson':'放火案',
+  'jl.tag.assassin':'殺人案',
+  'jl.tag.lesson':'傷人案',
+  'jl.pickNote':'要幫哪一位？',
+  'jl.pickRow':'{n}（{c}，還要關 {t} 旬）',
+  'bm.ransom.t':'贖人',
+  'bm.ransom.lead':'牢裡的事，這裡也能打點。錢到了，人就出來。',
+  'bm.ransom.row':'{n}（{c}，還要關 {t} 旬）',
+  'btn.bmRansom':'贖他出來（私房錢 {a} 兩）',
   'sev.verified':'經此一事，看清了他的軟肋：{w}。',
   /* —— 災情救濟請託（27_staff.js〔relief〕） —— */
   'fav.reliefSoup':'御救小屋合辦',
@@ -4118,6 +4181,7 @@ const UI_TXT={
   'r4.tally.cost':'需私房錢 {a} 兩·船長 {n}',
   'r4.tally.nobody':'沒有空閒的人',
   'r4.tally.out':'📜 割符船還在海上，回來之前不能再派。',
+  'r4.tally.note2':'📜 唐船割符：借給官方出差，私房錢照付，風聲不增加，入港不會被扣。割符船回來就用掉。',
   'btn.tallyGo':'持割符出海',
   'rt.outSubOut':'送 {g} × {q} 到【{c}】交差·回程委託金 {b} 兩',
   'spend.unload':'國中物卸留：{n}',
@@ -4967,6 +5031,11 @@ const UI_TXT={
   'dl.route':'【{c}】{v}→ 本店，經【{p}】上岸',
   'dl.via':'陸路到【{p}】出海 ',
   'dl.crew':'船長 {a}·飛腳 {b}',
+  'dl.tagCrew':'跑直達線',
+  'dl.swapLead':'讓誰去替{n}？換下來的人回店裡歇著。',
+  'dl.swapCou':'膽識 ',
+  'dl.swapNone':'沒有空閒的人能換。',
+  'dl.swapDone':'{o}回店裡歇著，換{n}去跑直達線。',
   'dl.wait':'還要 {n} 旬開始送貨',
   'dl.left':'一年期還剩 {n} 旬',
   'dl.last':'上一趟：{w}，付了 {a} 兩',
@@ -5073,6 +5142,7 @@ const UI_TXT={
   'av.st.out':'在途中，還要 {n} 旬',
   'av.st.home':'在店裡待發',
   'av.why.jail':'人在牢裡',
+  'av.why.leave':'放假回家了',
   'av.why.away':'人受了傷或借給了別人',
   'av.why.noOwn':'【{c}】已不出產本業貨'
 };
@@ -5614,7 +5684,8 @@ const MSG_TXT={
   'encGive.2':'「{cid}」感激不盡，交情更深了。（好感 +10）',
   /* —— smugGo —— */
   'smugGo.1':'⛓️ 遠島中，無法出海。',
-  'smugGo.3':'沒有好感滿格的空閒船長。',
+  'smugGo.3':'這位船長不肯走私，或現在走不開。',
+  'smugGo.3t':'這位船長現在走不開。',
   'smugGo.4':'密庫放不下這麼多。',
   'smugGo.5':'私房錢不足，需 {cost} 兩（可按上方「＋」補充）。',
   'smugGo.ap':'本旬行動次數已用完，下旬再出海吧。',
@@ -5830,6 +5901,17 @@ const MSG_TXT={
   'loyal.chiefBook.5':'「{a}」把帳做平了，{b} +{c} 兩。（好感 -{d}）',
   /* —— 店員偶發事件（27_staff.js〔staffevents〕） —— */
   'sev.short':'現款不夠。',
+  'st.leaveGo':'{n}收拾行李回家了，一個月後回來。',
+  'st.leaveNo':'現在不能讓他走。',
+  'yb.paid':'照例發了藪入的盤纏，店裡一片歡喜。',
+  'yb.no':'今年不發藪入的盤纏，大家嘴上不說，臉色不太好看。',
+  'yb.short':'現款不夠，發不出這筆錢。',
+  'jl.none':'牢裡已經沒有你的人了。',
+  'jl.meal':'牢裡打點好了，{n}在裡頭好過些（好感 +{a}）。',
+  'jl.cut':'{n}的刑期減半，還要關 {t} 旬。',
+  'jl.free':'{n}被放了出來。',
+  'jl.ransomShort':'私房錢不夠。',
+  'jl.ransomDone':'錢送到了。{n}當晚就被放了出來。',
   'stress.shake':'手一抖，從 {a} 滑到了 {b}。可以用加減鈕修正。',
   'trip.fx.temple':'前往城外的古寺……',
   'trip.fxSub.temple':'寺社參拜',
@@ -6256,6 +6338,17 @@ const NEWS_TXT={
   /* —— raidTick —— */
   /* —— exileTick —— */
   "exileTick.1":"⛓️【遠島】主人在島上，由大番頭「{name}」代理一切商務。",
+  "exileTick.half":"⛓️【遠島】主人在島上，「{name}」勉強撐著店裡，仍短了 {loss} 兩。",
+  "st.near":"😫【店員】{k}{n}快撐不住了。",
+  "st.sick":"🤒【店員】{k}{n}累倒了，回家休養一個月。",
+  "st.quitLetter":"🚪【店員】{k}{n}撐不下去，留了封信走了。",
+  "st.back":"🏠【店員】{k}{n}休完假回來了，精神好多了。",
+  "jl.start":"⛓️【下獄】{k}{n}被判關押一年。",
+  "jl.recheckNo":"⛓️【牢中】{k}{n}關了半年，還是沒鬆口。",
+  "jl.recheckYes":"🗣️【牢中】{k}{n}關了半年撐不住，招出了你！",
+  "jl.fireConfess":"🗣️【牢中】被辭退的{k}{n}心寒，招出了你！",
+  "jl.out":"🏠【出獄】{k}{n}刑滿回到店裡。",
+  "jl.outQuit":"🚪【出獄】{k}{n}刑滿出來，沒有回店。",
   "exileTick.2":"⛓️【遠島】主人不在、無人坐鎮，商號亂成一團，損失 {loss} 兩。",
   "exileTick.3":"🌅【赦免】遠島期滿，你回到了商號。",
   /* —— doRaid —— */
@@ -6393,6 +6486,7 @@ const NEWS_TXT={
   "of.trip.cancel":"🧳【作客】與「{m}」的約只好作罷，路費退回。",
   "of.trip.back":"🧳【作客】你從【{c}】回來了。",
   "of.trip.chief":"🧳【作客】主人不在，大番頭「{n}」代為主事。",
+  "of.trip.half":"🧳【作客】主人不在，「{n}」勉強主事，還是短了 {a} 兩。",
   "of.trip.loss":"🧳【作客】店裡沒有大番頭主事，這一旬帳上短少 {a} 兩。",
   "cm.line":"注文交貨{g} × {q}：送到 {got}{lost}，「{m}」付了 {a} 兩。",
   "cm.fail":"📜【注文】答應「{m}」的「{g}」沒能如期送去，他好感 -{a}。",
@@ -6661,11 +6755,11 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_HIDE：旬報「本旬大事」不重列（另有卡片或來訪視窗）。NEWS_MOVE：旬報優先列出的人事異動。
  *  NEWS_SEA／NEWS_LAND：忘年會上優先由船長／飛腳開口的話題。 */
 const NEWS_CAT={
-  firm:["hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
+  firm:["hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","kj.openN","kj.giveN","kj.m5N","kj.m8N","bk.open","bk.heir","dp.big","dp.gou","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","st.quitLetter","jl.out","jl.outQuit","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
   market:["kinai.prod","sg.open.heir","sg.open.famous","sg.open.frame","sg.open.suppress","sg.open.assassin","sg.open.kessho","sg.open.kesshoTop","sg.open.qgm","sg.open.qmty","sg.open.qbig","sg.open.qkyo","kj.newProd","bk.dapan","dp.knock","dp.knockOk","dp.knockEnd","dp.nudge","dp.fail","dp.calm","dp.settleN","dp.kogiN","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["fast.start","fast.end","sake.banStart","sake.banEnd","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
-  trouble:["dp.stop1","dp.stop2","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
+  trouble:["dp.stop1","dp.stop2","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
@@ -6715,6 +6809,13 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月11日',items:[
+    '新增店員壓力：店裡出事、船出事、新來乍到，夥計都會累；累過頭的人做事打折、容易出事，甚至病倒或留書走人。閒聊時可以讓撐不住的人放假一個月；天生緊繃的人做事更好，也更需要照顧。',
+    '新增藪入：每年七月上旬，大番頭會提議多發一個月工錢讓大家回家看看。大番頭不在時，由最資深的番頭代理。',
+    '店員被抓不再一去不回：走私、放火、行刺被查到的人改判關押一年，關到一半可能撐不住招出你；可以託吟味方打點、減刑、放人，入了黑市也能花錢贖人。',
+    '走私設定更新：要派哪位船長出海，先跟他聊聊；好感滿的才肯走私，持唐船割符時誰都肯跑。河岸藏改成看密庫存貨。',
+    '產地直達線可以換人；人不在店裡時不能給零用錢、閒聊。'
+  ]},
   {date:'2026年12月10日',items:[
     '拜訪設定更新：交情很深的商人話好說，一開場就鬆了一半；對方說謊時偶爾會露出破綻，看穿了只要別照他說的給，就算說中心思。',
     '畫面調整：大店屋敷的仲買人與闇商人併到「其他」一頁。',
@@ -8151,7 +8252,7 @@ function capOf(name,mode){const m=typeof mtyCapMul==='function'?mtyCapMul(mode):
 /** 運輸許可：海運需該地區的進港泊位許可、陸路需本地區的關所通行手形（遠國奉行所核發）。 */
 const permitOf=(mode,ct)=>mode==='sea'?(ct?seaPermitFor(ct):anySea()):landPermit();
 /** 船長/飛腳的膽識與商才換算成遇險率倍數（0.7～1.3）。 */
-function crewRiskMult(e){const C_=ODDS.crewRisk,s=e?statsOfEmp(e):null;return s?clamp(C_.base-s.audacity_courage*C_.perCourage-(s.commerce_skill-50)/C_.commerceDiv,C_.min,C_.max):C_.max}
+function crewRiskMult(e){const C_=ODDS.crewRisk,s=e?statsOfEmp(e):null;if(!s)return C_.max;const m=clamp(C_.base-s.audacity_courage*C_.perCourage-(s.commerce_skill-50)/C_.commerceDiv,C_.min,C_.max);return clamp(C_.max-(C_.max-m)*stPerf(e),C_.min,C_.max)}   // 能力壓低的風險照性格與壓力倍數（第四百七十一節）
 /** 每旬推進委託採買：歸來時結算（21_trade.js〔voyage〕 的 resolveVoyage）。 */
 function shipsTick(log){
   const done=[];
@@ -8670,7 +8771,7 @@ const empRole=cid=>{const e=G.emps.find(x=>x.cid===cid);return e?e.rank:null};
 /** 船長/飛腳總人數。 */
 const crewCount=mode=>G.emps.filter(e=>e.rank===CREW_RANK[mode]).length;
 /** 目前在途貨運佔用的船長/飛腳數。 */
-const crewBusy=mode=>G.ships.filter(s=>s.mode===mode).length+G.emps.filter(e=>e.rank===CREW_RANK[mode]&&empLent(e)).length;
+const crewBusy=mode=>G.ships.filter(s=>s.mode===mode).length+G.emps.filter(e=>e.rank===CREW_RANK[mode]&&(empLent(e)||dlCrewOf(e))).length;   // 跑直達線的也不空閒
 /** 少年員工名字候選（00_names.js）。 */
 const KID_NAMES=NAMES.kidEmp;
 /** 為無名冊的少年員工生成隱藏數值。 */
@@ -12419,9 +12520,9 @@ function smugTick(log){
       const loyal=cap?statsOfEmp(cap).integrity_loyalty:50;
       if(chance(confessP(loyal))){
         const t2=NEWS('smugTick.3',{captName:v.captName});pushNews(t2);log.push(t2);
-        G.emps=G.emps.filter(e=>e.id!==v.capt);doRaid('testimony',log);
+        if(cap)jailLongStart(cap,'smug',true,log);doRaid('testimony',log);   // 供出也一樣下獄一年（35_late_game.js〔staffjail〕）
       }else{
-        G.emps=G.emps.filter(e=>e.id!==v.capt);
+        if(cap)jailLongStart(cap,'smug',false,log);
         const t2=NEWS('smugTick.4',{captName:v.captName});pushNews(t2);log.push(t2);
       }
       return;
@@ -12443,8 +12544,9 @@ function raidTick(log){
 /** 遠島中每旬結算：有大番頭代理則無事，否則商號亂成一團。 */
 function exileTick(log){
   if((G.exile||0)<=0)return;
-  const boss=G.emps.find(e=>e.rank==='chief');
-  if(boss){log.push(NEWS('exileTick.1',{name:boss.name}))}
+  const C=chiefNow(),half=C&&(C.acting||stLv(C.e)>=4);   // 代理或快撐不住：只擋得住一半（第四百七十一節）
+  if(C&&!half){log.push(NEWS('exileTick.1',{name:C.e.name}))}
+  else if(C){const loss=Math.round(Math.max(0,G.silver)*0.01);G.silver-=loss;log.push(NEWS('exileTick.half',{name:C.e.name,loss:fmt(loss)}))}
   else{const loss=Math.round(Math.max(0,G.silver)*0.02);G.silver-=loss;log.push(NEWS('exileTick.2',{loss:fmt(loss)}))}
   if(G.exile===1)log.push(NEWS('exileTick.3'));
 }
@@ -12513,19 +12615,26 @@ const smugSel=()=>{const s=UI.s.smug||(UI.s.smug={dest:'nagasaki',k:'wine',qty:2
 SHEETS.smuggle=()=>{
   const S=smugSel(),d=SMUG_DEST[S.dest],it=SMUG_BY[S.k];
   const hv=G.heat||0,lv=hv<=0?UT('smug.lv'):hv<3?UT('smug.lv.2'):hv<6?UT('smug.lv.3'):UT('smug.lv.4');   // 官場風聲（入港被扣、判刑輕重、私梟供出都看它）
-  const free=idleCaptains('sea').length,cap=smugCaptain();
+  const free=idleCaptains('sea').length,cap=smugChosen(),sworn=!!(cap&&empAff(cap)>=100),tal=!!(G.tally&&!G.tally.out);   // 這趟派誰：從船長閒聊點進來的那位（第四百七十三節）
   let h=banditNotice('sea')+UT('smug.h',{a:Math.round(G.gold),b:Math.max(0,free),c:hv>=6?'#b3261e':hv>=3?'#c18a00':'#1e7e34'})+'">'+lv+'</b></div></div>';
   h+=UT('smug.smuggle');
+  if(!cap||!(sworn||tal)){                          // 從河岸藏「密庫」進來，或那位船長走不開：只看在途與密庫
+    h+='<div class="notice tiny">'+UT(UI.s.smugCapt?'smug.capGone':'smug.needCapt')+'</div>';
+    if(G.tally&&G.tally.out)h+='<div class="card"><div class="tiny">'+UT('r4.tally.out')+'</div></div>';
+  }else{
+  h+='<div class="notice tiny">'+UT(sworn?'smug.who':'smug.whoTally',{n:esc(cap.name)})+'</div>';
   // 下單
   h+=UT('smug.smuggle.2');
   h+=UT('smug.smuggle.4',{a:Object.keys(SMUG_DEST).map(k=>'<option value="'+k+'" '+(k===S.dest?'selected':'')+'>'+UT('smug.smuggle.3',{a:SMUG_DEST[k].name,b:SMUG_DEST[k].d})).join('')})+'</select></div>';
   h+=UT('smug.smuggle.5',{a:d.items.map(k=>'<option value="'+k+'" '+(k===S.k?'selected':'')+'>'+SMUG_BY[k].icon+' '+SMUG_BY[k].name+'</option>').join('')})+'</select></div>';
   h+=UT('smug.smuggle.6',{a:SMUG_CAP,q:S.qty})+stepRow('<input id="smug-q" type="range" min="1" max="'+SMUG_CAP+'" value="'+S.qty+'" step="1" data-chg="smugQty" data-lbl="smug-q-v">','smug-q',S.qty<=1,S.qty>=SMUG_CAP);
   const cost=Math.round(it.cost*d.mult*S.qty);
-  h+=UT('smug.smuggle.7',{a:cost,b:Math.round(smugPrice(S.k,S.qty)*S.qty),c:apLeft()<=0?'disabled':''})+'>'+UT('btn.smugGo')+'</button></div>';
-  if(!cap)h+=UT('smug.smuggle.8');
+  h+=UT('smug.smuggle.7',{a:cost,b:Math.round(smugPrice(S.k,S.qty)*S.qty),c:apLeft()<=0||!sworn?'disabled':''})+'>'+UT('btn.smugGo')+'</button>'
+    +(tal?'<button class="pixel-btn btn-sm" data-act="tallyGo"'+(apLeft()<=0?' disabled':'')+'>'+UT('btn.tallyGo2')+'</button>':'')+'</div>';   // 唐船割符出海放在走私出海旁邊（28_relations.js〔regfavor4〕）
+  if(tal)h+='<div class="tiny muted" style="margin-top:3px">'+UT('r4.tally.note2')+'</div>';
+  if(G.tally&&G.tally.out)h+='<div class="tiny muted" style="margin-top:3px">'+UT('r4.tally.out')+'</div>';
   h+='</div>';
-  h+=tallyCard();                                   // 唐船割符（28_relations.js〔regfavor4〕）
+  }
   // 在途
   if(smugList().length)h+=UT('smug.smuggle.10',{a:smugList().map(v=>'<div class="card"><div class="row"><b class="small">'+UT('smug.smuggle.9',{a:SMUG_BY[v.k].icon,b:SMUG_BY[v.k].name,c:v.qty,d:v.eta,e:SMUG_DEST[v.dest].name,f:esc(v.captName)})+'</div></div>').join('')});
   // 密庫
@@ -12547,7 +12656,7 @@ ACT.smugGo=()=>{
   if((G.exile||0)>0){toast(MSG('smugGo.1'));return}
   const S=smugSel(),d=SMUG_DEST[S.dest],it=SMUG_BY[S.k];
   if(banditBlocks('sea')){toast(UT('bandit.notice.sea',{n:banditLeft()}),4200);return}
-  const cap=smugCaptain();if(!cap){toast(MSG('smugGo.3'));return}
+  const cap=smugChosen();if(!cap||empAff(cap)<100){toast(MSG('smugGo.3'));return}
   if(contraQty()+S.qty>CONTRA_CAP){toast(MSG('smugGo.4'));return}
   const cost=Math.round(it.cost*d.mult*S.qty);
   if(G.gold<cost){toast(MSG('smugGo.5',{cost}));return}
@@ -12577,11 +12686,11 @@ const avgSt=(rk,k)=>{const l=empsOf(rk);return l.length?l.reduce((a,e)=>a+statsO
 /** 經營好手臨時打工（請託）：開口那一旬的結算裡，以他的商才算三名番頭的加成（進貨上限、進貨價；不算手代，第三百六十五節）；回傳商才，不在打工中回傳 null。 */
 const tempHelp=()=>G.tempHelp&&G.tempHelp.turn===G.turn?G.tempHelp.cs:null;
 /** 手代：出貨加成（最多 +4%）。 */
-function tellerBonus(){return Math.min(0.04,empsOf('clerk').reduce((a,e)=>a+0.005+0.01*statsOfEmp(e).commerce_skill/100,0))}
+function tellerBonus(){return Math.min(0.04,empsOf('clerk').reduce((a,e)=>a+(0.005+0.01*statsOfEmp(e).commerce_skill/100)*stPerf(e),0))}   // 性格與壓力倍數（第四百七十一節，〔staffstress〕）
 /** 番頭（含大番頭）：大盤進貨價折扣（最多 4%，算法同手代的出貨加成）；臨時打工算三名番頭（第三百六十五節）。 */
-function bantoBonus(noHelp){const t=noHelp?null:tempHelp();return Math.min(0.04,empsOf('banto').concat(empsOf('chief')).reduce((a,e)=>a+0.005+0.01*statsOfEmp(e).commerce_skill/100,0)+(t===null?0:3*(0.005+0.01*t/100)))}
+function bantoBonus(noHelp){const t=noHelp?null:tempHelp();return Math.min(0.04,empsOf('banto').concat(empsOf('chief')).reduce((a,e)=>a+(0.005+0.01*statsOfEmp(e).commerce_skill/100)*stPerf(e),0)+(t===null?0:3*(0.005+0.01*t/100)))}
 /** 大盤進貨上限倍數（乘在「需求×市佔率＋參加協議者的協議配額」上）：基本 0.8，每名番頭依商才加成；大番頭也算一名番頭。 */
-const buyLimitMult=()=>{const t=tempHelp();return ODDS.buyLimit.mult+empsOf('banto').concat(empsOf('chief')).reduce((a,e)=>a+ODDS.buyLimit.perBantou*(0.6+0.8*statsOfEmp(e).commerce_skill/100),0)+(t===null?0:3*ODDS.buyLimit.perBantou*(0.6+0.8*t/100))};   // 臨時打工算三名番頭
+const buyLimitMult=()=>{const t=tempHelp();return ODDS.buyLimit.mult+empsOf('banto').concat(empsOf('chief')).reduce((a,e)=>a+ODDS.buyLimit.perBantou*(0.6+0.8*statsOfEmp(e).commerce_skill/100)*stPerf(e),0)+(t===null?0:3*ODDS.buyLimit.perBantou*(0.6+0.8*t/100))};   // 臨時打工算三名番頭
 /** 手代：穩定供貨線折減。 */
 const supplyCut=()=>1-Math.min(0.2,0.05*nEmp('clerk'));   // 臨時打工不算手代，不動穩定供貨線（第三百六十五節）
 /** 手代第 5 名起照料庫存：每多一名，持有成本（損耗與倉儲保險）減 5%，最多減 30%。回傳乘數。
@@ -12598,11 +12707,11 @@ function tempHelpNote(){
 /** 大番頭：壓低其他店員私吞的係數。 */
 function guardF(e){
   if(e.rank==='chief')return 1;
-  const b=empsOf('chief')[0];if(!b)return 1;
-  return 1-Math.min(0.5,0.2+0.3*statsOfEmp(b).commerce_skill/100);
+  const C=chiefNow(e);if(!C)return 1;               // 大番頭不在時由最資深的番頭代理，效果減半（第四百七十一節）
+  return 1-Math.min(0.5,0.2+0.3*statsOfEmp(C.e).commerce_skill/100)*chiefPerf(C);
 }
 /* ---------- 保鏢＝用心棒：平時巡守（降火災／盜賊／山賊風險），出門時護身 ---------- */
-const guardCount=()=>nEmp('guard');
+const guardCount=()=>empsOf('guard').reduce((a,e)=>a+stGuardW(e),0);   // 4 級的保鏢算半個人、平常 2 的算 1.2 個（第四百七十一節）
 /* ---------- 丁稚代跑 ---------- */
 var ERR_ACTIVE=false,ERR_REQ=false;
 const errandLeft=()=>Math.max(0,nEmp('apprentice')-(G.errandUsed||0));
@@ -12646,9 +12755,9 @@ function chiefUneasy(log){
 function chiefRoot(e){return !!e&&(e.origin==='tea'||(e.rank0!==undefined?e.rank0==='apprentice':(!e.cid&&!!e.homegrown)))}
 /** 意外之財：當前現款的 1～10%。 */
 function chiefWindfall(log){
-  const C=ODDS.chief,amt=Math.round(Math.max(0,G.silver)*(C.windfallMin+rnd()*(C.windfallMax-C.windfallMin)));
+  const C=ODDS.chief,b=empsOf('chief')[0];if(!b)return;
+  const amt=Math.round(Math.max(0,G.silver)*(C.windfallMin+rnd()*(C.windfallMax-C.windfallMin))*stPerf(b));   // 性格與壓力倍數（第四百七十一節）
   if(amt<=0)return;
-  const b=empsOf('chief')[0];if(!b)return;
   queueHomeEvent({type:'windfall',empId:b.id,amt});   // 回府時才回報、入帳（27_staff.js〔homeevt〕）；沒輪到就沒有這筆錢
 }
 /** 自動問候：挑 1～3 位已結識、好感未滿 60 的人登門閒話，好感 +5～10（不送禮、不花錢，交情較淺者優先）；另有機率結識城中新朋友。 */
@@ -13567,7 +13676,7 @@ function autoVoyTick(log){
       if(avOut(a.capt))return;                          // 還在路上：回來後下一旬再走
       const e=G.emps.find(x=>x.id===a.capt),ct=CITY(a.dest),v={i:icon,n:e?e.name:'',c:ct?ct.name:'',b:fmt(a.budget)};
       if(!e||!ct)return;
-      if(jailedEmp(e)){say('av.skip',Object.assign(v,{w:UT('av.why.jail')}),true);return}
+      if(jailedEmp(e)){say('av.skip',Object.assign(v,{w:UT(e.jailUntil>G.turn?'av.why.jail':'av.why.leave')}),true);return}
       if(empLent(e)){say('av.skip',Object.assign(v,{w:UT('av.why.away')}),true);return}
       if(buyoutDepartureBlocked(ct)){say('av.wait',v);return}   // 已知正逢大口買付：留在店裡，這段期間過了再走
       const dl=destList(mode,true).find(x=>x.ct.id===a.dest);
@@ -13826,10 +13935,10 @@ function dockCrewHtml(){
   const block=(rk,icon,away,home,none)=>{
     const cs=G.emps.filter(e=>e.rank===rk);
     let h='<div class="small bold" style="margin:8px 0 2px">'+UT('loyal.h.2',{a:icon,b:rankName(rk),c:cs.length,d:slotCap(rk)});
-    if(!cs.length)return h+'<div class="notice tiny">'+none+'</div>'+(rk==='captain'?smuggleButton():'');
-    return h+(rk==='captain'?smuggleButton():'')+cs.map(e=>{
-      const busy=G.ships.some(s=>s.capt===e.id)||(G.smug||[]).some(v=>v.capt===e.id);
-      return '<div class="card'+(busy?' locked':'')+'" style="display:flow-root">'+UT('loyal.block',{a:portraitEmp(e,56),b:rankName(rk),c:esc(e.name)})+'</b> '+UT('loyal.block.2',{a:busy?'<span class="tag gray">'+away+'</span>':'<span class="tag green">'+home+'</span>',b:e.wage,c:staffTenure(e)})+'</div>'+UT('loyal.block.3',{a:staffTags(e),b:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e,'dock')+'<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">'+auditBtns(e)+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fireDock" data-id="'+e.id+'">'+UT('btn.fireDock')+'</button></div></div>';
+    if(!cs.length)return h+'<div class="notice tiny">'+none+'</div>'+(rk==='captain'?smugVaultCard():'');
+    return h+(rk==='captain'?smugVaultCard():'')+cs.map(e=>{
+      const busy=G.ships.some(s=>s.capt===e.id)||(G.smug||[]).some(v=>v.capt===e.id),dl=dlCrewOf(e),out=busy||dl||empAway(e);   // 跑直達線、借出、關押、放假也不在（第四百七十三節）
+      return '<div class="card'+(out?' locked':'')+'" style="display:flow-root">'+UT('loyal.block',{a:portraitEmp(e,56),b:rankName(rk),c:esc(e.name)})+'</b> '+UT('loyal.block.2',{a:busy?'<span class="tag gray">'+away+'</span>':dl?'<span class="tag gray">'+UT('dl.tagCrew')+'</span>':empAway(e)?'':'<span class="tag green">'+home+'</span>',b:e.wage,c:staffTenure(e)})+'</div>'+UT('loyal.block.3',{a:staffTags(e),b:ratingStars(e.cid||statsOfEmp(e))})+'</div></div>'+empAffHtml(e,'dock')+'<div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap">'+auditBtns(e)+reBtn(e)+staffChatBtn(e)+'<button class="pixel-btn btn-sm" data-act="fireDock" data-id="'+e.id+'">'+UT('btn.fireDock')+'</button></div></div>';
     }).join('');
   };
   return block('captain','⚓',UT('loyal.dockCrewHtml'),UT('loyal.dockCrewHtml.2'),UT('loyal.dockCrewHtml.3'))+block('courier','🐎',UT('loyal.dockCrewHtml.4'),UT('loyal.dockCrewHtml.5'),UT('loyal.dockCrewHtml.6'));
@@ -13868,7 +13977,7 @@ ACT.assassinate=el=>{
   if((G.exile||0)>0){toast(MSG('assassinate.1'));return}
   if(!afford('assassin')){toast(shortMsg('assassin'));return}
   if(!spendAP())return;
-  spend('assassin');addStress('dirty',ODDS.stress.dirty);   // 不加風聲（日後由惡德值處理）；虧心事的壓力直接掛在這裡
+  spend('assassin');addStress('dirty',ODDS.stress.dirty);stAdd(e,'self',ST_O().turns);   // 不加風聲（日後由惡德值處理）；虧心事的壓力直接掛在這裡
   const p=assChance(e,n),name=nameOf(cid),rank=assRank(n),log=[];
   playFx('walk',MSG('assassinate.fx'),MSG('assassinate.fxTitle'),()=>{
     if(chance(p)){
@@ -13883,13 +13992,13 @@ ACT.assassinate=el=>{
       let msg=UT('loyal.msg',{a:name});
       if(chance(clamp(ODDS.assInvestigate.base+ODDS.assInvestigate.perHeat*(G.heat||0)+rank*ODDS.assInvestigate.perRank,ODDS.assInvestigate.min,ODDS.assInvestigate.max))){
         const loyal=statsOfEmp(e).integrity_loyalty;
-        G.emps=G.emps.filter(x=>x!==e);loseFame('arrest');
-        if(chance(confessP(loyal))){msg+=MSG('assassinate.2',{name:e.name});doRaid('testimony',log)}
-        else msg+=MSG('assassinate.3',{name:e.name});
+        loseFame('arrest');
+        if(chance(confessP(loyal))){msg+=MSG('assassinate.2',{name:e.name});jailLongStart(e,'assassin',true,log);doRaid('testimony',log)}
+        else{msg+=MSG('assassinate.3',{name:e.name});jailLongStart(e,'assassin',false,log)}   // 下獄一年，可以救（35_late_game.js〔staffjail〕）
       }
       toast(msg,5200);
     }else{
-      G.emps=G.emps.filter(x=>x!==e);evilAdd('assassin',cid,true);
+      empGone(e);evilAdd('assassin',cid,true);
       const r=R(cid);setAff(r,0);r.peak=Math.max(r.peak||0,40);logRel(cid,UT('loyal.assassinate.2'));
       sfx.bad();toast(MSG('assassinate.4',{name:e.name,name2:name}),5200);
     }
@@ -13909,7 +14018,7 @@ ACT.arson=el=>{
   const rv=rivalsHere().filter(n=>alive(n.cid)&&!isBekke(n));if(!rv.length){toast(MSG('arson.noRival'));return}
   if(!afford('arson')){toast(shortMsg('arson'));return}
   if(!spendAP())return;
-  spend('arson');addStress('dirty',ODDS.stress.dirty);
+  spend('arson');addStress('dirty',ODDS.stress.dirty);stAdd(e,'self',ST_O().turns);
   const tg=pick(rv),p=arsonChance(e),name=nameOf(tg.cid),log=[];
   playFx('walk',MSG('arson.fx',{rank:rankName(e.rank)}),MSG('arson.fxTitle'),()=>{
     if(chance(p)){
@@ -13921,13 +14030,13 @@ ACT.arson=el=>{
       const I=ODDS.arsonInvestigate;
       if(chance(clamp(I.base+I.perHeat*(G.heat||0)+I.rank*I.perRank,I.min,I.max))){
         const loyal=statsOfEmp(e).integrity_loyalty;
-        G.emps=G.emps.filter(x=>x!==e);loseFame('arrest');
-        if(chance(confessP(loyal))){msg+=MSG('arson.caught',{rank:rankName(e.rank),name:e.name});doRaid('testimony',log)}
-        else msg+=MSG('arson.silent',{rank:rankName(e.rank),name:e.name});
+        loseFame('arrest');
+        if(chance(confessP(loyal))){msg+=MSG('arson.caught',{rank:rankName(e.rank),name:e.name});jailLongStart(e,'arson',true,log);doRaid('testimony',log)}
+        else{msg+=MSG('arson.silent',{rank:rankName(e.rank),name:e.name});jailLongStart(e,'arson',false,log)}
       }
       toast(msg,5200);
     }else{
-      G.emps=G.emps.filter(x=>x!==e);evilAdd('arson',tg.cid,true);
+      empGone(e);evilAdd('arson',tg.cid,true);
       const r=R(tg.cid);setAff(r,0);r.peak=Math.max(r.peak||0,40);logRel(tg.cid,UT('loyal.arson.2'));
       sfx.bad();toast(MSG('arson.fail',{rank:rankName(e.rank),name:e.name,target:name}),5200);
     }
@@ -16999,7 +17108,7 @@ function skimMul(e){
   return m;
 }
 /** 捲款潛逃機率倍率。 */
-const fleeMul=e=>(e.homegrown?STAFF.homegrown:1)*(e.grudgeUntil>G.turn?STAFF.grudgeFlee:1);
+const fleeMul=e=>(e.homegrown?STAFF.homegrown:1)*(e.grudgeUntil>G.turn?STAFF.grudgeFlee:1)*(e.owed?0.5:1);   // 受過恩（第四百六十九節）
 /** 閒聊聽到私吞流言：標記風聲。回傳流言是否成立（真或被冤枉）。 */
 function rumorOf(x){
   if(x.skim>0||x.caught)return true;
@@ -17010,7 +17119,7 @@ const hasRumor=e=>e.rumorUntil>G.turn;
 /** 員工卡上的標籤（任職年資、自家栽培、前科、被冤枉、有風聲、待處置）。 */
 function staffTags(e){
   const y=Math.floor((G.turn-e.since)/STAFF.year);
-  return (jailedEmp(e)?UT('staff.jailed',{a:e.jailUntil-G.turn}):'')+(e.homegrown?UT('staff.staffTags'):'')+(e.record?UT('staff.staffTags.2'):'')+(e.wronged?UT('staff.staffTags.3'):'')
+  return (e.jailUntil>G.turn?UT('staff.jailed',{a:e.jailUntil-G.turn}):'')+(e.homegrown?UT('staff.staffTags'):'')+(e.record?UT('staff.staffTags.2'):'')+(e.wronged?UT('staff.staffTags.3'):'')
     +(e.caught?UT('staff.staffTags.4',{a:fmt(e.caught)}):hasRumor(e)?UT('staff.staffTags.5'):'');
 }
 const staffTenure=e=>{const n=G.turn-e.since,y=Math.floor(n/STAFF.year);return y>=1?UT('staff.staffTenure',{a:y}):UT('staff.staffTenure.2',{a:n})};
@@ -17024,8 +17133,8 @@ function auditEmp(id){
   const e=G.emps.find(x=>x.id===id);if(!e)return {ok:false,msg:''};
   if(!hasRumor(e))return {ok:false,msg:MSG('audit.noRumor')};
   e.rumorUntil=0;e.audited=G.turn;
-  const boss=G.emps.find(x=>x.rank==='chief'&&x.id!==id);
-  const auditC=boss?statsOfEmp(boss).commerce_skill:45,A=ODDS.auditDetect;
+  const C=chiefNow(e);                                // 大番頭不在時由代理查帳，效果減半（第四百七十一節）
+  const auditC=C&&C.e!==e?45+(statsOfEmp(C.e).commerce_skill-45)*chiefPerf(C):45,A=ODDS.auditDetect;
   const detect=clamp(A.base+auditC/A.commerceDiv,A.base,A.max),s=statsOfEmp(e);
   if(e.skim>0&&chance(detect)){e.caught=Math.max(5,Math.round(e.skim*(0.85+rnd()*0.3)));if(e.cid)logRel(e.cid,UT('staff.auditEmp'));return {ok:true,found:true,msg:MSG('audit.found',{name:e.name,amt:fmt(e.caught)})}}
   if(e.skim>0){e.aff=Math.max(0,empAff(e)-STAFF.doubtAff);e.calmUntil=G.turn+STAFF.year;if(e.cid)logRel(e.cid,UT('staff.auditEmp.2'));return {ok:true,msg:MSG('audit.noProof',{name:e.name,a:STAFF.doubtAff})}}
@@ -17069,8 +17178,8 @@ const SEV_TYPES=['gamble','drunk','ill','wed','poach','frame'];
 /** 事件與軟肋的對應：發生後證實軟肋。 */
 const SEV_WEAK={gamble:['gambling'],drunk:['wine'],ill:['children','henpecked']};
 /** 關押中的店員不做事（職能、出門、護衛都不算他）。 */
-const jailedEmp=e=>!!e&&e.jailUntil>G.turn;
-const sevAway=e=>G.ships.some(s=>s.capt===e.id)||(G.smug||[]).some(v=>v.capt===e.id)||(e.lentUntil||0)>G.turn;
+const jailedEmp=e=>!!e&&(e.jailUntil>G.turn||e.leaveUntil>G.turn);   // 放假、病倒休養中也不在店裡（第四百七十一節）
+const sevAway=e=>G.ships.some(s=>s.capt===e.id)||(G.smug||[]).some(v=>v.capt===e.id)||(e.lentUntil||0)>G.turn||dlCrewOf(e);   // 跑直達線也算不在店裡
 /** 加權抽選。 */
 function sevPick(L,w){const tot=L.reduce((a,x)=>a+w(x),0);if(tot<=0)return null;let r=rnd()*tot;for(const x of L){r-=w(x);if(r<0)return x}return L[L.length-1]}
 /** 某店員各事件的權重（看軟肋與能力）。 */
@@ -17087,8 +17196,9 @@ function sevWeights(e){
 }
 /** 推進一旬時：先把上旬沒選的事件當作不管，再擲本旬的事件。 */
 function staffEventTick(log){
-  if(G.staffEv&&!G.staffEv.done&&G.staffEv.shown){const m=sevResolve(false);if(m){const t=NEWS('sev.auto',{m});pushNews(t);log.push(t)}}   // 見過卻沒選：視為不管；沒輪到：作廢
-  G.staffEv=null;
+  const prev=(G.staffEvs||[]).concat(G.staffEv&&!(G.staffEvs||[]).includes(G.staffEv)?[G.staffEv]:[]);   // 同旬可能有好幾件（壓力 4 級出事，第四百七十一節）
+  prev.forEach(S=>{if(!S.done&&S.shown){G.staffEv=S;const m=sevResolve(false);if(m){const t=NEWS('sev.auto',{m});pushNews(t);log.push(t)}}});   // 見過卻沒選：視為不管；沒輪到：作廢
+  G.staffEv=null;G.staffEvs=[];
   if((G.exile||0)>0||G.ended)return;
   const O=ODDS.staffEvent,t=G.turn;
   let e=G.emps.find(x=>x.relapseAt===t&&!jailedEmp(x)&&!sevAway(x)),type='gamble';   // 賭癮再犯
@@ -17103,11 +17213,12 @@ function staffEventTick(log){
   e.sevT=t;
   const S={empId:e.id,type,cost:rint(O.costMin,O.costMax),turn:t,done:false};
   if(type==='poach'){const L=rivalsHere().filter(n=>!isBekke(n)),r=L.length?pick(L):null;S.rival=r?r.cid:null}
-  G.staffEv=S;queueHomeEvent({type:'staff',empId:e.id});   // 回府時（27_staff.js〔homeevt〕）
+  G.staffEv=S;G.staffEvs.push(S);queueHomeEvent({type:'staff',empId:e.id});   // 回府時（27_staff.js〔homeevt〕）
 }
 /** 人物事件卡的內容（24_visit.js〔face_events〕 呼叫）。 */
 function sevCard(e,name){
-  const S=G.staffEv;if(!S||S.done||S.turn!==e.turn||S.empId!==e.empId)return null;
+  const S=(G.staffEvs||[]).find(x=>!x.done&&x.turn===e.turn&&x.empId===e.empId)||(G.staffEv&&!G.staffEv.done&&G.staffEv.turn===e.turn&&G.staffEv.empId===e.empId?G.staffEv:null);if(!S)return null;
+  G.staffEv=S;S.shown=true;
   const v={n:name,a:fmt(S.cost),r:S.rival?nameOf(S.rival):''};
   return {line:UT('sev.'+S.type,v),effect:UT('sev.'+S.type+'.ask',v),
     buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="sevPay" '+(G.silver<S.cost?'disabled':'')+'>'+UT('btn.sevPay.'+S.type,{c:coinHtml('silver',S.cost)})+'</button><button class="pixel-btn btn-sm" data-act="sevIgnore">'+UT('btn.sevIgnore.'+S.type)+'</button></div>'};
@@ -18378,7 +18489,7 @@ ACT.tallyGo=()=>{
   if((G.exile||0)>0){toast(MSG('smugGo.1'));return}
   const S=smugSel(),d=SMUG_DEST[S.dest],it=SMUG_BY[S.k];
   if(banditBlocks('sea')){toast(UT('bandit.notice.sea',{n:banditLeft()}),4200);return}
-  const cap=tallyCaptain();if(!cap){toast(MSG('sendVoyage.2',{mode:NM('crew','sea')}));return}
+  const cap=smugChosen();if(!cap){toast(MSG('smugGo.3t'));return}   // 派的是閒聊時點進來的那位（第四百七十三節）
   if(contraQty()+S.qty>CONTRA_CAP){toast(MSG('smugGo.4'));return}
   const cost=Math.round(it.cost*d.mult*S.qty);
   if(G.gold<cost){toast(MSG('smugGo.5',{cost}));return}
@@ -20290,7 +20401,7 @@ function kakeTick(log){
   // 番頭異動：轉給空閒的番頭，沒人可接就失約
   kakeList().slice().forEach(c=>{
     const e=(G.emps||[]).find(x=>x.id===c.banto);
-    if(e&&e.rank==='banto'&&!jailedEmp(e))return;
+    if(e&&e.rank==='banto'&&(!jailedEmp(e)||(e.leaveUntil>G.turn&&!(e.jailUntil>G.turn)&&chiefNow()&&!chiefNow().acting)))return;   // 番頭放假：訂單由大番頭代理（第四百七十一節）
     const f=kakeFreeBanto();if(f)c.banto=f.id;else kakeFail(c,log,'banto');
   });
   // 收帳
@@ -20541,7 +20652,7 @@ FACE_EXT.ofBack=(e,name)=>({line:TX('of.back'),effect:UT('of.back.eff',{n:name,g
 /* ---------- 注文 ---------- */
 const chumonList=()=>G.chumon||(G.chumon=[]);
 /** 還能接幾筆：海路看船長人數、陸路看飛腳人數，一人一筆。 */
-const chumonRoom=mode=>(G.emps||[]).filter(e=>e.rank===MODE_RANK[mode]&&!jailedEmp(e)&&!empLent(e)).length-chumonList().filter(o=>o.mode===mode).length;
+const chumonRoom=mode=>(G.emps||[]).filter(e=>e.rank===MODE_RANK[mode]&&!jailedEmp(e)&&!empLent(e)&&!dlCrewOf(e)).length-chumonList().filter(o=>o.mode===mode).length;
 /** 送得到那座城的方式（要有當地許可、也要還有人手）。 */
 function chumonMode(ct){for(const m of ['sea','land']){if(chumonRoom(m)>0&&destList(m).some(x=>x.ct.id===ct.id))return m}return null}
 /** 擲一筆注文（沒有合適的人或貨就回傳 null）。 */
@@ -20664,8 +20775,9 @@ function outTick(log){
     }else{
       if(G.turn===A.start)put(NEWS('of.trip.go',{c:outCity(A.cid).name,m:nameOf(A.cid),t:A.len}));
       G.ap=0;
-      const boss=G.emps.find(e=>e.rank==='chief');
-      if(boss)log.push(NEWS('of.trip.chief',{n:boss.name}));
+      const C=chiefNow(),half=C&&(C.acting||stLv(C.e)>=4);   // 代理或快撐不住：只擋得住一半（第四百七十一節）
+      if(C&&!half)log.push(NEWS('of.trip.chief',{n:C.e.name}));
+      else if(C){const loss=Math.round(Math.max(0,G.silver)*O.awayLoss*0.5);G.silver-=loss;log.push(NEWS('of.trip.half',{n:C.e.name,a:fmt(loss)}))}
       else{const loss=Math.round(Math.max(0,G.silver)*O.awayLoss);G.silver-=loss;log.push(NEWS('of.trip.loss',{a:fmt(loss)}))}
     }
   }
@@ -21448,7 +21560,7 @@ function scOrders(e){
   if(e.rank==='guard')return assassinHtml(e);
   if(arsonOK(e))return arsonHtml(e);
   if(e.rank==='chief')return chiefBookHtml(e);
-  if(e.rank==='captain')return UT('loyal.empAffHtml');
+  if(e.rank==='captain')return '';   // 走私、割符按鈕在 35_late_game.js〔smugask〕
   return '';
 }
 const scSworn=e=>empAff(e)>=100&&(e.rank==='guard'||e.rank==='chief'||e.rank==='captain'||arsonOK(e));
@@ -23556,7 +23668,7 @@ function dlTick(log){
   if(!dlChief()){dlEnd('chief',log);return}
   ['capt','cour'].forEach(k=>{                     // 佔線的人離職、改派：大番頭改派空閒的人頂上，沒人就斷線
     const want=k==='capt'?'captain':'courier';if(!D.city)return;
-    if(G.emps.some(e=>e.id===D[k]&&e.rank===want))return;
+    if(G.emps.some(e=>e.id===D[k]&&e.rank===want&&!jailedEmp(e)))return;   // 關押中也算不在（第四百七十三節）
     const p=dlPick(k==='capt'?'sea':'land');if(p)D[k]=p.id;else dlEnd('crew',log,{r:rankName(want)});
   });
   if(!D.city)return;
@@ -24012,7 +24124,7 @@ const wsShopCap=()=>wsStaffCap(WSHAND);
 /** 在名額內、這旬在場的工房手代或番頭（能力高的先算）。 */
 function wsStaffOn(rk,stat){return G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&!sevAway(e)).sort((a,b)=>statsOfEmp(b)[stat]-statsOfEmp(a)[stat]).slice(0,wsStaffCap(rk))}
 /** 一位工房手代或番頭的加成（每人 base＋能力×per）。 */
-const wsOneBonus=(e,k,stat)=>{const C=WSO()[k];return C.base+C.per*statsOfEmp(e)[stat]/100};
+const wsOneBonus=(e,k,stat)=>{const C=WSO()[k];return (C.base+C.per*statsOfEmp(e)[stat]/100)*stPerf(e)};   // 性格與壓力倍數（第四百七十一節）
 /** 工房手代：店頭賣價提高（合計上限 hand.cap）。 */
 const wsHandBonus=()=>wsOn()?Math.min(WSO().hand.cap,wsStaffOn(WSHAND,'diplomacy_charm').reduce((a,e)=>a+wsOneBonus(e,'hand','diplomacy_charm'),0)):0;
 /** 工房番頭：省料、加工費與求批單價壓低（合計上限 banto.cap）。 */
@@ -26109,6 +26221,354 @@ function wsexRowHtml(o){
   return h+'</div>';
 }
 ACT.wsexTmp=el=>{const o=wsexList()[+el.dataset.i];if(!o)return;o.tmp=clamp((o.tmp||0)+(+el.dataset.d),0,WSTMP().max);sfx.tap();refreshSheet()};
+
+/* ═════ [staffjail] ═════ */
+'use strict';
+/* ======================= 店員長期關押與救人（第四百六十九節第五段、第四百七十、四百七十一節） =======================
+ *  - 走私船入港被扣的船長、暗殺放火成功但被查到的保鏢與手代番頭：擲一次供出（照舊），不論供不供出都下獄 36 旬（e.jail）；
+ *    人還在店員名單上、佔著名額、薪資照發、不做事（船跟著他閒置）。供出的人好感大降，刑滿多半不回店。
+ *  - 刑期第 18 旬再判定一次供出：基礎同第一次；沒送過牢飯 ×2，送過 ×0.5。18 旬前放出就不再判定。
+ *  - 辭退關押中的人：當場再擲一次供出（×3）。失手「一去不回」照舊移除（empGone 一併清掉受雇標記）。
+ *  - 救人：吟味方三階牢裡打點、四階減刑（剛好在第 18 旬放出）、五六階放人；黑市贖人（入會即有，私房錢，依罪名，刑期剩越少越便宜）。
+ *    救出來標「受過恩」：私吞、捲款機率減半，不會被同行挖角。
+ *  - 短期關押（醉酒鬧事、遭人誣陷，約 3 旬）維持原樣（沒有 e.jail）。 */
+const JL=()=>ODDS.jailLong;
+/** 長期關押中的店員。 */
+const jailedLong=()=>(G.emps||[]).filter(e=>e.jail&&e.jailUntil>G.turn);
+/** 店員離開店裡（清掉名冊人物的受雇標記）。 */
+function empGone(e){G.emps=G.emps.filter(x=>x!==e);if(e.cid&&npc(e.cid))npc(e.cid).hired=false}
+/** 下獄一年。crime：smug／arson／assassin／lesson；confessed：被捕當下已供出。 */
+function jailLongStart(e,crime,confessed,log){
+  if(!G||!e||!G.emps.includes(e))return;
+  const O=JL();e.jailUntil=G.turn+O.turns;e.jail={crime,t0:G.turn,meal:0,conf:!!confessed,re:false};
+  if(confessed)e.aff=Math.max(0,empAff(e)-30);
+  const t=NEWS('jl.start',{k:rankName(e.rank),n:e.name});pushNews(t);if(log)log.push(t);
+  stAll('shop',ST_O().turns,x=>x!==e);                                        // 店員被抓：全店三旬內 +1
+  if(e.rank==='captain')stAll('role',ST_O().turns,x=>x.rank==='captain'&&x!==e);   // 船長犯事被抓：所有船長三旬內 +1
+}
+/** 放出來（救人）：受過恩。 */
+function jailRelease(e){delete e.jail;e.jailUntil=G.turn;e.owed=true;e.stS={}}
+/** 每旬：刑滿出獄、第 18 旬再判定供出。 */
+function jailTick(log){
+  const O=JL();
+  (G.emps||[]).slice().forEach(e=>{
+    const J=e.jail;if(!J)return;
+    const v={k:rankName(e.rank),n:e.name},put=t=>{pushNews(t);log.push(t)};
+    if(G.turn>=e.jailUntil){
+      delete e.jail;
+      if(J.conf&&chance(O.confessQuit)){empGone(e);put(NEWS('jl.outQuit',v));return}
+      e.stS={};put(NEWS('jl.out',v));return;
+    }
+    if(!J.re&&G.turn>=J.t0+O.recheck){
+      J.re=true;if(J.conf)return;
+      const p=Math.min(O.cap,confessP(statsOfEmp(e).integrity_loyalty)*(J.meal>0?O.mealMul:O.ignMul));
+      if(chance(p)){J.conf=true;e.aff=Math.max(0,empAff(e)-30);put(NEWS('jl.recheckYes',v));doRaid('testimony',log)}
+      else put(NEWS('jl.recheckNo',v));
+    }
+  });
+}
+/* 辭退關押中的人：心寒，當場再擲一次供出 */
+{const _f=fireEmp;fireEmp=function(id){
+  const e=(G.emps||[]).find(x=>x.id===id),jl=!!(e&&e.jail&&e.jailUntil>G.turn&&!e.jail.conf),O=JL();
+  const r=_f.apply(this,arguments);
+  if(jl&&chance(Math.min(O.fireCap,confessP(statsOfEmp(e).integrity_loyalty)*O.fireMul))){pushNews(NEWS('jl.fireConfess',{k:rankName(e.rank),n:e.name}));doRaid('testimony',[])}
+  return r;
+}}
+/* 受過恩：私吞減半、不會被挖角 */
+{const _s=skimMul;skimMul=function(e){return _s.apply(this,arguments)*(e&&e.owed?0.5:1)}}
+{const _w=sevWeights;sevWeights=function(e){const W=_w.apply(this,arguments);if(e&&e.owed)W.poach=0;return W}}
+/* ---- 吟味方的三種請託（三階牢裡打點、四階減刑、五六階放人） ---- */
+const JL_CRIME=e=>UT('jl.tag.'+((e.jail&&e.jail.crime)||'smug'));
+const jlLeft=e=>Math.max(0,e.jailUntil-G.turn);
+[{k:'jailMeal',rank:3,exactRank:true,f:'meal'},{k:'jailCut',rank:4,exactRank:true,f:'cut'},{k:'jailFree',rank:5,f:'free'}].forEach(x=>{
+  const F=JL().fav[x.f];
+  FAVORS.judiciary.push(favorText({k:x.k,rank:x.rank,exactRank:x.exactRank,cd:F.cd,drop:F.drop,avail:()=>jailedLong().some(e=>x.f!=='cut'||!e.jail.cut)}));
+  FAVOR_PICK[x.k]=cid=>portraitHtml(cid,56)+'<div class="notice tiny">'+esc(UT('jl.pickNote'))+'</div>'+jailedLong().filter(e=>x.f!=='cut'||!e.jail.cut).map(e=>pickRow(cid,x.k,e.id,esc(UT('jl.pickRow',{n:e.name,c:JL_CRIME(e),t:jlLeft(e)})))).join('');
+});
+REG_FAVOR.jailMeal=(n,arg)=>{const e=jailedLong().find(x=>x.id===arg);if(!e)return MSG('jl.none');e.jail.meal=(e.jail.meal||0)+1;e.aff=Math.min(100,empAff(e)+JL().mealAff);return MSG('jl.meal',{n:e.name,a:JL().mealAff})};
+REG_FAVOR.jailCut=(n,arg)=>{const e=jailedLong().find(x=>x.id===arg);if(!e)return MSG('jl.none');const J=e.jail;J.cut=true;
+  e.jailUntil=G.turn<J.t0+JL().recheck?J.t0+JL().recheck:G.turn+Math.ceil(jlLeft(e)/2);return MSG('jl.cut',{n:e.name,t:jlLeft(e)})};
+REG_FAVOR.jailFree=(n,arg)=>{const e=jailedLong().find(x=>x.id===arg);if(!e)return MSG('jl.none');jailRelease(e);pushNews(NEWS('jl.out',{k:rankName(e.rank),n:e.name}));return MSG('jl.free',{n:e.name})};
+/* ---- 黑市贖人（入會一層就有） ---- */
+function jlRansom(e){const O=JL(),b=O.ransom[(e.jail&&e.jail.crime)||'smug']||O.ransom.smug;return Math.round(b*Math.max(O.ransomMin,jlLeft(e)/O.turns)/50)*50}
+function bmRansomCard(){
+  const L=jailedLong();if(!L.length)return '';
+  return '<div class="card"><b class="small">'+UT('bm.ransom.t')+'</b><div class="tiny muted">'+UT('bm.ransom.lead')+'</div>'+L.map(e=>{const c=jlRansom(e);
+    return '<div class="irow" style="margin-top:4px;display:flow-root">'+portraitEmp(e,40)+'<div class="small">'+esc(UT('bm.ransom.row',{n:e.name,c:JL_CRIME(e),t:jlLeft(e)}))+'</div><button class="pixel-btn btn-sm btn-gold" data-act="bmRansom" data-id="'+e.id+'"'+((G.gold||0)<c?' disabled':'')+'>'+UT('btn.bmRansom',{a:fmt(c)})+'</button></div>'}).join('')+'</div>';
+}
+{const _b=bmTabHtml;bmTabHtml=function(){const h=_b.apply(this,arguments);return bmLevel()>=1?h+bmRansomCard():h}}
+ACT.bmRansom=el=>{
+  const e=jailedLong().find(x=>x.id===el.dataset.id);if(!e){toast(MSG('jl.none'));return}
+  const c=jlRansom(e);if((G.gold||0)<c){toast(MSG('jl.ransomShort'));return}
+  G.gold-=c;jailRelease(e);pushNews(NEWS('jl.out',{k:rankName(e.rank),n:e.name}));coinFx();
+  toast(MSG('jl.ransomDone',{n:e.name}),4200);save();UI.render();refreshSheet();
+};
+
+/* ═════ [staffstress] ═════ */
+'use strict';
+/* ======================= 店員壓力四級（第四百七十一節） =======================
+ *  - 誰算：手代、番頭、大番頭、船長、飛腳、保鏢、陸運海運番頭、工房手代與工房番頭；丁稚、子女當店員不算。
+ *  - 平常 1 或 2：主性格懦弱、猜忌、嚴謹、護短天生 2，其他 1（無名冊店員雇進來時隨機給主、副性格，e.tr）。
+ *  - 三類來源（全店、職務、本人）各自「同時最多 +1」，封頂 4。一次事件三旬內有效（e.stS[類]＝到期旬）；新上任、升遷、遷居 12 旬；
+ *    遠島、十二月年底忙季、東家心力交瘁（大番頭與番頭）、代理大番頭、番頭放假時的大番頭，是持續條件。
+ *  - 效果：加成照性格乘 0.8／1.2，4 級再減半（stPerf；保鏢算 1／1.2 人，4 級減半）；4 級每人每旬 25% 出一件事
+ *    （病倒＝強制放假、請辭、店員偶發事件），件數沒有上限。剛進 4 級那一旬旬報寫一句。
+ *  - 放假：4 級時閒聊（宅邸畫面或員工卡）可讓他放假一個月（3 旬），薪資照發，回來壓力回到平常；遠島或出遠門時大番頭不能放。
+ *  - 代理大番頭：大番頭不在（放假、下獄、出缺）時，最資深的番頭（本店→陸運→海運→工房）代理，效果減半。
+ *  - 藪入：七月上旬由大番頭或代理提議加發一個月工錢；發了全店壓力回到平常、好感 +3，不發好感 −3。
+ *  - 事件靠新聞鍵登記（ODDS.staffStress.news）；採買遇險、災情、遷居、查貨查扣、店員偶發事件、查帳與處置、升遷另外掛勾。 */
+const ST_O=()=>ODDS.staffStress;
+const ST_RANKS=['clerk','banto','chief','captain','courier','guard','landBanto','seaBanto','shopHand','wsBanto'];
+const ST_TRAITS=Object.keys(NAMES.trait);
+/** 這位店員算不算壓力。 */
+const stIn=e=>!!e&&ST_RANKS.includes(e.rank)&&!e.kidId;
+/** 主性格（無名冊者補隨機的主、副性格）。 */
+function stTrait(e){if(e.cid&&CH(e.cid))return CH(e.cid).primary_trait;if(!e.tr)e.tr=[pick(ST_TRAITS),pick(ST_TRAITS)];return e.tr[0]}
+/** 平常的壓力（1 或 2）。 */
+const stBase=e=>ST_O().base2.includes(stTrait(e))?2:1;
+/** 登記一次壓力來源（cat：shop／role／self／sev）。 */
+function stAdd(e,cat,turns){if(!G||!stIn(e))return;e.stS=e.stS||{};e.stS[cat]=Math.max(e.stS[cat]||0,G.turn+(turns||ST_O().turns))}
+function stAll(cat,turns,filter){if(!G)return;(G.emps||[]).forEach(e=>{if(stIn(e)&&(!filter||filter(e)))stAdd(e,cat,turns)})}
+/** 放假或病倒休養中（不含關押）。 */
+const stOnLeave=e=>!!e&&e.leaveUntil>G.turn&&!(e.jailUntil>G.turn);
+/** 目前主事的大番頭：大番頭在店裡就是他；不在（放假、下獄、出缺）時由最資深的番頭代理。ex：排除這位（被查帳、被壓私吞的本人）。 */
+function chiefNow(ex){
+  if(!G)return null;
+  const c=(G.emps||[]).find(e=>e.rank==='chief'&&!jailedEmp(e)&&e!==ex);if(c)return {e:c,acting:false};
+  for(const rk of ['banto','landBanto','seaBanto','wsBanto']){
+    const L=(G.emps||[]).filter(e=>e.rank===rk&&!jailedEmp(e)&&e!==ex).sort((a,b)=>a.since-b.since);
+    if(L.length)return {e:L[0],acting:true};
+  }
+  return null;
+}
+/** 三類壓力來源是否成立。 */
+function stCats(e){
+  const S=e.stS||{},t=G.turn,O=ST_O(),c={shop:false,role:false,self:false};
+  c.shop=(S.shop||0)>t||(G.exile||0)>0||G.month===12||(G.moveLast!==undefined&&t-G.moveLast<O.longTurns);
+  if((S.role||0)>t)c.role=true;
+  else if((e.rank==='chief'||e.rank==='banto')&&typeof stressTier==='function'&&stressTier()>=2)c.role=true;   // 東家心力交瘁
+  else if(e.rank==='chief'&&(G.emps||[]).some(x=>x.rank==='banto'&&stOnLeave(x)))c.role=true;              // 番頭放假，訂單由他代理
+  else{const C=chiefNow();if(C&&C.acting&&C.e===e)c.role=true}                                              // 代理大番頭
+  c.self=(S.self||0)>t||(S.sev||0)>t||(e.since>0&&t-e.since<O.longTurns)||(e.promT!==undefined&&t-e.promT<O.longTurns);
+  return c;
+}
+/** 壓力等級 1～4（不算壓力的人回 0）。 */
+function stLv(e){if(!G||!stIn(e))return 0;const c=stCats(e);return Math.min(4,stBase(e)+(c.shop?1:0)+(c.role?1:0)+(c.self?1:0))}
+/** 加成倍數：平常 1 乘 0.8、平常 2 乘 1.2；4 級再減半。不算壓力的人為 1。 */
+function stPerf(e){if(!G||!stIn(e))return 1;const O=ST_O();return O.mul[stBase(e)]*(stLv(e)>=4?O.lv4:1)}
+/** 保鏢算幾個人。 */
+function stGuardW(e){if(!G||!stIn(e))return 1;const O=ST_O();return O.guardW[stBase(e)]*(stLv(e)>=4?O.lv4:1)}
+/** 主事者的效果倍數：代理減半。 */
+const chiefPerf=C=>C?stPerf(C.e)*(C.acting?0.5:1):0;
+/* 運輸番頭：加他那條路的基礎運力兩成（固定數，不被其他加成放大；照性格與壓力倍數） */
+function tbCapAdd(mode){const e=typeof tbOf==='function'?tbOf(mode):null;if(!e)return 0;return Math.round((mode==='sea'?CAP_SEA:CAP_LAND)*ST_O().tbCap*stPerf(e))}
+{const _c=capOf;capOf=function(name,mode){return _c.apply(this,arguments)+tbCapAdd(mode)}}
+/* ---- 登記壓力來源 ---- */
+let ST_VOY=null;
+function stNewsHook(key){
+  if(!G||!G.emps||!key)return;
+  if(ST_VOY&&/^voy\.resolveVoyage\.[57]$/.test(key))ST_VOY.hit=true;
+  const N=ST_O().news;
+  if(N.shop.includes(key))stAll('shop');
+  if(N.captain.includes(key))stAll('role',0,e=>e.rank==='captain');
+  if(N.courier.includes(key))stAll('role',0,e=>e.rank==='courier');
+  if(N.guard.includes(key))stAll('role',0,e=>e.rank==='guard');
+  if(N.ws.includes(key))stAll('role',0,e=>WSRANKS.includes(e.rank));
+}
+{const _n=NEWS;NEWS=function(key){const t=_n.apply(this,arguments);try{stNewsHook(key)}catch(err){}return t}}
+/* 委託採買歸途遇險：那位船長或飛腳、那條路的運輸番頭 */
+{const _r=resolveVoyage;resolveVoyage=function(s){
+  ST_VOY={hit:false};let r;
+  try{r=_r.apply(this,arguments)}finally{
+    const hit=ST_VOY.hit;ST_VOY=null;
+    if(hit&&s){const c=(G.emps||[]).find(e=>e.id===s.capt);if(c)stAdd(c,'role');const tb=typeof tbOf==='function'?tbOf(s.mode):null;if(tb)stAdd(tb,'role')}
+  }
+  return r;
+}}
+{const _d=markDisaster;markDisaster=function(){const had=G&&G.disaster&&G.disaster.turn===G.turn;const r=_d.apply(this,arguments);if(!had)stAll('shop');return r}}   // 本城大災
+{const _i=inspectPassClean;inspectPassClean=function(){const tot=()=>Object.values(G.inv||{}).reduce((a,v)=>a+(v||0),0),b=tot();const r=_i.apply(this,arguments);if(tot()<b)stAll('shop');return r}}   // 查貨查扣
+{const _h=hireEmp;hireEmp=function(cid){const e=_h.apply(this,arguments);if(e&&!e.cid&&!e.tr)e.tr=[pick(ST_TRAITS),pick(ST_TRAITS)];return e}}
+{const _p=promoteEmp;promoteEmp=function(id){const r=_p.apply(this,arguments);if(r&&r.ok){const e=(G.emps||[]).find(x=>x.id===id);if(e)e.promT=G.turn}return r}}
+{const _a=auditEmp;auditEmp=function(id){const r=_a.apply(this,arguments);if(r&&r.ok&&!r.found){const e=(G.emps||[]).find(x=>x.id===id);if(e&&e.wronged){stAdd(e,'self');stAll('shop')}}return r}}   // 查帳冤枉人
+{const _a=auditDecide;auditDecide=function(id,k){const e=(G.emps||[]).find(x=>x.id===id),was=!!(e&&e.caught);const r=_a.apply(this,arguments);
+  if(was&&k==='punish'){stAdd(e,'self');stAll('shop',0,x=>x!==e)}else if(was&&k==='dismiss')stAll('shop');return r}}   // 被你責罵；殺雞儆猴
+/* 店員偶發事件：本人三旬內 +1；出錢幫忙了，那件事的 +1 立刻消失 */
+{const _s=sevResolve;sevResolve=function(pay){const S=G.staffEv,e=S&&!S.done?(G.emps||[]).find(x=>x.id===S.empId):null;const r=_s.apply(this,arguments);
+  if(e&&G.emps.includes(e)){if(pay){if(e.stS)delete e.stS.sev}}return r}}
+{const _t=staffEventTick;staffEventTick=function(){const r=_t.apply(this,arguments);(G.staffEvs||[]).forEach(S=>{const e=(G.emps||[]).find(x=>x.id===S.empId);if(e)stAdd(e,'sev')});return r}}
+/* ---- 4 級出事 ---- */
+function stIncident(e,log){
+  const O=ST_O(),a=empAff(e),v={k:rankName(e.rank),n:e.name},put=t=>{pushNews(t);log.push(t)};
+  const W=sevWeights(e);W.wed=0;const sevT=SEV_TYPES.filter(k=>W[k]>0);
+  const opts=[{k:'sick',w:a>=O.affHi?O.incW.sickHi:O.incW.sickMid},{k:'quit',w:a<O.affLo?O.incW.quitLo:a<O.affMid?O.incW.quitMid:0},{k:'sev',w:O.incW.sev}];
+  const c=sevPick(opts,x=>x.w);if(!c)return;
+  if(c.k==='sick'){e.leaveUntil=G.turn+O.leave;e.leaveKind='sick';put(NEWS('st.sick',v));return}
+  if(c.k==='quit'){empGone(e);put(NEWS('st.quitLetter',v));return}
+  const type=sevT.length?sevPick(sevT,k=>W[k]):'ill';
+  const X=ODDS.staffEvent,S={empId:e.id,type,cost:rint(X.costMin,X.costMax),turn:G.turn,done:false,st:true};
+  if(type==='poach'){const L=rivalsHere().filter(n=>!isBekke(n)),r=L.length?pick(L):null;if(!r){S.type='ill'}else S.rival=r.cid}
+  e.sevT=G.turn;(G.staffEvs=G.staffEvs||[]).push(S);stAdd(e,'sev');
+  queueFaceEvent({type:'staff',empId:e.id,turn:G.turn});
+}
+/* ---- 藪入 ---- */
+FACE_TITLE.yabuiri='yb.t';
+const ybCost=()=>(G.emps||[]).reduce((a,e)=>a+(e.wage||0),0)*ST_O().yabu.wageTurns;
+FACE_EXT.yabuiri=e=>{
+  if(!G.yabu||G.yabu.t!==e.turn||G.yabu.done)return null;
+  const Y=ST_O().yabu,c=ybCost();
+  return {line:UT('yb.line'),effect:UT('yb.eff',{a:fmt(c),b:Y.aff,c:Y.noAff}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="ybPay"'+(G.silver<c?' disabled':'')+'>'+UT('btn.ybPay',{a:fmt(c)})+'</button><button class="pixel-btn btn-sm" data-act="ybNo">'+UT('btn.ybNo')+'</button></div>'};
+};
+function ybDone(pay){
+  const Y=ST_O().yabu;if(!G.yabu||G.yabu.done)return;G.yabu.done=true;
+  (G.emps||[]).forEach(e=>{if(pay){e.aff=Math.min(100,empAff(e)+Y.aff);if(stIn(e))e.stS={}}else e.aff=Math.max(0,empAff(e)-Y.noAff)});
+}
+ACT.ybPay=()=>{if(!G.yabu||G.yabu.done)return;const c=ybCost();if(G.silver<c){toast(MSG('yb.short'));return}payPublic('spend.yabuiri',c);ybDone(true);sfx.coin();toast(MSG('yb.paid'),4200);save();UI.hideInfo();UI.render()};
+ACT.ybNo=()=>{if(!G.yabu||G.yabu.done)return;ybDone(false);toast(MSG('yb.no'),4200);save();UI.hideInfo();UI.render()};
+/* ---- 每旬結算（放在玩家壓力結算之後，這一旬的事件都登記完了） ---- */
+function staffStressTick(log){
+  if(!G||G.ended)return;
+  const O=ST_O(),put=t=>{pushNews(t);log.push(t)};
+  jailTick(log);
+  // 放假、病倒回來
+  (G.emps||[]).forEach(e=>{if(e.leaveKind&&!(e.leaveUntil>G.turn)){delete e.leaveKind;e.stS={};put(NEWS('st.back',{k:rankName(e.rank),n:e.name}))}});
+  if(G.silver<0)stAll('shop');                          // 現款見底，發不出工錢
+  // 剛進 4 級：旬報一句；4 級每人每旬 25% 出一件事
+  (G.emps||[]).slice().forEach(e=>{
+    if(!stIn(e))return;
+    const lv=stLv(e),was=e.stLv||0;e.stLv=lv;
+    if(lv<4||jailedEmp(e)||sevAway(e)||(G.exile||0)>0)return;
+    if(was<4)put(NEWS('st.near',{k:rankName(e.rank),n:e.name}));
+    if(chance(O.incP))stIncident(e,log);
+  });
+  // 藪入（七月上旬）
+  const Y=O.yabu;
+  if(G.month===Y.month&&G.cycle===Y.cycle&&(!G.yabu||G.yabu.y!==G.year)&&(G.exile||0)<=0){
+    const C=chiefNow();
+    if(C){G.yabu={y:G.year,t:G.turn,done:false,by:C.e.id};queueFaceEvent({type:'yabuiri',empId:C.e.id,turn:G.turn})}
+  }
+}
+{const _s=stressTick;stressTick=function(log){const r=_s.apply(this,arguments);try{staffStressTick(log)}catch(err){console.error(err)}return r}}
+/* ---- 放假 ---- */
+/** 能不能讓他放假（回傳不能的原因文字鍵，能就回 null）。 */
+function stLeaveBlock(e){
+  if(!stIn(e)||stLv(e)<4||jailedEmp(e)||sevAway(e))return 'st.leaveNo';
+  if(e.rank==='chief'&&((G.exile||0)>0||!!G.away))return 'st.leaveChief';
+  return null;
+}
+function stLeaveHtml(e){
+  if(!e||stLeaveBlock(e)==='st.leaveNo')return '';
+  const why=stLeaveBlock(e);
+  let note=UT('st.leaveAsk');
+  if(!why&&e.rank==='chief'){const C=chiefNow(e);if(C)note+=UT('st.leaveActing',{n:C.e.name})}
+  return '<div class="notice tiny" style="margin-top:6px">'+(why?UT(why):note)+'</div>'+(why?'':'<button class="pixel-btn btn-sm btn-gold" data-act="stLeave" data-id="'+e.id+'">'+UT('btn.stLeave')+'</button>');
+}
+ACT.stLeave=el=>{
+  const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(!e)return;
+  const why=stLeaveBlock(e);if(why){toast(UT(why));return}
+  e.leaveUntil=G.turn+ST_O().leave;e.leaveKind='rest';
+  toast(MSG('st.leaveGo',{n:e.name}),4200);sfx.tap();save();UI.hideInfo();UI.render();refreshSheet();
+};
+{const _b=scBody;scBody=function(e){return _b.apply(this,arguments)+stLeaveHtml(e)}}
+{const _o=openChat;openChat=function(ent){
+  _o.apply(this,arguments);
+  const e=typeof chatSelf==='function'?chatSelf(ent):null;const x=e&&stLeaveHtml(e);
+  if(x){const b=document.getElementById('info-body');if(b)b.insertAdjacentHTML('beforeend',x)}
+}}
+/* ---- 畫面：員工卡標籤、人別帳全店氣氛 ---- */
+{const _t=staffTags;staffTags=function(e){
+  let h=_t.apply(this,arguments);
+  if(e.leaveKind&&e.leaveUntil>G.turn)h=UT(e.leaveKind==='sick'?'st.tag.sick':'st.tag.leave',{a:e.leaveUntil-G.turn})+h;
+  else if(stIn(e)&&!(e.jailUntil>G.turn))h=UT('st.tag.'+stLv(e))+h;
+  if(e.owed)h+=UT('st.tag.owed');
+  if(e.jail&&e.jailUntil>G.turn)h+='<span class="tag gray">'+esc(JL_CRIME(e))+'</span>';
+  const C=chiefNow();if(C&&C.acting&&C.e===e)h+=UT('st.tag.acting');
+  return h;
+}}
+function stMoodHtml(){
+  const L=(G.emps||[]).filter(e=>stIn(e)&&!jailedEmp(e));if(!L.length)return '';
+  const lv=L.map(stLv),n4=lv.filter(x=>x>=4).length,n3=lv.filter(x=>x>=3).length;
+  const k=n4>=Math.max(2,Math.ceil(L.length/2))?3:n4>0?2:n3>0?1:0;
+  return '<div class="notice tiny">'+UT('st.mood.'+k)+'</div>';
+}
+{const _r=renderEstate;renderEstate=function(){
+  const r=_r.apply(this,arguments);
+  try{const v=document.getElementById('view-estate'),m=stMoodHtml();
+    if(v&&m){const b=[...v.querySelectorAll('b.small')].find(x=>x.textContent.indexOf('👥')===0);const d=b&&b.parentElement;if(d)d.insertAdjacentHTML('afterend',m)}}catch(err){}
+  return r;
+}}
+
+/* ═════ [smugask] ═════ */
+'use strict';
+/* ======================= 不在店裡、直達線換人、走私改由船長閒聊進入（第四百七十三節） =======================
+ *  - 不在店裡（出海、走私、跑直達線、借出、受傷、關押、放假）：不能給零用錢、閒聊；辭退照樣可以。河岸藏人物卡標「跑直達線」。
+ *  - 產地直達線卡：船長、飛腳旁「換人」，從空閒的同職店員挑一位（附膽識評價）；不花錢、不扣行動，每旬每個位置一次；沒人可換就不顯示。
+ *  - 走私：跟好感 100 的船長閒聊後出現「請他走私」，點進走私面板就是派他；持唐船割符時任何空閒的船長閒聊後出現「持割符出海」。
+ *    面板底部「走私出海」旁邊多「唐船割符出海」。河岸藏的走私入口改為「密庫」卡（在途、存貨），點進去只能看。 */
+/** 佔在產地直達線上。 */
+function dlCrewOf(e){return !!(e&&G&&G.dline&&G.dline.city&&(G.dline.capt===e.id||G.dline.cour===e.id))}
+/** 人不在店裡。 */
+function empAway(e){return !!e&&(sevAway(e)||jailedEmp(e)||empLent(e))}
+/** 走私面板這趟派的船長（從閒聊點進來的那位，還得空閒）。 */
+function smugChosen(){const id=UI.s.smugCapt;if(!id||!G)return null;const e=G.emps.find(x=>x.id===id&&x.rank==='captain');return e&&idleCaptains('sea').includes(e)?e:null}
+/* ---- 零用錢、閒聊：人不在店裡就不行 ---- */
+{const _a=empAffHtml;empAffHtml=function(e){
+  const h=_a.apply(this,arguments);if(!empAway(e))return h;
+  const i=h.indexOf('data-act="allow"');if(i<0)return h;const s=h.lastIndexOf('<button',i),j=h.indexOf('</button>',i);if(s<0||j<0)return h;
+  return h.slice(0,s)+'<button class="pixel-btn btn-sm" disabled>'+UT('btn.away')+'</button>'+h.slice(j+9);
+}}
+{const _c=staffChatBtn;staffChatBtn=function(e){return empAway(e)?'<button class="pixel-btn btn-sm" disabled>'+UT('btn.staffChat')+'</button>':_c.apply(this,arguments)}}
+{const _f=ACT.allow;ACT.allow=function(el){const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(empAway(e)){toast(UT('st.away'));return}return _f.apply(this,arguments)}}
+{const _f=ACT.staffChat;ACT.staffChat=function(el){const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(empAway(e)){toast(UT('st.away'));return}return _f.apply(this,arguments)}}
+{const _f=ACT.staffOrder;ACT.staffOrder=function(el){const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(empAway(e)){toast(UT('st.away'));return}return _f.apply(this,arguments)}}
+/* 改派：跑直達線的人不顯示按鈕（原本按了才說不行） */
+{const _r=reBtn;reBtn=function(e){return dlCrewOf(e)?'':_r.apply(this,arguments)}}
+/* ---- 直達線換人 ---- */
+/** 膽識評價（跟介紹人評價一樣帶點誤差）。 */
+function couStars(e){const v=statsOfEmp(e).audacity_courage+(seeded('cou'+e.id+G.turn)()-0.5)*30;const n=clamp(Math.round(v/20),1,5);return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>'}
+const dlSwapCands=k=>idleCaptains(k==='capt'?'sea':'land');
+function dlSwapBtns(){
+  const D=dlS();if(!D.city)return '';
+  return ['capt','cour'].map(k=>{
+    if((D.swapT||{})[k]===G.turn||!dlSwapCands(k).length)return '';
+    return '<button class="pixel-btn btn-sm" data-act="dlSwapOpen" data-k="'+k+'">'+UT(k==='capt'?'btn.dlSwapC':'btn.dlSwapF')+'</button>';
+  }).join(' ');
+}
+{const _d=dlCard;dlCard=function(){
+  const h=_d.apply(this,arguments),b=dlSwapBtns();if(!b)return h;
+  const D=dlS(),cap=G.emps.find(e=>e.id===D.capt),cour=G.emps.find(e=>e.id===D.cour),line=UT('dl.crew',{a:esc(cap?cap.name:'？'),b:esc(cour?cour.name:'？')})+'</div>';
+  const i=h.indexOf(line);return i<0?h:h.slice(0,i+line.length)+'<div class="row" style="justify-content:flex-start;gap:4px;margin-top:3px">'+b+'</div>'+h.slice(i+line.length);
+}}
+ACT.dlSwapOpen=el=>{
+  const k=el.dataset.k,D=dlS();if(!D.city)return;
+  const cur=G.emps.find(e=>e.id===D[k]),L=dlSwapCands(k);if(!L.length){toast(UT('dl.swapNone'));return}
+  UI.showInfo(UT(k==='capt'?'btn.dlSwapC':'btn.dlSwapF'),'<div class="notice tiny">'+UT('dl.swapLead',{n:esc(cur?cur.name:'？')})+'</div>'+L.map(e=>'<div class="card" style="display:flow-root">'+portraitEmp(e,40)+'<div class="row"><div><b class="small">'+esc(e.name)+'</b><div class="tiny">'+UT('dl.swapCou')+couStars(e)+'</div></div><button class="pixel-btn btn-sm btn-gold" data-act="dlSwap" data-k="'+k+'" data-id="'+e.id+'">'+UT('btn.dlSwapPick')+'</button></div></div>').join(''));
+};
+ACT.dlSwap=el=>{
+  const k=el.dataset.k,D=dlS();if(!D.city)return;
+  const e=dlSwapCands(k).find(x=>x.id===el.dataset.id);if(!e){toast(UT('dl.swapNone'));return}
+  const old=G.emps.find(x=>x.id===D[k]);D[k]=e.id;D.swapT=D.swapT||{};D.swapT[k]=G.turn;
+  toast(UT('dl.swapDone',{o:esc(old?old.name:'？'),n:esc(e.name)}),4200);sfx.tap();save();UI.hideInfo();UI.render();refreshSheet();
+};
+/* ---- 走私：從船長閒聊進入 ---- */
+function smugAskHtml(e){
+  if(!e||e.rank!=='captain'||(G.exile||0)>0||!idleCaptains('sea').includes(e))return '';
+  const sworn=empAff(e)>=100,tal=!!(G.tally&&!G.tally.out);let b='';
+  if(sworn)b+='<button class="pixel-btn btn-sm btn-gold" data-act="smugFrom" data-id="'+e.id+'">'+UT('btn.smugAsk')+'</button>';
+  if(tal)b+='<button class="pixel-btn btn-sm" data-act="smugFrom" data-id="'+e.id+'">'+UT('btn.tallyGo')+'</button>';
+  return b?'<div class="row" style="justify-content:flex-start;gap:4px;margin-top:6px">'+b+'</div>':'';
+}
+{const _b=scBody;scBody=function(e){return _b.apply(this,arguments)+smugAskHtml(e)}}
+ACT.smugFrom=el=>{const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(!e)return;UI.s.smugCapt=e.id;UI.hideInfo();UI.openSheet('smuggle')};
+ACT.smugOpen=()=>{UI.s.smugCapt=null;UI.openSheet('smuggle')};
+/** 河岸藏的「密庫」卡：在途與存貨（點進去只能看，派人出海要先跟船長閒聊）。 */
+function smugVaultCard(){
+  const q=contraQty(),n=smugList().length,ks=Object.keys(contra()).filter(k=>contra()[k]>0);
+  if(!q&&!n&&!G.tally&&!G.emps.some(e=>e.rank==='captain'&&empAff(e)>=100))return '';
+  const items=ks.map(k=>SMUG_BY[k].icon+' '+SMUG_BY[k].name+' × '+contra()[k]).join('　');
+  return '<div class="card" style="background:#1f1a24;color:#e8dcc4;border-color:#5b4a70"><div class="row"><div><b>'+UT('smug.vault.t',{q,c:CONTRA_CAP})+'</b><div class="tiny" style="color:#b9a8d0">'+UT('smug.vault.sub',{n})+((G.exile||0)>0?UT('smug.smuggleButton'):'')+'</div>'
+    +'<div class="tiny" style="margin-top:2px">'+(items||UT('smug.vault.empty'))+'</div><div class="tiny" style="color:#b9a8d0;margin-top:2px">'+UT('smug.vault.how')+'</div></div><button class="pixel-btn btn-sm btn-gold" data-act="smugOpen">'+UT('btn.smugOpen')+'</button></div></div>';
+}
 
 
 'use strict';
