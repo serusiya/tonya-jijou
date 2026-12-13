@@ -6846,6 +6846,9 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月13日',items:[
+    '河岸藏的保鏢巡守改寫實際人數，不再出現一長串小數。'
+  ]},
   {date:'2026年12月11日',items:[
     '新增店員壓力：店裡出事、船出事、新來乍到，夥計都會累；累過頭的人做事打折、容易出事，甚至病倒或留書走人。閒聊時可以讓撐不住的人放假一個月；天生緊繃的人做事更好，也更需要照顧。',
     '新增藪入：每年七月上旬，大番頭會提議多發一個月工錢讓大家回家看看。大番頭不在時，由最資深的番頭代理。',
@@ -11036,7 +11039,7 @@ function renderHome(){
   $('#n-flower').textContent=UT('home.nFlower',{a:oiranOnStage().length,b:oiranAll().length});
   $('#n-res').textContent=UT('home.nRes',{n:resident().length});
   const fl=Object.keys(G.inv).reduce((a,k)=>a+(COMM_MAP[k].flam?G.inv[k]:0),0);
-  $('#wh-line').textContent=UT('home.wh',{n:G.wh.n,u:invUsed(),c:invCap(),f:fl,g:guardCount()});
+  $('#wh-line').textContent=UT('home.wh',{n:G.wh.n,u:invUsed(),c:invCap(),f:fl,g:guardHeads()});
   const st=fl>invUsed()*0.5&&fl>20?['alert','red']:fl>0?['watch','gold']:['safe','green'];
   const w=$('#wh-state');w.textContent=UT('home.wh.'+st[0]);w.className='tag '+st[1];
   $('#wh-guard').textContent=G.lastSpoil||'';
@@ -11699,7 +11702,7 @@ const RES_OTHER=['broker','smuggler'],RES_TABS=['rival','guest','manager','other
 ACT.resTab=el=>{UI.s.resTab=el.dataset.k;refreshSheet()};
 /** 碼頭倉庫面板。 */
 SHEETS.warehouse=()=>{
-  let h=UT('ppl.h.11',{a:G.wh.n,b:invUsed(),c:invCap(),d:guardCount()});
+  let h=UT('ppl.h.11',{a:G.wh.n,b:invUsed(),c:invCap(),d:guardHeads()});
   h+=UT('ppl.warehouse.3',{a:Object.keys(G.inv).filter(k=>G.inv[k]>0).map(k=>'<div class="row tiny" style="margin-top:2px"><span>'+esc(COMM_MAP[k].short)+(COMM_MAP[k].flam?UT('ppl.warehouse'):'')+'</span><b>'+G.inv[k]+'</b></div>').join('')||UT('ppl.warehouse.2'),b:G.lastSpoil?'<div class="tiny muted" style="margin-top:3px">'+esc(G.lastSpoil)+'</div>':'',c:fmt(Math.round(Object.keys(G.inv).reduce((a,k)=>a+(G.inv[k]||0)*listValue(k),0))),d:fmt(G.holdFee||0)});
   h+=xgoodsCard();
   h+=UT('ppl.warehouse.4');
@@ -12771,6 +12774,7 @@ function guardF(e){
 }
 /* ---------- 保鏢＝用心棒：平時巡守（降火災／盜賊／山賊風險），出門時護身 ---------- */
 const guardCount=()=>empsOf('guard').reduce((a,e)=>a+stGuardW(e),0);   // 4 級的保鏢算半個人、平常 2 的算 1.2 個（第四百七十一節）
+const guardHeads=()=>empsOf('guard').length;   // 畫面顯示用：在店裡的保鏢實際人數（第四百七十七節）
 /* ---------- 丁稚代跑 ---------- */
 var ERR_ACTIVE=false,ERR_REQ=false;
 const errandLeft=()=>Math.max(0,nEmp('apprentice')-(G.errandUsed||0));
