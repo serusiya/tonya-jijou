@@ -1261,7 +1261,7 @@ const ODDS={
   ,kanbune:{name:'御船年寄借（35_late_game.js〔kanbune〕，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位船奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官船固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
   ,dochu:{name:'花魁道中（35_late_game.js〔dochu〕，第三百八十六節、第四百六十六節）：遣手上門的總資產門檻、遊行名伶的最低好感、依名伶身價三檔出資、知名度（大事件）、名伶好感、花街其他名伶好感、減壓、看到道中的文人人數與好感、奢侈品風潮延長旬數；好色權貴登門 guest（第四百六十七節）：道中後幾旬內來、最多幾位、第一位在幾旬後、之後每幾旬一位、依官階三檔的安排費、他的好感、初見好感',need:30000,minAff:30,cost:[2000,3500,5000],fame:3,aff:15,affOther:3,relief:10,lit:[1,2],litAff:8,trendExt:9,guest:{win:9,n:3,first:[1,3],gap:3,cost:{hi:[800,1000],mid:500,lo:300},aff:15,introAff:10}}
   ,hanabi:{name:'川開大花火（35_late_game.js〔hanabi〕，第三百六十四節）：大番頭提議的現款門檻、三檔出資、知名度（大事件）、七月中旬全城買氣加成',need:50000,cost:[1000,3000,5000],fame:[1,2,3],demand:[0.1,0.2,0.3]}
-  ,villa:{name:'別邸（35_late_game.js〔villa〕，第三百六十節）：興建與三次改建的現款門檻、每次費用、別邸設宴費用與好感倍數（依階段）、客人最低官階、外地遠國奉行所官員來的機率、整場風聲；好美酒官員借邸小酌 guest（第四百六十八節）：落成後第幾旬上門、他的好感、初見好感（費用照別邸設宴）',need:[100000,150000,200000,250000],cost:8000,feast:[500,750,1000,1250],mult:[1,1.3,1.6,1.9],rank:4,far:0.1,heat:0.1,guest:{first:[1,3],aff:15,introAff:10}}
+  ,villa:{name:'別邸（35_late_game.js〔villa〕，第三百六十節）：興建與三次改建的現款門檻、每次費用、別邸設宴費用與好感倍數（依階段）、客人最低官階、外地遠國奉行所官員來的機率；好美酒官員借邸小酌 guest（第四百六十八節）：落成後第幾旬上門、他的好感、初見好感（費用照別邸設宴）',need:[100000,150000,200000,250000],cost:8000,feast:[500,750,1000,1250],mult:[1,1.3,1.6,1.9],rank:4,far:0.1,guest:{first:[1,3],aff:15,introAff:10}}
   ,kenjo:{name:'帝都獻上（35_late_game.js〔kenjo〕，第三百一十九、三百三十三節）：觸發的知名度、交滿幾組起每年正月新增珍品產地、交滿幾組可以遷居京畿',fame:150,newOrigin:4,kinki:5}
   ,goyo:{name:'帝都御用品（35_late_game.js〔kenjo〕，第三百三十四節）：最多選幾項、相場進貨上限（本城需求的幾成，再乘番頭加成）',max:2,buy:0.1}
   ,reassign:{name:'改派（27_staff.js〔reassign〕，第三百三十六節）：好感門檻、冷卻旬數、上岸直接當番頭所需年資；能力門檻沿用 enlist.stat',aff:50,cool:9,bantoTenure:24}
@@ -6886,6 +6886,10 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月24日',items:[
+    '修正：某些城市組合下，打開地圖或商路會整個卡住。',
+    '修正：代運貨物時，回程委託金有時會超過上限，或低於能出發的金額。'
+  ]},
   {date:'2026年12月23日',items:[
     '知名度設定更新：名聲越響，貴人訂貨、軍需與外城友人的訂單越常上門，工房的客人也越多。',
     '產地直達線設定更新：產地是港口的，只要船長與入津御免，不必再佔一名飛腳；內陸產地照舊。商路頁會一直列出這張卡，看得到還缺什麼。',
@@ -14833,7 +14837,8 @@ function regionMapSvg(rid,opts){
       // 河流：內陸河港往最近的海走（陸上走、已有河道更便宜，支流自然匯入主流）
       const rNext=new Int32Array(GW*GH).fill(-1),rUsed=new Uint8Array(GW*GH),rStarts=[],mouths=new Set();
       ports.filter(p=>!nearSea(cellOf(p))).sort((a,b)=>a.sx-b.sx).forEach(p=>{
-        const s0=cellOf(p),P=route(s0,v=>!land[v]||rUsed[v],u=>land[u]?(rUsed[u]?.5:land[u]===2?.6:1+(px.some(q=>q!==p&&Math.hypot(q.sx-pt(u)[0],q.sy-pt(u)[1])<9)?6:0)):1);
+        const s0=cellOf(p);if(rUsed[s0]){rStarts.push({p,s:s0});return}   // 起點已在別條河道上：順著流就好，重走會把河道改寫成繞圈（畫面卡死）
+        const P=route(s0,v=>!land[v]||rUsed[v],u=>land[u]?(rUsed[u]?.5:land[u]===2?.6:1+(px.some(q=>q!==p&&Math.hypot(q.sx-pt(u)[0],q.sy-pt(u)[1])<9)?6:0)):1);
         if(!P)return;for(let k=0;k<P.length-1;k++){rNext[P[k]]=P[k+1];rUsed[P[k]]=1}
         const end=P[P.length-1];if(!land[end])mouths.add(end);rStarts.push({p,s:s0});
       });
@@ -14855,12 +14860,12 @@ function regionMapSvg(rid,opts){
       seaStarts.sort((a,b)=>Math.hypot(a.s%GW-exi,Math.floor(a.s/GW)-exj)-Math.hypot(b.s%GW-exi,Math.floor(b.s/GW)-exj));
       {const i=E0%GW,j=Math.floor(E0/GW);dx=i===M?-1:i===GW-M-1?1:0;dy=dx?0:(j===M?-1:1)}   // 出口外推方向＝所在圖框邊的外側
       const lanes=[];
-      seaStarts.forEach(o=>{const P=route(o.s,v=>!!sUsed[v],u=>(land[u]?14:coast[u]?4:1)*(sUsed[u]?.35:1));if(!P)return;for(let k=0;k<P.length-1;k++){sNext[P[k]]=P[k+1];sUsed[P[k]]=1}lanes.push(o)});
-      lanes.forEach(o=>{for(let v=o.s;v!==-1;v=sNext[v]){cnt[v]++;if(v===E0)break}});
-      const rc=new Uint16Array(GW*GH);rStarts.forEach(o=>{for(let v=o.s;v!==-1;v=rNext[v]){rc[v]++;if(!land[v])break}});
+      seaStarts.forEach(o=>{if(sUsed[o.s]){lanes.push(o);return}const P=route(o.s,v=>!!sUsed[v],u=>(land[u]?14:coast[u]?4:1)*(sUsed[u]?.35:1));if(!P)return;for(let k=0;k<P.length-1;k++){sNext[P[k]]=P[k+1];sUsed[P[k]]=1}lanes.push(o)});
+      lanes.forEach(o=>{for(let v=o.s,k=0;v!==-1&&k<GW*GH;v=sNext[v],k++){cnt[v]++;if(v===E0)break}});
+      const rc=new Uint16Array(GW*GH);rStarts.forEach(o=>{for(let v=o.s,k=0;v!==-1&&k<GW*GH;v=rNext[v],k++){rc[v]++;if(!land[v])break}});
       const chainsOf=(starts,next,count,stop,tail)=>{const seen=new Set(),out=[];
-        starts.forEach(o=>{let v=o.s,cur=[o.p?[o.p.sx,o.p.sy]:pt(v)],c=count[v];
-          while(v!==-1){const c2=count[v];if(c2!==c){cur.push(pt(v));out.push({pts:cur,c});if(seen.has(v)){cur=null;break}cur=[pt(v)];c=c2}seen.add(v);cur.push(pt(v));if(stop(v))break;v=next[v]}
+        starts.forEach(o=>{let v=o.s,k_=0,cur=[o.p?[o.p.sx,o.p.sy]:pt(v)],c=count[v];
+          while(v!==-1&&k_++<GW*GH){const c2=count[v];if(c2!==c){cur.push(pt(v));out.push({pts:cur,c});if(seen.has(v)){cur=null;break}cur=[pt(v)];c=c2}seen.add(v);cur.push(pt(v));if(stop(v))break;v=next[v]}
           if(cur&&cur.length>1){if(tail)tail(v,cur);out.push({pts:cur,c})}});return out};
       const smooth=(P,wig)=>{const Q=P.filter((q,k)=>k===0||k===P.length-1||k%3===0).map((q,k,A)=>{if(!wig||k===0||k===A.length-1)return q;const a=A[k-1],b=A[k+1],ux=b[0]-a[0],uy=b[1]-a[1],L=Math.hypot(ux,uy)||1,o=(k%2?1:-1)*wig;return [q[0]-uy/L*o,q[1]+ux/L*o]});
         let d='M'+Q[0][0].toFixed(1)+' '+Q[0][1].toFixed(1);for(let k=1;k<Q.length-1;k++){const mx=(Q[k][0]+Q[k+1][0])/2,my=(Q[k][1]+Q[k+1][1])/2;d+='Q'+Q[k][0].toFixed(1)+' '+Q[k][1].toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1)}const z=Q[Q.length-1];return d+'L'+z[0].toFixed(1)+' '+z[1].toFixed(1)};
@@ -18911,7 +18916,8 @@ function ujobCard(){
   const maxQ=Math.max(0,Math.min(G.inv[J.name]||0,left,capOf(J.name,J.mode)));
   S.qty=clamp(Math.floor(S.qty||maxQ),0,maxQ);S.budget=clamp(Math.floor((S.budget||0)/50)*50,0,Math.max(0,Math.floor(G.silver-voyQTotal())));
   h+='<div style="margin-top:4px">'+caps.map(e=>'<span class="pill '+(e.id===S.capt?'on':'')+'" data-act="ujCapt" data-id="'+e.id+'">'+esc(e.name)+'</span>').join('')+'</div>';
-  const maxB=Math.floor(Math.min(5000,Math.max(0,G.silver-voyQTotal()))/50)*50,bMax=maxB>=100?maxB:0;   // 回程委託金上限同委託採買 5,000 兩（第三百五十七節）if(S.budget>bMax)S.budget=bMax;if(S.budget>0&&S.budget<100)S.budget=100;
+  const maxB=Math.floor(Math.min(5000,Math.max(0,G.silver-voyQTotal()))/50)*50,bMax=maxB>=100?maxB:0;   // 回程委託金上限同委託採買 5,000 兩（第三百五十七節）
+  if(S.budget>bMax)S.budget=bMax;if(S.budget>0&&S.budget<100)S.budget=100;
   h+='<div class="row small" style="margin-top:4px"><span>'+UT('r4.card.qty',{h:G.inv[J.name]||0,m:maxQ})+'</span><b id="uj-q-v">'+S.qty+'</b></div>';
   h+=stepRow('<input id="uj-q" type="range" min="0" max="'+Math.max(1,maxQ)+'" value="'+S.qty+'" step="1" data-chg="ujQty" data-lbl="uj-q-v"'+(maxQ<1?' disabled':'')+'>','uj-q',maxQ<1||S.qty<=0,maxQ<1||S.qty>=maxQ);
   h+='<div class="row small" style="margin-top:4px"><span>'+UT('r4.card.budget')+'</span><b id="uj-b-v">'+UT('r4.card.budgetVal',{a:fmt(S.budget)})+'</b></div>';
@@ -23836,7 +23842,7 @@ ACT.villaFeast=()=>{
   const pool=cityNpcs(G.cityId).filter(n=>n.role==='official'&&n.pos&&n.pos.court!=='region'&&n.pos.rank>=VLO().rank&&alive(n.cid)&&!jailed(n)&&!awayNow(n)&&!isEnemy(n.cid));
   if(!pool.length){toast(MSG('villa.none'));return}
   if(!spendAP())return;
-  V.feastT=G.turn;V.feastAp=G.ap;payPublic('spend.villaFeast',cost);   // feastAp：設宴後剩的行動點數；再扣行動，晚宴畫面就結束（第三百七十一節）addHeat(VLO().heat);
+  V.feastT=G.turn;V.feastAp=G.ap;payPublic('spend.villaFeast',cost);   // feastAp：設宴後剩的行動點數；再扣行動，晚宴畫面就結束（第三百七十一節）。設宴不加風聲（第四百八十五節）
   const guests=shuffle(pool.slice()).slice(0,lv);
   if(chance(VLO().far)){const F=Object.values(G.world.npcs).filter(n=>foreignReg(n)&&n.pos.rank>=VLO().rank&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid));if(F.length)guests.push(pick(F))}
   const mult=VLO().mult[lv-1];
