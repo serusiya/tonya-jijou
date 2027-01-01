@@ -1174,6 +1174,7 @@ const ODDS={
   introBacklash:{name:'引薦性向全不合時反遭嫌棄',p:0.35},
   skim:{name:'員工私吞（每旬；其餘倍率見 27_staff.js〔staffcare〕 的 STAFF）',greed:0.6,betray:0.5,loyal:0.7,cap:0.6},
   flee:{name:'番頭／大番頭捲款潛逃',p:0.004},
+  runaway:{name:'因現款見底而跑的大番頭，滿幾旬後在忘年會還錢、分幾次還清',wait:36,times:10},
   auditDetect:{name:'查帳查出私吞',base:0.5,commerceDiv:200,max:0.95},
   marry:{name:'說親成功率',base:0.45,perScore:0.2,min:0.15,max:0.95},
   prodigal:{name:'子女淪為敗家子（每年）',p:0.3},
@@ -1678,6 +1679,20 @@ const LINES={
       plain:['「今年平平穩穩，也算是福氣。諸位請隨意。」','「又是一年過去了。來，大家舉杯！」']},
     close:['「來，乾了這杯，明年再創佳績！」','「願明年風調雨順、生意興隆。乾杯！」','「今年就到這裡，明年也請多多關照！」'],
     gift:['「{n}大人人在外地巡察，託人送來賀禮，還捎了一句話：明年再聚。」','「{n}大人巡察未歸，賀禮倒是先到了。這份心意，我們記著。」'],
+    back:{first:['「門口放了個藍布包，裡頭有 {a} 兩，沒有留名。」'],
+      /* 第二到第九年各一句，依序 */
+      y2:['「今年又有了，還是那塊藍布，{a} 兩。」'],
+      y3:['「布包又來了，{a} 兩。字條上只寫了『保重』。」'],
+      y4:['「門外又放了布包，{a} 兩。追出去，人已經不見了。」'],
+      y5:['「還是藍布包，{a} 兩。布縫裡沾著海沙，是走了遠路來的。」'],
+      y6:['「今年雪大，還以為不會來了。一開門，布包就在階上，{a} 兩。」'],
+      y7:['「布包來了，{a} 兩。字跡有點眼熟，像在哪本舊帳上見過。」'],
+      y8:['「布已經洗得發白，還補了一角，{a} 兩。」'],
+      y9:['「門口擺了碗熱湯等著。再去看，碗空了，旁邊放著布包，{a} 兩。」'],
+      last:['「布包裡除了 {a} 兩，還有一封信：『那年庫裡見底，我怕了，半夜帶著錢走。這些年沒有一晚睡得安穩。錢今日還清，人沒有臉回去。東家保重。{n}』」'],
+      dead:['「有個生面孔送來一封信，說是{n}生前寫好的：『欠貴號的錢，這輩子還不完了。對不住。』」'],
+      host:['「……原來是{n}。這一杯，遙敬故人。」'],
+      hostDead:['「……把燈留一盞吧。這一杯，敬{n}。」']},
     pre:{disaster:['說起今年，真是多災多難——','今年最嚇人的，莫過於那回：','還記得嗎？'],
       trouble:['有件事大家心照不宣……','今年最驚險的一回：','說來還心有餘悸：'],
       official:['官場上的事，今年也不少：','聽說了嗎？','衙門那邊今年頗有動靜：'],
@@ -3626,6 +3641,11 @@ const UI_TXT={
   'party.partyRender':'<button class="pixel-btn btn-sm btn-gold" data-act="partyNext">下一句 ▶</button> ',
   'party.partyRender.2':'<div class="row" style="margin-top:6px"><span class="tiny muted">出席 {a} 人·坐席 {b}',
   'party.partyRender.3':'{a}<button class="pixel-btn btn-sm" data-act="partyEnd">散會</button></span></div>',
+  'party.backLog':'年底來信道歉，當年捲走的 {a} 兩，分十年還清了。',
+  'party.backLogDead':'生前寫的信送到店裡。當年捲走的 {b} 兩，還了 {a} 兩。',
+  'ob.back':'{n}分十年還清了當年捲走的 {a} 兩。',
+  'ob.backDead':'{n}直到過世前，還了當年捲走的 {a} 兩。',
+  'ppl.fled':'<span class="tag gray">下落不明</span>',
   'party.partyRender.4':'🏮 {a}·忘年會',
   /* —— 24_visit.js〔music〕 —— */
   'music.sw':'開',
@@ -6922,6 +6942,10 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2027年1月1日',items:[
+    '新增：因為庫裡見底而捲款跑掉的大番頭，往後的忘年會也許會有消息。',
+    '修正：捲款潛逃的人其實還留在城裡，還能再聘回來；現在會真的離開，不知去向。'
+  ]},
   {date:'2026年12月30日',items:[
     '修正：吉原包場夜宴付了錢沒有畫面、同席的人沒加到好感；朋友在路上請你引薦官員時，視窗也打不開。',
     '開局選難度的按鈕字改深，看得清楚。',
@@ -8950,11 +8974,20 @@ function empTick(log){
     }
     if(e.kakeIn)e.kakeIn=0;
     if(!e.kidId&&(e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
-      const take=Math.round(Math.max(0,G.silver)*0.3);G.silver-=take;rm.push(e);
+      const take=Math.round(Math.max(0,G.silver)*0.3);G.silver-=take;rm.push(e);runawayAdd(e,take);
       const t=NEWS('empTick.1',{rank:rankName(e.rank),name:e.name,take:fmt(take)});pushNews(t);log.push(t);sfx.bad();
     }
   });
-  if(rm.length){G.emps=G.emps.filter(e=>!rm.includes(e));rm.forEach(e=>{if(e.cid&&npc(e.cid))npc(e.cid).hired=false;if(e.cid)setAff(R(e.cid),0)})}
+  if(rm.length){G.emps=G.emps.filter(e=>!rm.includes(e));rm.forEach(e=>{if(e.cid)setAff(R(e.cid),0)})}   // 人已離城：hired 留著、另標 fled，不再出現在本城與物色名單（第四百九十節）
+}
+/** 捲款潛逃的人離開本城（第四百九十節）：hired 留著、標 fled、搬到別城，名冊記「下落不明」。
+ *  因現款見底而跑的大番頭（fleeAt）記進 G.runaways，日後在忘年會偷偷還錢；他心裡有愧，不算仇人。 */
+function runawayAdd(e,take){
+  const n=e.cid&&npc(e.cid);
+  if(n){n.hired=true;n.fled=true;const L=CITIES.filter(c=>c.id!==G.cityId);if(L.length)n.cityId=pick(L).id}
+  if(e.fleeAt===undefined||take<ODDS.runaway.times)return;
+  if(e.cid)R(e.cid).sorry=true;
+  (G.runaways=G.runaways||[]).push({cid:e.cid||null,n:e.name,take,t:G.turn,k:0});
 }
 /** 辭退員工。 */
 function fireEmp(id){
@@ -9165,7 +9198,7 @@ function obituary(ageAt){
     const pool=r.aff>=70?QUOTE_HI:r.aff>=45?QUOTE_MID:QUOTE_LO;
     return {name:nameOf(id),aff:r.aff,txt:pool[Math.floor(rd()*pool.length)].replace('{n}',G.me.given)};
   });
-  const facts=[UT('ob.f1',{a:age,y:G.year-0}),UT('ob.f2',{n:fmt(nw)}),UT('ob.f3',{g:L.gold}),UT('ob.f4',{c:L.charity,x:L.cheats}),UT('ob.f5',{f:L.fires,r:L.riots}),UT('ob.f6',{k:G.family.kids.length})];
+  const facts=[UT('ob.f1',{a:age,y:G.year-0}),UT('ob.f2',{n:fmt(nw)}),UT('ob.f3',{g:L.gold}),UT('ob.f4',{c:L.charity,x:L.cheats}),UT('ob.f5',{f:L.fires,r:L.riots}),UT('ob.f6',{k:G.family.kids.length})].concat((G.backDone||[]).map(x=>UT(x.dead?'ob.backDead':'ob.back',{n:x.n,a:fmt(x.a)})));
   return {wealth,moral,pol,sum,quotes,facts,nw,age};
 }
 /** 某年齡這一年的死亡機率：基本 0.3%，45 歲起每年再加 2.2%（只在 ODDS.death.rollAge 歲起才擲）。 */
@@ -12276,7 +12309,7 @@ function renderNotes(){
 function noteCard({id,c,n,r},pop){
   const open=pop||UI.s.openNote===id,dead=c.death_year<G.year,role=n?n.role:roleOf(c);
   const od=r.promises.some(p=>!p.done&&G.turn>p.due);
-  let h='<div class="card '+(od?'warn':'')+'"'+(pop?'':' data-act="noteOpen" style="cursor:pointer"')+' data-cid="'+id+'">'+portraitHtml(id,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+(n?npcRoleLabel(n):(ROLE_LABEL[role]||''))+'</span>'+(empRole(id)?'<span class="tag red">'+rankName(empRole(id))+'</span>':'')+(n&&n.pos?'<span class="tag navy clk" data-act="posInfo" data-id="'+n.pos.posId+'">'+esc(posTitle(n))+' ⓘ</span>':'')+(dead?UT('ppl.h.14'):'')+'</div></div>';
+  let h='<div class="card '+(od?'warn':'')+'"'+(pop?'':' data-act="noteOpen" style="cursor:pointer"')+' data-cid="'+id+'">'+portraitHtml(id,56)+'<div class="row"><div><b>'+esc(c.name)+'</b>'+(c.gender==='f'?UT('ppl.h.5'):'')+' '+(isEnemy(c.id)?UT('ppl.h.6'):'')+'<span class="tag gray">'+(n?npcRoleLabel(n):(ROLE_LABEL[role]||''))+'</span>'+(empRole(id)?'<span class="tag red">'+rankName(empRole(id))+'</span>':'')+(n&&n.pos?'<span class="tag navy clk" data-act="posInfo" data-id="'+n.pos.posId+'">'+esc(posTitle(n))+' ⓘ</span>':'')+(dead?UT('ppl.h.14'):n&&n.fled?UT('ppl.fled'):'')+'</div></div>';
   h+='<div class="row tiny" style="margin-top:2px"><span>'+(r.bond?UT('ppl.noteCard',{a:affCls(r.aff)})+'">'+affWord(r.aff)+'</span>':UT('ppl.noteCard.2'))+'</span>'+(od?UT('ppl.noteCard.3'):'')+'</div>';
   if(!open)return h+'</div>';
   const lv=noteLevel(r);
@@ -12966,7 +12999,7 @@ function introResign(){
 }
 /** 某人是否為仇人（在世且已有往來）。 */
 function isEnemy(cid){
-  const r=G.rel[cid];if(!r||r.lockAff||!r.bond||!CH(cid)||!alive(cid))return false;
+  const r=G.rel[cid];if(!r||r.lockAff||r.sorry||!r.bond||!CH(cid)||!alive(cid))return false;
   return (r.peak!==undefined?r.peak:r.aff)-r.aff>=ENEMY_GAP;
 }
 /** 目前仇人名單。 */
@@ -15955,7 +15988,7 @@ function yearEndParty(log){
   if(G.family.kids.length){const k=pick(G.family.kids);att.push({kind:'kid',label:UT('party.yearEndParty.3',{a:k.name}),look:{cloth:k.gender==='f'?'#e07a9a':'#5a9bd0',cloth2:'#f4ece1',small:true,noKnot:true}})}
   const staff=[];[...RANKS,...SPECIAL,...TBANTO,...WSRANKS].forEach(rk=>{const l=G.emps.filter(e=>e.rank===rk);if(l.length){const e=pick(l);staff.push(e);att.push({kind:'emp',rank:rk,empId:e.id,cid:e.cid||null,label:UT('party.yearEndParty.4',{a:rankName(rk),b:e.name}),look:RANK_LOOK[rk]||RANK_LOOK['clerk']})}});
   const room=PARTY_SEATS-att.length;
-  const ok=cid=>{const n=npc(cid),r=G.rel[cid];return n&&r&&r.bond&&alive(cid)&&n.cityId===G.cityId&&!(touring(n)&&!tourHere(n,12))&&!isEnemy(cid)&&!G.emps.some(e=>e.cid===cid)&&n.role!=='oiran'};
+  const ok=cid=>{const n=npc(cid),r=G.rel[cid];return n&&r&&r.bond&&!n.fled&&alive(cid)&&n.cityId===G.cityId&&!(touring(n)&&!tourHere(n,12))&&!isEnemy(cid)&&!G.emps.some(e=>e.cid===cid)&&n.role!=='oiran'};
   let friends=shuffle(Object.keys(G.rel).filter(cid=>ok(cid)&&G.rel[cid].aff>=PARTY_FRIEND_AFF)).filter(()=>chance(0.85)).slice(0,room);
   const minF=Math.min(room,rint(2,3));
   if(friends.length<minF){const more=Object.keys(G.rel).filter(cid=>ok(cid)&&!friends.includes(cid)).sort((a,b)=>G.rel[b].aff-G.rel[a].aff).slice(0,minF-friends.length);friends=friends.concat(more)}
@@ -15972,8 +16005,32 @@ function yearEndParty(log){
   const gifts=Object.keys(G.rel).filter(cid=>{const n=npc(cid),r=G.rel[cid];return n&&r&&r.bond&&alive(cid)&&touring(n)&&!tourHere(n,12)&&!isEnemy(cid)&&r.aff>=PARTY_FRIEND_AFF});
   gifts.forEach(cid=>{const r=R(cid);setAff(r,clamp(r.aff+PARTY_GAIN.friend,0,100));logRel(cid,UT('party.yearEndParty.7',{a:PARTY_GAIN.friend}))});
   if(gifts.length)lines.splice(lines.length-1,0,{who:-1,t:TX('party.gift',{n:gifts.slice(0,2).map(nameOf).join(UT('party.yearEndParty.8'))+(gifts.length>2?UT('party.yearEndParty.9',{a:gifts.length}):'')})});
+  partyBack(att).forEach(x=>lines.splice(lines.length-1,0,x));
   G.party={year,att,lines,cost,nf:friends.length,ns:staff.length};
   const t=NEWS('party.held',{year:yearStr(year),n:att.length});pushNews(t);log.push(t);
+}
+/** 捲款的大番頭偷偷還錢（第四百九十節）：滿一年後每年忘年會一次，共十次，總額剛好是當年捲走的；
+ *  前九次不留名，最後一次附信道歉。人先過世了就由家人送來生前寫的信，錢到此為止。回傳要插在收尾前的對話。 */
+function partyBack(att){
+  const O=ODDS.runaway,out=[];
+  const w=['apprentice','clerk','shopHand'].map(k=>att.findIndex(a=>a.rank===k)).find(i=>i>=0),who=w===undefined?-1:w;
+  const part=(x,k)=>Math.floor(x.take*k/O.times);
+  (G.runaways||[]).slice().forEach(x=>{
+    if(G.turn-x.t<O.wait)return;
+    const dead=!!x.cid&&!alive(x.cid),paid=part(x,x.k);
+    const end=(a)=>{G.runaways=G.runaways.filter(y=>y!==x);if(a>0)(G.backDone=G.backDone||[]).push({n:x.n,a,dead})};
+    if(dead){
+      out.push({who,t:TX('party.back.dead',{n:x.n})},{who:-1,t:TX('party.back.hostDead',{n:x.n})});
+      if(x.cid)logRel(x.cid,UT('party.backLogDead',{a:fmt(paid),b:fmt(x.take)}));
+      return end(paid);
+    }
+    const amt=part(x,x.k+1)-paid;x.k++;G.silver+=amt;
+    if(x.k<O.times){out.push({who,t:TX(x.k===1?'party.back.first':'party.back.y'+x.k,{a:fmt(amt)})});return}
+    out.push({who,t:TX('party.back.last',{a:fmt(amt),n:x.n})},{who:-1,t:TX('party.back.host',{n:x.n})});
+    if(x.cid)logRel(x.cid,UT('party.backLog',{a:fmt(x.take)}));
+    end(x.take);
+  });
+  return out;
 }
 /** 編排對話：主角開場（依年度盈虧與災禍）→ 6～8 則大事（由合適的人說）→ 主角收尾。 */
 function partyLines(att,L,net){
